@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee7">
+  <meta name="description" content="ひだまり内科クリニックのシフト自動作成デモ">
+  <title>ひだまり内科クリニック（架空）シフト自動作成</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kiwi+Maru:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#f3eee7; --paper:#fffdf9; --white:#fff; --coral:#e2805a; --deep:#c9673f;
+      --yellow:#f3e27c; --brown:#4a3b32; --muted:#806f64; --line:#eadfd6;
+      --mint:#a9c8b6; --blue:#91b8c9; --danger:#c76b67; --shadow:0 18px 44px rgba(96,63,43,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--brown);font-family:"Kiwi Maru","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:14px;line-height:1.65;overflow-x:hidden}
+    button,input,select,textarea{font:inherit}
+    button{border:0;cursor:pointer;color:inherit}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(226,128,90,.35);outline-offset:2px}
+    .wrap{width:min(1160px,calc(100% - 32px));margin:0 auto}
+    .notice{font-size:11px;color:var(--muted);padding:9px 0;text-align:center}
+    .hero{position:relative;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--line)}
+    .hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(243,226,124,.35);right:-100px;top:-120px}
+    .hero-inner{min-height:330px;display:grid;grid-template-columns:1fr 1.18fr;align-items:center;gap:16px;position:relative;z-index:1;padding:22px 0 28px}
+    .eyebrow{display:flex;align-items:center;gap:9px;color:var(--deep);font-size:12px;font-weight:700;letter-spacing:.08em}
+    .eyebrow:before{content:"";width:28px;height:3px;border-radius:3px;background:var(--yellow)}
+    h1,h2,h3,p{margin-top:0}
+    .hero h1{font-size:clamp(25px,3.2vw,42px);line-height:1.35;letter-spacing:.02em;margin:9px 0 9px;max-width:560px}
+    .hero h1 small{display:block;font-size:.45em;color:var(--deep);font-weight:500;margin-top:5px}
+    .hero-copy{font-size:17px;margin:0 0 18px;color:var(--muted)}
+    .script{font-family:Caveat,cursive;color:var(--deep);font-size:28px;line-height:1}
+    .hero-art{width:100%;max-height:290px;object-fit:cover;object-position:center;border-radius:28px;box-shadow:var(--shadow);background:var(--cream);border:8px solid rgba(255,255,255,.72)}
+    .primary{background:var(--coral);color:#fff;border-radius:999px;padding:11px 20px;font-weight:700;box-shadow:0 8px 16px rgba(201,103,63,.2);transition:.2s transform,.2s background}
+    .primary:hover{background:var(--deep);transform:translateY(-2px)}
+    .secondary{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-weight:700}
+    .secondary:hover{background:#fff7f0}
+    .ghost{background:transparent;color:var(--deep);padding:8px 10px;border-radius:9px;font-weight:700}
+    .ghost:hover{background:#fff1e8}
+    .appbar{background:rgba(255,253,249,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+    .appbar-inner{display:flex;align-items:center;gap:12px;min-height:60px;padding:9px 0}
+    .brand{font-size:14px;font-weight:700;white-space:nowrap;color:var(--deep)}
+    .month-nav{display:flex;align-items:center;gap:5px;margin-left:auto}
+    .round{width:33px;height:33px;border-radius:50%;background:#fff3eb;color:var(--deep);font-weight:700}
+    .round:hover{background:var(--yellow)}
+    .month-label{min-width:116px;text-align:center;font-weight:700}
+    .bar-actions{display:flex;gap:6px;align-items:center}
+    .bar-actions button{font-size:12px;padding:8px 11px;border-radius:9px;background:#fff;border:1px solid var(--line);font-weight:700}
+    .bar-actions .primary{border:0;padding:9px 14px;background:var(--coral);color:#fff}
+    main{padding:26px 0 60px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:0 0 12px}
+    .section-head h2{font-size:21px;margin:0;line-height:1.35}
+    .section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+    .calendar-card,.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px}
+    .calendar-wrap{overflow:hidden}
+    .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+    .dow{font-size:12px;text-align:center;font-weight:700;color:var(--muted);padding:3px 0}
+    .dow.sun{color:#bb6b69}.dow.sat{color:#6b93a2}
+    .day{min-height:139px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:7px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:.15s border,.15s transform;overflow:hidden}
+    .day:hover{border-color:var(--coral);transform:translateY(-2px)}
+    .day.blank{border:0;background:transparent;cursor:default;transform:none}
+    .day.closed{background:#f0ebe5;color:#a99b91}
+    .day.today{box-shadow:inset 0 0 0 2px var(--yellow)}
+    .daynum{font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+    .daynum .holiday{font-size:10px;color:var(--danger);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .day.sun .daynum{color:#bd6b68}.day.sat .daynum{color:#6c98a9}
+    .closed-label{font-size:11px;text-align:center;margin:auto 0;color:#a99b91}
+    .slot{display:grid;grid-template-columns:27px 1fr;gap:4px;font-size:10px;line-height:1.45}
+    .slot-label{border-radius:5px;text-align:center;color:#fff;font-weight:700;height:max-content;padding:1px 2px}
+    .slot-label.am{background:var(--blue)}.slot-label.pm{background:var(--coral)}.slot-label.fever{background:#b69675}
+    .slot-names{min-width:0;display:flex;flex-wrap:wrap;gap:2px}
+    .name-chip{display:inline-block;padding:0 4px;border-radius:5px;background:#f7eee8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .off-mark{margin-top:auto;font-size:10px;color:var(--deep);background:#fff2d2;border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .short-mark{font-size:10px;color:#fff;background:var(--danger);border-radius:5px;padding:1px 5px}
+    .legend{display:flex;flex-wrap:wrap;gap:7px 14px;color:var(--muted);font-size:11px;margin-top:12px}
+    .legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}.legend .am{background:var(--blue)}.legend .pm{background:var(--coral)}.legend .fever{background:#b69675}.legend .off{background:#fff2d2}
+    .grid2{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;margin-top:20px}
+    .card h3{font-size:16px;margin:0 0 12px}.card h3 span{font-family:Caveat,cursive;color:var(--deep);font-weight:500;font-size:25px;margin-left:5px}
+    .card-sub{font-size:12px;color:var(--muted);margin:-5px 0 12px}
+    .hours-table{width:100%;border-collapse:collapse;font-size:12px}.hours-table th,.hours-table td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:left}.hours-table th{color:var(--muted);font-weight:500}.hours-table .num{text-align:right;font-variant-numeric:tabular-nums}.hours-table tr:last-child td{border-bottom:0}
+    .person-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+    .meter{height:7px;background:#f1e8df;border-radius:999px;overflow:hidden;margin-top:4px}.meter i{display:block;height:100%;border-radius:inherit;background:var(--coral)}.meter i.good{background:#9abca8}.meter i.warn{background:#d4a458}
+    .badge{font-size:10px;border-radius:999px;padding:2px 7px;background:#f7e6dd;color:var(--deep);white-space:nowrap}.badge.ok{background:#e3f0e8;color:#577c66}
+    .memo{width:100%;min-height:108px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;resize:vertical;color:var(--brown)}
+    .memo:disabled{background:#f8f3ed}
+    .hint{font-size:11px;color:var(--muted);margin:8px 0 0}
+    .settings{margin-top:20px}.staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.staff-card{border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px}.staff-name{font-weight:700}.staff-role{font-size:11px;color:var(--muted)}.staff-days{font-size:10px;color:var(--muted);margin-top:4px}
+    .data-note{display:flex;align-items:center;gap:8px;padding:10px 12px;margin-top:16px;background:#fff9e1;border:1px solid #efe1a2;border-radius:12px;font-size:11px;color:#776541}
+    footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 0 35px}.footer-mark{font-family:Caveat,cursive;color:var(--deep);font-size:22px}
+    .overlay{position:fixed;inset:0;background:rgba(74,59,50,.38);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}.overlay.on{display:flex}
+    .modal{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:22px;padding:20px;box-shadow:0 24px 70px rgba(47,27,17,.28)}
+    .modal-head{display:flex;align-items:start;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:13px}.modal h2{font-size:20px;margin:0}.close{font-size:25px;line-height:1;background:transparent;color:var(--muted);padding:0 5px}
+    .modal-note{font-size:12px;color:var(--muted);margin:0 0 12px}.modal-section{margin-top:16px}.modal-section h3{font-size:14px;margin-bottom:8px}
+    .slot-editor{border:1px solid var(--line);border-radius:13px;padding:10px;margin:7px 0;background:#fff}.slot-editor h4{font-size:12px;margin:0 0 7px;color:var(--deep)}
+    .check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px 8px}.check-grid label{font-size:12px;display:flex;align-items:center;gap:5px}.check-grid input{accent-color:var(--coral)}
+    .off-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px 8px}.off-grid label{font-size:12px;display:flex;align-items:center;gap:5px}.off-grid input{accent-color:var(--deep)}
+    .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px;padding-top:12px;border-top:1px solid var(--line)}
+    #printSheet{display:none}.print-preview{position:fixed!important;inset:0;z-index:60;background:#fff;overflow:auto;padding:26px;display:block!important;color:#332820}.print-preview .print-controls{position:fixed;bottom:0;left:0;right:0;padding:10px;background:#332820;display:flex;justify-content:center;gap:8px}.print-preview .print-content{max-width:1120px;margin:0 auto 70px}.print-title{display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid var(--coral);padding-bottom:10px;margin-bottom:10px}.print-title h1{font-size:24px;margin:0}.print-title p{margin:0;color:#806f64}.print-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}.print-table th{background:#f6e7de;color:#674c3d;padding:5px;border:1px solid #dbc9bc}.print-table td{height:86px;vertical-align:top;padding:5px;border:1px solid #dbc9bc}.print-table .pdate{font-weight:700;margin-bottom:4px}.print-table .pclosed{color:#a99b91;text-align:center;margin-top:22px}.print-table .pslot{display:flex;gap:4px;margin:2px 0}.print-table .pslot b{width:24px;color:var(--deep)}
+    @media print{body>*:not(#printSheet){display:none!important}#printSheet{display:block!important;position:static!important;padding:0}.print-preview .print-controls{display:none!important}.print-preview .print-content{margin:0}.print-table td{height:76px}@page{size:A4 landscape;margin:10mm}}
+    @media(max-width:860px){.hero-inner{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.staff-grid{grid-template-columns:repeat(2,1fr)}.day{min-height:120px}}
+    @media(max-width:600px){.wrap{width:min(100% - 20px,1160px);min-width:0}.notice{padding:8px 10px;font-size:10px;white-space:normal}.hero-inner{grid-template-columns:1fr;min-height:0;padding:18px 0 20px;min-width:0}.hero-inner>div{min-width:0}.hero-art{width:100%;min-width:0;max-height:190px;order:-1;border-radius:20px}.hero-copy{font-size:15px}.hero h1{font-size:27px}.appbar-inner{display:grid;grid-template-columns:1fr;gap:8px}.brand{width:100%;text-align:center}.month-nav{width:100%;margin-left:0;justify-content:center;min-width:0}.bar-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;min-width:0}.bar-actions button{font-size:11px;padding:7px 2px;min-width:0;width:100%}.bar-actions .primary{padding:8px 2px}.section-head{display:block}.section-head h2{font-size:18px}.calendar-card{padding:8px;border-radius:16px}.calendar{gap:3px}.dow{font-size:10px}.day{min-height:92px;padding:4px;border-radius:9px;gap:2px}.daynum{font-size:11px}.daynum .holiday{display:none}.slot{grid-template-columns:19px 1fr;gap:2px;font-size:8.5px}.slot-label{font-size:8px;padding:0}.name-chip{padding:0 2px;border-radius:3px}.off-mark,.short-mark{font-size:8px;padding:0 2px}.legend{font-size:10px;gap:5px 8px}.calendar-card{box-shadow:0 8px 22px rgba(96,63,43,.08)}.card{padding:13px;border-radius:17px}.staff-grid{gap:6px}.staff-card{padding:8px}.staff-name{font-size:12px}.staff-role,.staff-days{font-size:9px}.modal{padding:15px;border-radius:17px}.check-grid,.off-grid{grid-template-columns:1fr}.print-preview{padding:12px}.print-table{font-size:8px}.print-table td{height:60px;padding:3px}.print-table .pslot b{width:18px}.print-title h1{font-size:18px}}
+  </style>
+</head>
+<body>
+  <div class="notice">※架空のクリニックの見本です。データはこの端末にだけ保存されます</div>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">ひだまり内科クリニック <span class="script">for a sunnier day</span></div>
+        <h1>ボタンひとつで、<br>1か月のシフトを。<small>ひだまり内科クリニック（架空）シフト自動作成</small></h1>
+        <p class="hero-copy">スタッフの希望を見ながら、無理のないシフトをすばやく整えます。</p>
+        <button class="primary" id="heroGenerate">自動作成してみる　→</button>
+      </div>
+      <img class="hero-art" src="img/hero.webp" alt="クリニックの受付でタブレットのカレンダーを見てほっとするスタッフのイラスト">
+    </div>
+  </section>
+
+  <div class="appbar">
+    <div class="wrap appbar-inner">
+      <div class="brand">☀ シフトボード</div>
+      <div class="month-nav"><button class="round" id="prevMonth" aria-label="前の月">‹</button><span class="month-label" id="monthLabel"></span><button class="round" id="nextMonth" aria-label="次の月">›</button></div>
+      <div class="bar-actions"><button id="clearBtn">クリア</button><button id="imageBtn">画像保存</button><button id="printBtn">印刷</button><button class="primary" id="generateBtn">自動作成</button></div>
+    </div>
+  </div>
+
+  <main class="wrap" id="app">
+    <section>
+      <div class="section-head"><div><h2>今月のシフト</h2><p>日付をタップすると、その日の担当と希望休を編集できます。</p></div><span class="script">make room for care</span></div>
+      <div class="calendar-card"><div class="calendar" id="calendar"></div><div class="legend"><span><i class="am"></i>AM</span><span><i class="pm"></i>PM</span><span><i class="fever"></i>発熱外来</span><span><i class="off"></i>希望休</span><span>色のついた日付は今日</span></div></div>
+    </section>
+
+    <section class="grid2">
+      <div class="card"><h3>月の勤務時間 <span>hours</span></h3><p class="card-sub">自動作成した担当から、スタッフごとの目安を集計しています。</p><div id="hoursTable"></div></div>
+      <div class="card"><h3>今月のメモ <span>memo</span></h3><p class="card-sub">申し送りや、共有しておきたいことを残せます。</p><textarea class="memo" id="memo" placeholder="例）午後の受付は15分早めに準備…"></textarea><p class="hint">入力内容はこの端末のブラウザに自動保存されます。</p></div>
+    </section>
+
+    <section class="card settings"><h3>スタッフ <span>members</span></h3><p class="card-sub">勤務条件をもとに自動作成します。架空データで構成されています。</p><div class="staff-grid" id="staffList"></div></section>
+    <div class="data-note">🔒 この見本のデータはオンライン共有されず、このブラウザの中にだけ保存されます。</div>
+  </main>
+  <footer><div class="footer-mark">omega works</div><br>ひだまり内科クリニック シフト自動作成デモ</footer>
+
+  <div class="overlay" id="dayOverlay" role="dialog" aria-modal="true" aria-labelledby="dayTitle"><div class="modal"><div class="modal-head"><div><h2 id="dayTitle"></h2><p class="modal-note" id="dayNote"></p></div><button class="close" id="closeDay" aria-label="閉じる">×</button></div><div id="dayBody"></div></div></div>
+
+  <div id="printSheet"><div class="print-content"><div class="print-title"><h1>ひだまり内科クリニック　シフト表</h1><p id="printMonth"></p></div><div id="printBody"></div></div><div class="print-controls"><button class="secondary" id="closePrint">閉じる</button><button class="primary" id="doPrint">印刷する</button></div></div>
+
+  <script>
+  "use strict";
+  const STORE_KEY="omegaShiftDemo";
+  const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], DOW_JP=["日","月","火","水","木","金","土"];
+  const COLORS={aoki:"#d87859",sato:"#88aebc",tanaka:"#d2a24e",nakamura:"#8ead9d",kobayashi:"#ae8fb9",yamamoto:"#c97858"};
+  const SHIFT_LABEL={full:"終日",am:"午前のみ",pm:"午後"};
+  const now=new Date();
+  function initialState(){
+    const y=now.getFullYear(),m=now.getMonth(),daysInMonth=new Date(y,m+1,0).getDate();
+    const safe=(day)=>Math.min(day,daysInMonth);
+    return {version:1,y,m,staff:[
+      {id:"aoki",name:"青木",role:"正社員",detail:"正社員",shift:"full",days:["Mon","Tue","Wed","Fri","Sat"],min:null,max:null,color:COLORS.aoki},
+      {id:"sato",name:"佐藤",role:"正社員",detail:"正社員",shift:"full",days:["Mon","Tue","Wed","Fri","Sat"],min:null,max:null,color:COLORS.sato},
+      {id:"tanaka",name:"田中",role:"パート",detail:"パート・月80時間以上",shift:"full",days:["Mon","Tue","Wed","Fri","Sat"],min:80,max:null,color:COLORS.tanaka},
+      {id:"nakamura",name:"中村",role:"パート",detail:"パート・午前のみ・月45時間まで",shift:"am",days:["Mon","Tue","Wed","Fri","Sat"],min:null,max:45,color:COLORS.nakamura},
+      {id:"kobayashi",name:"小林",role:"パート",detail:"パート・月45時間まで",shift:"full",days:["Mon","Tue","Wed","Fri","Sat"],min:null,max:45,color:COLORS.kobayashi},
+      {id:"yamamoto",name:"山本",role:"単発",detail:"単発・午後",shift:"pm",days:[],min:null,max:null,color:COLORS.yamamoto}
+    ],off:[
+      {staffId:"aoki",y,mo:m+1,dy:safe(5),scope:"full"},{staffId:"sato",y,mo:m+1,dy:safe(12),scope:"am"},
+      {staffId:"tanaka",y,mo:m+1,dy:safe(17),scope:"pm"},{staffId:"nakamura",y,mo:m+1,dy:safe(23),scope:"full"},
+      {staffId:"kobayashi",y,mo:m+1,dy:safe(9),scope:"full"}
+    ],assign:{},memo:{}};
+  }
+  function load(){try{const raw=localStorage.getItem(STORE_KEY);if(raw){const s=JSON.parse(raw);if(s&&Array.isArray(s.staff)&&s.staff.length){return s;}}}catch(e){}return initialState()}
+  let state=load();
+  function save(){localStorage.setItem(STORE_KEY,JSON.stringify(state))}
+  function key(d){return `${state.y}-${state.m+1}-${d}`}
+  function dateKey(y,m,d){return `${y}-${m+1}-${d}`}
+  function dow(d){return DOW[new Date(state.y,state.m,d).getDay()]}
+  function isOpen(d){const special=state.assign[key(d)];if(special&&special.special)return true;const w=dow(d);return ["Mon","Tue","Wed","Fri","Sat"].includes(w)}
+  function isFever(d){return ["Mon","Wed","Fri"].includes(dow(d))}
+  function hoursFor(s,d,slot){if(dow(d)==="Sat")return slot==="am"?5:0;if(slot==="am")return 3.75;if(slot==="pm")return dow(d)==="Tue"?4.75:3.25;if(slot==="fever")return 1.5;return 0}
+  function offFor(id,d,scope){return state.off.some(o=>o.staffId===id&&o.y===state.y&&o.mo===state.m+1&&o.dy===d&&(o.scope==="full"||o.scope===scope))}
+  function offAny(id,d){return state.off.find(o=>o.staffId===id&&o.y===state.y&&o.mo===state.m+1&&o.dy===d)}
+  function labelForScope(scope){return scope==="am"?"AM":scope==="pm"?"PM":"終日"}
+  function eligible(s,d,slot){if(!s.days.includes(dow(d))&&!(s.id==="yamamoto"&&slot==="pm"))return false;if(s.shift==="am"&&slot!=="am")return false;if(s.shift==="pm"&&slot!=="pm")return false;if(offFor(s.id,d,slot))return false;return true}
+  function generate(){
+    const running={};state.staff.forEach(s=>running[s.id]=0);state.assign={};
+    const dim=new Date(state.y,state.m+1,0).getDate();
+    for(let d=1;d<=dim;d++){
+      if(!isOpen(d))continue;const rec={am:[],pm:[],fever:[]};const slots=dow(d)==="Sat"?["am"]:["am","pm"].concat(isFever(d)?["fever"]:[]);
+      slots.forEach(slot=>{const need=slot==="fever"?1:3;const list=state.staff.filter(s=>eligible(s,d,slot)).sort((a,b)=>{const ar=running[a.id]/Math.max(1,a.min||a.max||60),br=running[b.id]/Math.max(1,b.min||b.max||60);if(a.min&&!running[a.id]&& !b.min)return -1;if(b.min&&!running[b.id]&&!a.min)return 1;return ar-br});
+        for(const s of list){if(rec[slot].includes(s.id))continue;const h=hoursFor(s,d,slot);if(s.max!==null&&running[s.id]+h>s.max+.01)continue;rec[slot].push(s.id);running[s.id]+=h;if(rec[slot].length>=need)break}
+      });state.assign[key(d)]=rec;
+    }save();renderAll();
+  }
+  function monthText(){return `${state.y}年 ${state.m+1}月`}
+  function getMonthHoliday(d){const fixed={"1-1":"元日","2-11":"建国記念の日","2-23":"天皇誕生日","4-29":"昭和の日","5-3":"憲法記念日","5-4":"みどりの日","5-5":"こどもの日","8-11":"山の日","11-3":"文化の日","11-23":"勤労感謝の日"};return fixed[`${state.m+1}-${d}`]||null}
+  function chip(name){const el=document.createElement("span");el.className="name-chip";el.textContent=name;return el}
+  function renderCalendar(){
+    const cal=document.getElementById("calendar");cal.innerHTML="";DOW_JP.forEach((x,i)=>{const el=document.createElement("div");el.className="dow"+(i===0?" sun":i===6?" sat":"");el.textContent=x;cal.appendChild(el)});
+    const first=new Date(state.y,state.m,1).getDay(),dim=new Date(state.y,state.m+1,0).getDate(),today=new Date();
+    for(let i=0;i<first;i++){const blank=document.createElement("div");blank.className="day blank";cal.appendChild(blank)}
+    for(let d=1;d<=dim;d++){const el=document.createElement("div"),w=new Date(state.y,state.m,d).getDay(),rec=state.assign[key(d)]||{am:[],pm:[],fever:[]};el.className="day"+(isOpen(d)?"":" closed")+(w===0?" sun":w===6?" sat":"")+(today.getFullYear()===state.y&&today.getMonth()===state.m&&today.getDate()===d?" today":"");el.dataset.day=d;
+      const head=document.createElement("div");head.className="daynum";head.innerHTML=`<span>${d}</span><span class="holiday">${getMonthHoliday(d)||""}</span>`;el.appendChild(head);
+      if(!isOpen(d)){const c=document.createElement("div");c.className="closed-label";c.textContent="休診日";el.appendChild(c)}else{const slots=new Date(state.y,state.m,d).getDay()===6?["am"]:["am","pm"].concat(isFever(d)?["fever"]:[]);slots.forEach(slot=>{const row=document.createElement("div");row.className="slot";row.innerHTML=`<span class="slot-label ${slot}">${slot==="am"?(dow(d)==="Sat"?"通し":"AM"):slot==="pm"?"PM":"発熱"}</span><span class="slot-names"></span>`;const names=row.querySelector(".slot-names");(rec[slot]||[]).map(id=>state.staff.find(s=>s.id===id)).filter(Boolean).forEach(s=>names.appendChild(chip(s.name)));if(!names.children.length)names.textContent="—";el.appendChild(row)});const offs=state.off.filter(o=>o.y===state.y&&o.mo===state.m+1&&o.dy===d);if(offs.length){const mark=document.createElement("div");mark.className="off-mark";mark.textContent=`希望休 ${offs.length}件`;el.appendChild(mark)}const shortageSlots=new Date(state.y,state.m,d).getDay()===6?["am"]:["am","pm"];if(shortageSlots.some(slot=>(rec[slot]||[]).length<3)){const short=document.createElement("div");short.className="short-mark";short.textContent="人数不足";el.appendChild(short)}}
+      el.addEventListener("click",()=>openDay(d));cal.appendChild(el)
+    }
+  }
+  function renderHours(){const box=document.getElementById("hoursTable"),rows=state.staff.map(s=>{let total=0;const dim=new Date(state.y,state.m+1,0).getDate();for(let d=1;d<=dim;d++){const r=state.assign[key(d)];if(!r)continue;["am","pm","fever"].forEach(slot=>{if((r[slot]||[]).includes(s.id))total+=hoursFor(s,d,slot)})}const goal=s.min!==null?`${s.min}h〜`:s.max!==null?`〜${s.max}h`:"目安なし";const pct=s.max?Math.min(100,total/s.max*100):s.min?Math.min(100,total/s.min*100):Math.min(100,total/60*100);const tone=s.max&&total>s.max?"warn":s.min&&total>=s.min?"good":"";return `<tr><td><span class="person-dot" style="background:${s.color}"></span>${s.name}</td><td class="num">${total.toFixed(2)}h</td><td><span class="badge ${tone==='good'?'ok':''}">${goal}</span><div class="meter"><i class="${tone}" style="width:${pct}%"></i></div></td></tr>`}).join("");box.innerHTML=`<table class="hours-table"><thead><tr><th>スタッフ</th><th class="num">実働</th><th>勤務条件</th></tr></thead><tbody>${rows}</tbody></table>`}
+  function renderStaff(){document.getElementById("staffList").innerHTML=state.staff.map(s=>`<div class="staff-card"><div><span class="person-dot" style="background:${s.color}"></span><span class="staff-name">${s.name}</span></div><div class="staff-role">${s.detail} / ${SHIFT_LABEL[s.shift]}</div><div class="staff-days">勤務曜日：${s.days.length?s.days.map(x=>DOW_JP[DOW.indexOf(x)]).join("・"):"曜日指定なし"}</div></div>`).join("")}
+  function renderMemo(){const el=document.getElementById("memo");el.value=state.memo[`${state.y}-${state.m+1}`]||""}
+  function renderAll(){document.getElementById("monthLabel").textContent=monthText();renderCalendar();renderHours();renderStaff();renderMemo()}
+  function assignToggle(rec,slot,id,on){rec[slot]=rec[slot]||[];if(on&&!rec[slot].includes(id))rec[slot].push(id);if(!on)rec[slot]=rec[slot].filter(x=>x!==id)}
+  function toggleOff(id,d,on,scope){state.off=state.off.filter(o=>!(o.staffId===id&&o.y===state.y&&o.mo===state.m+1&&o.dy===d&&o.scope===scope));if(on)state.off.push({staffId:id,y:state.y,mo:state.m+1,dy:d,scope});}
+  function openDay(d){const ov=document.getElementById("dayOverlay"),body=document.getElementById("dayBody"),rec=state.assign[key(d)]||{am:[],pm:[],fever:[]};document.getElementById("dayTitle").textContent=`${state.m+1}月${d}日（${DOW_JP[new Date(state.y,state.m,d).getDay()]}）`;document.getElementById("dayNote").textContent=isOpen(d)?"担当をチェックすると、この日のシフトに反映されます。":"休診日です。必要なときだけ臨時営業にできます。";body.innerHTML="";
+    if(!isOpen(d)){body.innerHTML=`<p>この日は通常の休診日です。</p><button class="primary" id="openSpecial">臨時営業日にする</button>`;body.querySelector("#openSpecial").onclick=()=>{state.assign[key(d)]={am:[],pm:[],fever:[],special:true};save();ov.classList.remove("on");renderAll();openDay(d)};ov.classList.add("on");return}
+    const slots=new Date(state.y,state.m,d).getDay()===6?["am"]:["am","pm"].concat(isFever(d)?["fever"]:[]);
+    body.innerHTML+=`<div class="modal-section"><h3>担当を選ぶ</h3></div>`;const sec=body.querySelector(".modal-section");slots.forEach(slot=>{const box=document.createElement("div");box.className="slot-editor";box.innerHTML=`<h4>${slot==="am"?(dow(d)==="Sat"?"土曜・通し":"午前") : slot==="pm"?"午後":"発熱外来"}</h4><div class="check-grid"></div>`;const grid=box.querySelector(".check-grid");state.staff.forEach(s=>{const lab=document.createElement("label"),checked=(rec[slot]||[]).includes(s.id);lab.innerHTML=`<input type="checkbox" ${checked?"checked":""}> <span>${s.name}（${s.role}）</span>`;lab.querySelector("input").onchange=e=>{assignToggle(rec,slot,s.id,e.target.checked);state.assign[key(d)]=rec;save();renderAll()};grid.appendChild(lab)});sec.appendChild(box)});
+    const offSec=document.createElement("div");offSec.className="modal-section";offSec.innerHTML="<h3>この日の休み希望</h3><div class=\"off-grid\"></div>";const og=offSec.querySelector(".off-grid");state.staff.forEach(s=>{const current=offAny(s.id,d),lab=document.createElement("label");lab.innerHTML=`<input type="checkbox" ${current?"checked":""}> <span>${s.name}</span><select aria-label="${s.name}の休み希望の範囲"><option value="full" ${current?.scope==="full"?"selected":""}>終日</option><option value="am" ${current?.scope==="am"?"selected":""}>AM</option><option value="pm" ${current?.scope==="pm"?"selected":""}>PM</option></select>`;const cb=lab.querySelector("input"),sel=lab.querySelector("select");cb.onchange=()=>{toggleOff(s.id,d,cb.checked,sel.value);save();renderAll()};sel.onchange=()=>{if(cb.checked){toggleOff(s.id,d,false,"full");toggleOff(s.id,d,false,"am");toggleOff(s.id,d,false,"pm");toggleOff(s.id,d,true,sel.value);save();renderAll()}};og.appendChild(lab)});body.appendChild(offSec);
+    const actions=document.createElement("div");actions.className="modal-actions";actions.innerHTML=`<button class="secondary" id="clearDay">この日の担当をクリア</button><button class="primary" id="doneDay">閉じる</button>`;body.appendChild(actions);actions.querySelector("#clearDay").onclick=()=>{state.assign[key(d)]={am:[],pm:[],fever:[]};save();renderAll();openDay(d)};actions.querySelector("#doneDay").onclick=()=>ov.classList.remove("on");ov.classList.add("on")
+  }
+  function printHtml(){const daysInMonth=new Date(state.y,state.m+1,0).getDate(),first=new Date(state.y,state.m,1).getDay();let totalDays=daysInMonth;let html="<table class='print-table'><thead><tr>"+DOW_JP.map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody><tr>";for(let i=0;i<first;i++)html+="<td></td>";for(let d=1;d<=daysInMonth;d++){if((first+d-1)%7===0&&d!==1)html+="</tr><tr>";const rec=state.assign[key(d)]||{am:[],pm:[],fever:[]};html+=`<td><div class='pdate'>${d}日</div>`;if(!isOpen(d))html+="<div class='pclosed'>休診</div>";else{const slots=dow(d)==="Sat"?["am"]:["am","pm"].concat(isFever(d)?["fever"]:[]);slots.forEach(slot=>{const names=(rec[slot]||[]).map(id=>state.staff.find(s=>s.id===id)?.name||"").join("・")||"—";html+=`<div class='pslot'><b>${slot==="am"?(dow(d)==="Sat"?"通し":"AM"):slot==="pm"?"PM":"発熱"}</b><span>${names}</span></div>`})}html+="</td>"}while((first+totalDays)%7!==0){html+="<td></td>";totalDays++}html+="</tr></tbody></table>";return html}
+  function openPrint(){document.getElementById("printMonth").textContent=monthText();document.getElementById("printBody").innerHTML=printHtml();document.getElementById("printSheet").classList.add("print-preview")}
+  function closePrint(){document.getElementById("printSheet").classList.remove("print-preview")}
+  function saveImage(){const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),w=1600,h=1000;canvas.width=w;canvas.height=h;ctx.fillStyle="#fffdf9";ctx.fillRect(0,0,w,h);ctx.fillStyle="#4a3b32";ctx.font="bold 34px sans-serif";ctx.fillText("ひだまり内科クリニック　シフト表",60,66);ctx.fillStyle="#c9673f";ctx.font="22px sans-serif";ctx.fillText(monthText(),w-220,65);const top=100,left=60,gap=8,cw=(w-left*2-gap*6)/7,ch=125;ctx.font="bold 18px sans-serif";DOW_JP.forEach((x,i)=>{ctx.fillStyle="#f6e7de";ctx.fillRect(left+i*(cw+gap),top,cw,36);ctx.fillStyle="#674c3d";ctx.fillText(x,left+i*(cw+gap)+cw/2-8,top+24)});const dim=new Date(state.y,state.m+1,0).getDate(),first=new Date(state.y,state.m,1).getDay();for(let d=1;d<=dim;d++){const ix=first+d-1,row=Math.floor(ix/7),col=ix%7,x=left+col*(cw+gap),y=top+44+row*(ch+gap);ctx.fillStyle="#fff";ctx.strokeStyle="#dbc9bc";ctx.strokeRect(x,y,cw,ch);ctx.fillStyle="#4a3b32";ctx.font="bold 16px sans-serif";ctx.fillText(`${d}日`,x+8,y+22);if(!isOpen(d)){ctx.fillStyle="#a99b91";ctx.font="14px sans-serif";ctx.fillText("休診",x+cw/2-14,y+72);continue}const rec=state.assign[key(d)]||{};let yy=y+43;ctx.font="12px sans-serif";const slots=dow(d)==="Sat"?["am"]:["am","pm"].concat(isFever(d)?["fever"]:[]);slots.forEach(slot=>{ctx.fillStyle=slot==="am"?"#91b8c9":slot==="pm"?"#e2805a":"#b69675";ctx.fillRect(x+8,yy-12,34,16);ctx.fillStyle="#fff";ctx.font="bold 10px sans-serif";ctx.fillText(slot==="am"?"AM":slot==="pm"?"PM":"発熱",x+11,yy);ctx.fillStyle="#4a3b32";ctx.font="12px sans-serif";ctx.fillText((rec[slot]||[]).map(id=>state.staff.find(s=>s.id===id)?.name||"").join("・")||"—",x+48,yy);yy+=22})}const a=document.createElement("a");a.download=`hidamari-shift-${state.y}-${String(state.m+1).padStart(2,"0")}.png`;a.href=canvas.toDataURL("image/png");a.click()}
+  document.getElementById("generateBtn").onclick=()=>{if(confirm("当月のシフトを自動作成します。手動で変更した担当は上書きされます。よろしいですか？"))generate()};document.getElementById("heroGenerate").onclick=()=>{document.getElementById("app").scrollIntoView({behavior:"smooth"});setTimeout(()=>generate(),350)};document.getElementById("clearBtn").onclick=()=>{if(confirm("当月の担当をすべてクリアしますか？")){state.assign={};save();renderAll()}};document.getElementById("prevMonth").onclick=()=>{state.m--;if(state.m<0){state.m=11;state.y--}save();renderAll()};document.getElementById("nextMonth").onclick=()=>{state.m++;if(state.m>11){state.m=0;state.y++}save();renderAll()};document.getElementById("memo").oninput=e=>{const k=`${state.y}-${state.m+1}`;state.memo[k]=e.target.value;save()};document.getElementById("closeDay").onclick=()=>document.getElementById("dayOverlay").classList.remove("on");document.getElementById("dayOverlay").onclick=e=>{if(e.target.id==="dayOverlay")e.currentTarget.classList.remove("on")};document.getElementById("printBtn").onclick=openPrint;document.getElementById("imageBtn").onclick=saveImage;document.getElementById("closePrint").onclick=closePrint;document.getElementById("doPrint").onclick=()=>window.print();document.getElementById("printSheet").onclick=e=>{if(e.target.id==="printSheet")closePrint()};
+  renderAll();
+  if(!Object.keys(state.assign).some(k=>k.startsWith(`${state.y}-${state.m+1}-`))){generate()}
+  </script>
+</body>
+</html>
