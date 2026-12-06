@@ -88,7 +88,7 @@
     .feature .icon { font-size: 24px; line-height: 1; margin-bottom: 12px; }
     .feature h3 { font-size: 14px; margin-bottom: 5px; }
     .feature p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
-    .demo-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 20px; align-items: start; }
+    .demo-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
     .card { min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
     .card-head { padding: 20px 22px 15px; display: flex; justify-content: space-between; align-items: start; gap: 12px; border-bottom: 1px solid var(--line); }
     .card-head h2, .card-head h3 { margin: 0; font-size: 18px; }
@@ -279,6 +279,11 @@
     @keyframes popin { 0% { transform: scale(.4); opacity: .2; } 100% { transform: scale(1); opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .big-auto, .big-auto .spark, .poke, #matrix.pop td.cell.on { animation: none !important; } .big-auto::after { display: none; } }
     @media (max-width: 560px) { .team-rows { grid-template-columns: 1fr; } .hol-row, .leave-row { grid-template-columns: 1fr 1fr; } .hol-name, .leave-row .hol-name { grid-column: 1 / -1; } .tilde { display: none; } .poke { display: none; } }
+    .try-inline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 10px; padding: 9px 11px; border-radius: 11px; background: var(--white); border: 1px solid var(--line); font-size: 13px; }
+    .try-inline.trial { background: #FFF8D7; border: 1px solid #EEDB83; }
+    .try-inline b { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: 999px; background: #3B2E26; color: #fff; font-size: 11px; font-weight: 500; }
+    .try-inline .switch button { font-size: 12.5px; padding: 6px 14px; color: #5E4E2A; }
+    .try-inline .switch button.active { background: #3B2E26; color: #fff; border-color: #3B2E26; }
   </style>
 </head>
 <body>
@@ -322,8 +327,8 @@
         <div class="card-body settings">
           <div class="setting-block"><h3>年度・出勤人数</h3><div class="setting-row"><label>年度<select id="setYear"><option value="2025">2025年度</option><option value="2026">2026年度</option><option value="2027">2027年度</option><option value="2028">2028年度</option><option value="2029">2029年度</option><option value="2030">2030年度</option></select></label><label>1回あたりの出勤人数（全体の何%）<span class="unit"><input type="number" id="setRatio" min="10" max="90" step="5"><em>%</em></span></label></div><p class="setting-note" id="ratioNote"></p></div>
           <div class="setting-block"><h3>チームとスタッフ数</h3><div class="team-rows" id="setTeams"></div><p class="setting-note" id="teamNote"></p></div>
-          <div class="setting-block"><h3>連休の期間</h3><div class="hol-rows"><div class="hol-row"><span class="hol-name">年末年始<small>手当あり</small></span><input type="date" data-hol="nenmatsu" data-k="from" aria-label="年末年始のはじまり"><span class="tilde">〜</span><input type="date" data-hol="nenmatsu" data-k="to" aria-label="年末年始のおわり"></div><div class="hol-row"><span class="hol-name">GW<small>5月の大型連休</small></span><input type="date" data-hol="gw" data-k="from" aria-label="GWのはじまり"><span class="tilde">〜</span><input type="date" data-hol="gw" data-k="to" aria-label="GWのおわり"></div><div class="hol-row"><span class="hol-name">SW<small>9月の大型連休</small></span><input type="date" data-hol="sw" data-k="from" aria-label="SWのはじまり"><span class="tilde">〜</span><input type="date" data-hol="sw" data-k="to" aria-label="SWのおわり"></div></div><p class="setting-note">日付を変えると、表の連休の列が入れかわります。</p></div>
-          <div class="setting-block locked"><div class="lock-row"><h3>産休・育休の人</h3><span class="lock">🔒 見本では入力できません</span></div><div class="leave-rows" id="setLeave"></div><p class="setting-note">ご依頼いただくと、ここに休みの期間を入れるだけで、その期間は自動でお休み扱いになり、1年の目標回数も少なめになります。</p></div>
+          <div class="setting-block"><h3>連休の期間</h3><div class="hol-rows"><div class="hol-row"><span class="hol-name">年末年始<small>12月〜1月</small></span><input type="date" data-hol="nenmatsu" data-k="from" aria-label="年末年始のはじまり"><span class="tilde">〜</span><input type="date" data-hol="nenmatsu" data-k="to" aria-label="年末年始のおわり"></div><div class="hol-row"><span class="hol-name">GW<small>5月の大型連休</small></span><input type="date" data-hol="gw" data-k="from" aria-label="GWのはじまり"><span class="tilde">〜</span><input type="date" data-hol="gw" data-k="to" aria-label="GWのおわり"></div><div class="hol-row"><span class="hol-name">SW<small>9月の大型連休</small></span><input type="date" data-hol="sw" data-k="from" aria-label="SWのはじまり"><span class="tilde">〜</span><input type="date" data-hol="sw" data-k="to" aria-label="SWのおわり"></div></div><div class="try-inline"><span>年末年始を手当日にする</span><div class="switch" id="allowSwitch"><button data-allow="1" class="active">する</button><button data-allow="0">しない</button></div></div><p class="setting-note">日付を変えると、表の連休の列が入れかわります。</p></div>
+          <div class="setting-block locked"><div class="lock-row"><h3>産休・育休の人</h3><span class="lock">🔒 見本では入力できません</span></div><div class="leave-rows" id="setLeave"></div><div class="try-inline trial"><span><b>ここだけ試せます</b>鈴木さんが育休に入る（7月〜12月）</span><div class="switch" id="suzukiSwitch"><button data-suzuki="0" class="active">しない</button><button data-suzuki="1">する</button></div></div><p class="setting-note">ご依頼いただくと、ここに休みの期間を入れるだけで、その期間は自動でお休み扱いになり、1年の目標回数も少なめになります。</p></div>
         </div>
         <div class="table-toolbar"><button class="button big-auto" id="autoBtn"><span class="spark" aria-hidden="true">✨</span>自動で割り当て</button><span class="poke" aria-hidden="true">押してみて！</span><button class="button secondary small" id="printBtn">印刷して見る</button><span class="status" id="summaryLine"></span></div>
         <div class="message" id="message" aria-live="polite"></div>
@@ -332,14 +337,6 @@
         <p class="words"><b>表の見かた</b><span>●＝その日に出勤</span><span>手当＝休日手当がつく日（年末年始など）</span><span>GW・SW＝5月・9月の大型連休</span><span><i class="leave-tag">産休</i>＝お休み中（斜線の日は出勤なし）</span></p>
         <div class="fairness"><h3>公平性チェック（回数 と 目標）</h3><p>色のついたバーが現在の回数、黒い線が目標回数です。条件を変えると変わった行が一瞬ハイライトされます。</p><div class="fair-grid" id="fairGrid"></div></div>
       </div>
-      <aside class="side-stack">
-        <div class="card try-box"><div class="eyebrow">少しだけ体験</div><h2>条件をためしに変えてみる</h2><p>切りかえると、自動で割り当てをやり直します。</p>
-          <div class="try-item"><div class="try-label">1回あたりの出勤人数</div><div class="switch" id="ratioSwitch"><button data-ratio="50" class="active">半分（50%）</button><button data-ratio="35">少なめ（35%）</button></div></div>
-          <div class="try-item"><div class="try-label">鈴木さんが育休に入る（7月〜12月）</div><div class="switch" id="suzukiSwitch"><button data-suzuki="0" class="active">しない</button><button data-suzuki="1">する</button></div></div>
-          <div class="try-item"><div class="try-label">年末年始を手当日にする</div><div class="switch" id="allowSwitch"><button data-allow="1" class="active">する</button><button data-allow="0">しない</button></div></div>
-        </div>
-        <div class="card side-info"><div class="eyebrow">設定について</div><h2>職場に合わせて整えられます</h2><p>年度、チーム、スタッフ、連休の期間などを、実際の運用に合わせて設定できます。</p><a class="button secondary small" href="../../contact.html?from=saturday">ご相談はこちら →</a></div>
-      </aside>
     </section>
 
     <section class="section cta"><div><h2>この表を、職場に合わせて自由に設定できる版をお作りします</h2><p>毎年の調整を、みんなが見やすく、納得しやすい形に。</p></div><a class="button yellow" href="../../contact.html?from=saturday">相談する →</a></section>
@@ -553,7 +550,6 @@
       document.querySelectorAll(".worry").forEach(b => b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true")));
       $("#heroAuto").addEventListener("click", () => { userAuto(); $("#matrix").scrollIntoView({ behavior: "smooth", block: "start" }); });
       $("#printBtn").addEventListener("click", () => { showMessage("印刷画面を開きます。見本 / SAMPLE の透かしが入ります。"); window.print(); });
-      $("#ratioSwitch").addEventListener("click", (event) => { const button = event.target.closest("[data-ratio]"); if (!button) return; state.ratio = Number(button.dataset.ratio); autoAssign(); showMessage(`出勤人数を${state.ratio}%にして割り当てを更新しました。`); });
       $("#suzukiSwitch").addEventListener("click", (event) => { const button = event.target.closest("[data-suzuki]"); if (!button) return; leaveSuzuki = Number(button.dataset.suzuki) === 1; autoAssign(); showMessage(`鈴木さんの育休を「${leaveSuzuki ? "する" : "しない"}」にして更新しました。`); });
       $("#allowSwitch").addEventListener("click", (event) => { const button = event.target.closest("[data-allow]"); if (!button) return; setAllowance(Number(button.dataset.allow) === 1); autoAssign(); showMessage(`年末年始の手当日を「${Number(button.dataset.allow) ? "する" : "しない"}」にして更新しました。`); });
 
