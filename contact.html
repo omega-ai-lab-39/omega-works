@@ -118,9 +118,7 @@
   var names={shift:'クリニックのシフト自動作成',saturday:'土曜・連休の出勤シフト表'};
   var n=names[from]; if(!n) return;
   var r=document.querySelector('input[name=kind][value="作ってほしい"]'); if(r) r.checked=true;
-  var b=document.getElementById('f-body'); if(b && !b.value) b.value='「'+n+'」の見本を見ました。うちの職場に合わせたものを作ってほしいです。
-（職場の人数や、困っていることなど）
-';
+  var b=document.getElementById('f-body'); if(b && !b.value) b.value='「'+n+'」の見本を見ました。うちの職場に合わせたものを作ってほしいです。\n（職場の人数や、困っていることなど）\n';
 })();
 </script>
 <script src="common.js?v=6"></script>
