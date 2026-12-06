@@ -115,7 +115,7 @@
 // 見本アプリなどから来たとき、相談内容を先に入れておく（?from=saturday など）
 (function(){
   var from=new URLSearchParams(location.search).get('from'); if(!from) return;
-  var names={shift:'クリニックのシフト自動作成',saturday:'土曜・連休の出勤シフト表',rehab:'リハビリ評価・提出の管理'};
+  var names={shift:'クリニックのシフト自動作成',saturday:'土曜・連休の出勤シフト表',rehab:'リハビリ評価・提出の管理',kensa:'検査の練習アプリ',estimate:'見積もりシミュレーター',zaiko:'在庫の管理',nisa:'NISA積立シミュレーター',eigo:'えいご かいわ'};
   var n=names[from]; if(!n) return;
   var r=document.querySelector('input[name=kind][value="作ってほしい"]'); if(r) r.checked=true;
   var b=document.getElementById('f-body'); if(b && !b.value) b.value='「'+n+'」の見本を見ました。うちの職場に合わせたものを作ってほしいです。\n（職場の人数や、困っていることなど）\n';

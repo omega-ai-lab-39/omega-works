@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>はじめての えいご かいわ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #2b2350;
+    --sky1: #5ec8ff; --sky2: #b8ecff; --sky3: #e9fbff;
+    --pink: #ff5c8a;
+    --orange: #ff8a1f; --orange-d: #d4620a;
+    --ok: #2fcf6b; --ok-d: #1c9a4c;
+    --soft: 0 10px 22px rgba(30, 40, 110, .18);
+    --shadow: inset 0 -5px 0 #d3e0f3, 0 8px 14px rgba(30, 40, 110, .18);
+    --fc: #ff5c8a; /* いまの文のいろ（画面ごとに変える） */
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 65%, var(--sky3) 100%) fixed;
+    background-color: var(--sky2);
+    color: var(--ink);
+    font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Meiryo", sans-serif;
+    font-weight: 800;
+    user-select: none; -webkit-user-select: none;
+    overflow-x: hidden;
+  }
+  .en { font-family: "Fredoka", "Arial Rounded MT Bold", Arial, sans-serif; font-weight: 700; }
+
+  /* くも（うしろで ゆっくり ながれる） */
+  .clouds { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .cloud { position: absolute; background: #fff; border-radius: 999px; opacity: .85;
+    box-shadow: 40px -18px 0 6px #fff, 80px 0 0 0 #fff; animation: drift 45s linear infinite; }
+  .cloud.a { width: 90px; height: 40px; top: 90px; left: -160px; }
+  .cloud.b { width: 70px; height: 30px; top: 320px; left: -160px; animation-duration: 60s; animation-delay: -25s; opacity: .7; }
+  .cloud.c { width: 110px; height: 46px; top: 600px; left: -180px; animation-duration: 75s; animation-delay: -40s; opacity: .6; }
+  @keyframes drift { to { transform: translateX(calc(100vw + 340px)); } }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; background: linear-gradient(180deg, var(--sky1) 70%, rgba(94,200,255,0));
+  }
+  .round {
+    font-size: 24px; border: none; border-radius: 50%; width: 54px; height: 54px; cursor: pointer; flex: none; color: var(--ink);
+    background: linear-gradient(#fff, #e6f1ff); box-shadow: inset 0 -5px 0 #c3d6f2, 0 6px 12px rgba(30,40,110,.2);
+    transition: transform .1s;
+  }
+  .round:active { transform: translateY(3px); }
+  .round[hidden] { display: none; }
+  h1 { font-size: 22px; margin: 0; flex: 1; text-align: center; color: #fff; letter-spacing: 1px;
+    text-shadow: 0 3px 0 #2a8fd6, 0 6px 10px rgba(0,0,0,.15); }
+  main { position: relative; z-index: 1; padding: 4px 16px 48px; max-width: 760px; margin: 0 auto; }
+
+  /* ぺんた */
+  .penta { filter: drop-shadow(0 8px 6px rgba(0,0,0,.25)); animation: bob 2.4s ease-in-out infinite; flex: none; line-height: 1; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+
+  /* ホーム：ステージ */
+  .hello { display: flex; align-items: center; gap: 12px; margin: 4px 0 18px; }
+  .hello .penta { font-size: 68px; }
+  .hello .bubble { font-size: 18px; }
+  .stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+  @media (max-width: 420px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stage {
+    --c: #ff5c8a;
+    position: relative; border: none; border-radius: 30px; cursor: pointer; color: #fff; font-family: inherit; font-weight: 800;
+    padding: 18px 8px 12px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 68%, #fff) 0%, var(--c) 55%, color-mix(in srgb, var(--c) 82%, #000) 100%);
+    box-shadow: inset 0 -7px 0 color-mix(in srgb, var(--c) 65%, #000), inset 0 5px 0 rgba(255,255,255,.45), 0 10px 16px rgba(30,40,110,.22);
+    text-shadow: 0 2px 0 rgba(0,0,0,.18); transition: transform .12s;
+  }
+  .stage::after { content: ""; position: absolute; top: 8px; left: 16%; width: 40%; height: 14px; border-radius: 999px; background: rgba(255,255,255,.45); pointer-events: none; }
+  .stage:active { transform: translateY(5px) scale(.98); }
+  .stage .no { position: absolute; top: 10px; right: 12px; font-size: 13px; background: rgba(255,255,255,.3); border-radius: 999px; padding: 1px 8px; }
+  .stage .ic { font-size: 52px; line-height: 1.1; filter: drop-shadow(0 6px 4px rgba(0,0,0,.25)); }
+  .stage .key { font-size: 21px; white-space: nowrap; }
+  .stage .ja { font-size: 13px; }
+  .stage .stars { font-size: 16px; min-height: 20px; letter-spacing: 1px; }
+  .stage.locked { filter: grayscale(1) brightness(1.15) contrast(.85); }
+  .stage.next { animation: wiggle 1.8s ease-in-out infinite; }
+  .stage.next::before { content: "つぎ！"; position: absolute; top: -10px; left: -6px; background: #ffd400; color: var(--ink); text-shadow: none;
+    font-size: 13px; padding: 3px 10px; border-radius: 999px; box-shadow: 0 4px 0 #d9a800; z-index: 2; }
+  @keyframes wiggle { 0%,100% { transform: rotate(0); } 8% { transform: rotate(-2deg) scale(1.03); } 16% { transform: rotate(2deg) scale(1.03); } 24% { transform: rotate(0); } }
+
+  /* ぺんたの ふきだし */
+  .talk { display: flex; align-items: flex-start; gap: 10px; margin: 6px 0 14px; }
+  .talk .penta { font-size: 58px; }
+  .bubble {
+    position: relative; flex: 1; min-height: 64px; background: #fff; border-radius: 26px; padding: 14px 16px;
+    font-size: 20px; line-height: 1.6; box-shadow: inset 0 -5px 0 #e4ecfa, var(--soft);
+  }
+  .bubble::before { content: ""; position: absolute; left: -10px; top: 22px; border: 12px solid transparent; border-right-color: #fff; border-left: 0; }
+  .bubble .en { color: var(--pink); font-size: 23px; }
+
+  /* 大きいカード（まほうのことば ＋ え） */
+  .bigcard {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 18px; margin: 6px auto 14px; max-width: 420px; font-size: 90px; line-height: 1; border-radius: 40px;
+    background: radial-gradient(circle at 50% 30%, #fff 0%, #fff 55%, color-mix(in srgb, var(--fc) 14%, #fff) 100%);
+    box-shadow: 0 0 0 6px var(--fc), inset 0 -10px 0 color-mix(in srgb, var(--fc) 16%, transparent), 0 16px 24px rgba(30,40,110,.25);
+  }
+  .bigcard > span:not(.plus) { filter: drop-shadow(0 10px 6px rgba(0,0,0,.22)); animation: float 3s ease-in-out infinite; }
+  .bigcard > span:nth-child(3) { animation-delay: -1.5s; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .bigcard .plus { font-size: 36px; color: color-mix(in srgb, var(--fc) 45%, #fff); }
+  /* おすと よむ ところ */
+  .tap { cursor: pointer; display: inline-block; transition: transform .1s; }
+  .tap:active { transform: scale(.9); }
+  .chips.tap { display: flex; }
+
+  /* 文を「まほうのことば」と「かえるところ」に分けて見せる */
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 0 0 16px; }
+  .chip { border-radius: 20px; padding: 8px 16px; font-size: 28px; }
+  .chip.key { color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.15);
+    background: linear-gradient(color-mix(in srgb, var(--fc) 70%, #fff), var(--fc));
+    box-shadow: inset 0 -5px 0 color-mix(in srgb, var(--fc) 70%, #000), 0 8px 12px rgba(30,40,110,.2); }
+  .chip.rest { background: rgba(255,255,255,.92); border: 3px dashed #9ec3ea; box-shadow: 0 6px 10px rgba(30,40,110,.12); }
+  .chip.hide { color: transparent; text-shadow: none; background: rgba(255,255,255,.6); border-color: #b5d3f0; }
+  .jaline { text-align: center; font-size: 25px; color: #fff; margin: 0 0 10px; text-shadow: 0 3px 0 #2a8fd6, 0 5px 8px rgba(0,0,0,.12); }
+  .chip .s { color: #ff3355; font-size: 1.25em; display: inline-block; }
+  .chip.hide .s { color: transparent; }
+
+  /* かぞえる絵 */
+  /* 5こずつ ならべると かぞえやすい（そろばん・10のまとまりと同じ考え） */
+  .cnt { display: grid; grid-template-columns: repeat(5, auto); justify-content: center; gap: 6px; font-size: 50px; }
+  .bignum { font-size: 96px; color: var(--fc); font-family: "Fredoka", "Arial Rounded MT Bold", Arial, sans-serif; font-weight: 700;
+    text-shadow: 0 5px 0 color-mix(in srgb, var(--fc) 60%, #000); }
+  .cntpic { font-size: 72px; }
+  .choice .cnt { font-size: 30px; gap: 4px; }
+  .choice .bignum { font-size: 48px; }
+  .bignum.huge { font-size: 130px; line-height: 1.1; }
+  .choice .bignum.huge { font-size: 64px; }
+  .choice .cntpic { font-size: 40px; }
+
+  /* ボタン（ぷにぷに） */
+  .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 12px 0; }
+  .row[hidden] { display: none; }
+  .btn {
+    border: none; border-radius: 999px; padding: 13px 22px; font-size: 20px; font-weight: 800; font-family: inherit;
+    color: var(--ink); background: linear-gradient(#fff, #e8f0fc); box-shadow: inset 0 -5px 0 #c7d6ee, 0 8px 12px rgba(30,40,110,.18);
+    cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform .1s;
+  }
+  .btn:active { transform: translateY(4px); }
+  .btn.main { color: #fff; font-size: 24px; padding: 15px 30px; text-shadow: 0 2px 0 rgba(0,0,0,.15);
+    background: linear-gradient(#ffb04d, var(--orange));
+    box-shadow: inset 0 -6px 0 var(--orange-d), inset 0 4px 0 rgba(255,255,255,.4), 0 10px 16px rgba(212,98,10,.35); }
+  .btn.ok { color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.15);
+    background: linear-gradient(#6ee89a, var(--ok));
+    box-shadow: inset 0 -6px 0 var(--ok-d), inset 0 4px 0 rgba(255,255,255,.4), 0 10px 16px rgba(28,154,76,.3); }
+  .btn.small { font-size: 17px; padding: 10px 16px; }
+  .btn[hidden] { display: none; }
+
+  /* マイク */
+  .mic { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px auto 8px; min-height: 40px; font-size: 18px;
+    background: rgba(255,255,255,.85); border-radius: 999px; padding: 6px 16px; width: fit-content; box-shadow: var(--soft); }
+  .mic .bar { width: 150px; height: 16px; border-radius: 8px; background: #e3edf8; overflow: hidden; box-shadow: inset 0 2px 3px rgba(0,0,0,.12); }
+  .mic .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #6ee89a, var(--ok)); transition: width .08s; }
+  .mic[hidden] { display: none; }
+
+  /* クイズ */
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin: 8px 0; }
+  @media (max-width: 420px) {
+    .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .choices:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .choices:has(> :nth-child(3)) .choice { font-size: 48px; padding: 14px 4px; border-radius: 24px; min-width: 0; overflow: hidden; }
+    .choices:has(> :nth-child(3)) .choice .bignum { font-size: 38px; }
+    .choices:has(> :nth-child(3)) .choice .bignum.huge { font-size: 46px; }
+    /* かぞえる えは よこに ならべると ちいさく なるので 1れつ */
+    .choices:has(.cnt) { grid-template-columns: 1fr; }
+    .choices:has(.cnt) .choice { font-size: 48px; padding: 12px 6px; }
+    .choices:has(.cnt) .choice .cnt { font-size: 30px; }
+  }
+  .choice {
+    --c: #ffffff;
+    border: none; border-radius: 30px; cursor: pointer; font-family: inherit; font-weight: 800; color: var(--ink);
+    font-size: 62px; line-height: 1.1; padding: 18px 6px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform .12s;
+    background: linear-gradient(#fff, #eef4fd);
+    box-shadow: inset 0 -7px 0 #cfdcf0, inset 0 4px 0 rgba(255,255,255,.6), 0 10px 16px rgba(30,40,110,.2);
+  }
+  .choice > span:first-child { filter: drop-shadow(0 6px 4px rgba(0,0,0,.2)); }
+  .choice:active { transform: translateY(4px); }
+  .choice .lbl { font-size: 20px; }
+  .choice .lbl.jp { font-size: 16px; }
+  /* いろの ボタン（あか・あお・きいろ） */
+  .choice.c0, .choice.c1, .choice.c2 { color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.15);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 65%, #fff), var(--c));
+    box-shadow: inset 0 -7px 0 color-mix(in srgb, var(--c) 65%, #000), inset 0 4px 0 rgba(255,255,255,.4), 0 10px 16px rgba(30,40,110,.2); }
+  .choice.c0 { --c: #ff5c6c; }
+  .choice.c1 { --c: #3aa0ff; }
+  .choice.c2 { --c: #ffc21f; }
+  .choice.reading { transform: scale(1.06); box-shadow: 0 0 0 6px #ffd400, 0 12px 20px rgba(30,40,110,.25); }
+  .choice.good { background: linear-gradient(#d8ffe6, #9ff0bd); color: var(--ink); text-shadow: none; box-shadow: 0 0 0 6px var(--ok), 0 12px 20px rgba(28,154,76,.3); }
+  .choice.bad { animation: shake .4s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
+  .speaker { display: block; margin: 0 auto 14px; width: 130px; height: 130px; border-radius: 50%; border: none; font-size: 64px; cursor: pointer;
+    background: radial-gradient(circle at 40% 30%, #fff, #dff3ff 70%); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: inset 0 -8px 0 #b6dcf5, 0 12px 20px rgba(30,40,110,.25), 0 0 0 0 rgba(255,255,255,.9); }
+    50% { box-shadow: inset 0 -8px 0 #b6dcf5, 0 12px 20px rgba(30,40,110,.25), 0 0 0 16px rgba(255,255,255,0); } }
+
+  .progress { display: flex; justify-content: center; gap: 6px; margin: 0 0 8px; font-size: 22px; }
+  .progress span { opacity: .3; filter: grayscale(1); }
+  .progress span.done { opacity: 1; filter: drop-shadow(0 3px 2px rgba(0,0,0,.2)); }
+  .bigstars { text-align: center; font-size: 72px; margin: 10px 0; filter: drop-shadow(0 8px 6px rgba(0,0,0,.2)); }
+  .bigstars span { display: inline-block; animation: starin .6s backwards; }
+  .bigstars span:nth-child(2) { animation-delay: .15s; } .bigstars span:nth-child(3) { animation-delay: .3s; }
+  @keyframes starin { 0% { transform: scale(0) rotate(-90deg); } 70% { transform: scale(1.25) rotate(10deg); } 100% { transform: scale(1); } }
+
+  .pop { animation: pop .35s; }
+  @keyframes pop { 0%{transform:scale(.85)} 60%{transform:scale(1.08)} 100%{transform:scale(1)} }
+  #burst {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 160px; pointer-events: none; opacity: 0; z-index: 50; filter: drop-shadow(0 12px 10px rgba(0,0,0,.25));
+  }
+  #burst.show { animation: burst .9s; }
+  @keyframes burst { 0%{opacity:0; transform:scale(.4)} 30%{opacity:1; transform:scale(1.15)} 100%{opacity:0; transform:scale(1.4)} }
+
+  /* しま（ホームの 2つの れつ） */
+  .island { display: flex; align-items: center; gap: 10px; margin: 22px 0 12px; }
+  .island:first-of-type { margin-top: 6px; }
+  .island .ib { font-size: 40px; filter: drop-shadow(0 6px 4px rgba(0,0,0,.2)); }
+  .island .it { font-size: 21px; color: #fff; padding: 7px 18px; border-radius: 999px; text-shadow: 0 2px 0 rgba(0,0,0,.18);
+    background: linear-gradient(#ffd56b, #ffb52e); box-shadow: inset 0 -5px 0 #e0901a, 0 8px 12px rgba(30,40,110,.2); }
+  .island.num .it { background: linear-gradient(#7fe3d6, #1fc2b0); box-shadow: inset 0 -5px 0 #128a7d, 0 8px 12px rgba(30,40,110,.2); }
+  /* おためし（まだ あいてない ステージを のぞく） */
+  .peek { text-align: center; margin: 0 auto 10px; width: fit-content; font-size: 16px; padding: 6px 16px; border-radius: 999px;
+    background: #ffd400; box-shadow: 0 4px 0 #d9a800; }
+  /* てのひら（もってる？） */
+  .hand { position: relative; display: inline-block; width: 1.5em; height: 1.25em; }
+  .hand .palm { position: absolute; left: 0; bottom: 0; font-size: 1em; line-height: 1; }
+  .hand .onhand { position: absolute; left: .55em; bottom: .62em; font-size: .62em; line-height: 1; filter: drop-shadow(0 6px 4px rgba(0,0,0,.25)); }
+  .hand .empty { position: absolute; left: .7em; bottom: .7em; font-size: .4em; color: #b9c8de; }
+  .bigcard .hand { font-size: 120px; }
+  .choice .hand { font-size: 64px; }
+
+  /* ことば ずかん */
+  .zukanbtn { display: flex; margin: 22px auto 0; }
+  .ztabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 14px; }
+  .ztab { border: none; border-radius: 999px; padding: 8px 14px; font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer;
+    color: var(--ink); background: linear-gradient(#fff, #e8f0fc); box-shadow: inset 0 -4px 0 #c7d6ee, 0 6px 10px rgba(30,40,110,.15); }
+  .ztab.on { color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.15); background: linear-gradient(#ffb04d, var(--orange)); box-shadow: inset 0 -4px 0 var(--orange-d), 0 6px 10px rgba(212,98,10,.3); }
+  .zgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; }
+  @media (max-width: 420px) { .zgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .zcard { border: none; border-radius: 24px; cursor: pointer; padding: 12px 4px 10px; font-family: inherit; font-weight: 800; color: var(--ink);
+    display: flex; flex-direction: column; align-items: center; gap: 2px; transition: transform .1s;
+    background: linear-gradient(#fff, #eef4fd); box-shadow: inset 0 -5px 0 #cfdcf0, 0 8px 12px rgba(30,40,110,.18); }
+  .zcard:active { transform: translateY(4px); }
+  .zcard { position: relative; }
+  .zknow { position: absolute; top: 4px; right: 6px; font-size: 18px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.12)); }
+  .zcard .zp { font-size: 50px; line-height: 1.15; filter: drop-shadow(0 5px 3px rgba(0,0,0,.2)); }
+  .zcard .zp.n { font-size: 42px; color: #1fc2b0; font-family: "Fredoka", "Arial Rounded MT Bold", Arial, sans-serif; text-shadow: 0 3px 0 #128a7d; filter: none; }
+  .zcard .ze { font-size: 16px; color: var(--pink); line-height: 1.2; text-align: center; }
+  .zcard .zj { font-size: 12px; }
+  .zcount { text-align: center; font-size: 14px; color: #3a5a8a; margin: 14px 0 0; }
+
+  /* おとなの せってい（おとな用なので ふつうの太さ） */
+  .panel { background: rgba(255,255,255,.95); border-radius: 24px; padding: 18px; box-shadow: var(--soft); font-size: 16px; line-height: 1.7; margin-bottom: 16px; font-weight: 500; }
+  .panel h2 { font-size: 19px; margin: 0 0 8px; font-weight: 800; }
+  .panel label { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .panel input[type=checkbox] { width: 26px; height: 26px; accent-color: var(--orange); }
+  .panel input[type=text] { font-size: 18px; padding: 6px 10px; border-radius: 12px; border: 2px solid #c7d6ee; width: 10em; font-family: inherit; }
+  .panel table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .panel td { border-bottom: 1px solid #e6eef8; padding: 6px 4px; vertical-align: top; }
+</style>
+</head>
+<body>
+<div class="clouds"><div class="cloud a"></div><div class="cloud b"></div><div class="cloud c"></div></div>
+<header>
+  <button class="round" id="back" hidden aria-label="もどる">⬅️</button>
+  <h1 id="title">はじめての えいご かいわ</h1>
+  <button class="round" id="gear" aria-label="おとなの せってい">⚙️</button>
+</header>
+<main id="app"></main>
+<div id="burst"></div>
+
+<script>
+// =====================================================================
+// ことば（いれかえる ところ）
+// =====================================================================
+// sg = 1つのとき（かぞえるステージ用）、cpl = かぞえるときの ふくすう（ice cream だけ like と形がちがう）
+const NOUN = {
+  apple:   { ja: "りんご",       pic: "🍎", pl: "apples",     a: "an apple",  sg: "apple" },
+  banana:  { ja: "バナナ",       pic: "🍌", pl: "bananas",    a: "a banana",  sg: "banana" },
+  dog:     { ja: "いぬ",         pic: "🐶", pl: "dogs",       a: "a dog",     sg: "dog" },
+  cat:     { ja: "ねこ",         pic: "🐱", pl: "cats",       a: "a cat",     sg: "cat" },
+  car:     { ja: "くるま",       pic: "🚗", pl: "cars",       a: "a car",     sg: "car" },
+  train:   { ja: "でんしゃ",     pic: "🚃", pl: "trains",     a: "a train",   sg: "train" },
+  ice:     { ja: "アイス",       pic: "🍦", pl: "ice cream",  a: "ice cream", sg: "ice cream", cpl: "ice creams" },
+  juice:   { ja: "ジュース",     pic: "🧃", pl: "juice",      a: "juice" },
+  milk:    { ja: "ぎゅうにゅう", pic: "🥛", pl: "milk",       a: "milk" },
+  ball:    { ja: "ボール",       pic: "⚽", pl: "balls",      a: "a ball",    sg: "ball" },
+  cookie:  { ja: "クッキー",     pic: "🍪", pl: "cookies",    a: "a cookie",  sg: "cookie" },
+  carrot:  { ja: "にんじん",     pic: "🥕", pl: "carrots",    a: "a carrot" },
+  tomato:  { ja: "トマト",       pic: "🍅", pl: "tomatoes",   a: "a tomato" },
+  pepper:  { ja: "ピーマン",     pic: "🫑", pl: "green peppers", a: "a green pepper" },
+  mushroom:{ ja: "きのこ",       pic: "🍄", pl: "mushrooms",  a: "a mushroom" },
+  ghost:   { ja: "おばけ",       pic: "👻", pl: "ghosts",     a: "a ghost" },
+  book:    { ja: "えほん",       pic: "📕", pl: "books",      a: "a book" },
+  dino:    { ja: "きょうりゅう", pic: "🦖", pl: "dinosaurs",  a: "a dinosaur", sg: "dinosaur" },
+  // たべもの
+  strawberry: { ja: "いちご",    pic: "🍓", pl: "strawberries", a: "a strawberry", sg: "strawberry" },
+  grape:   { ja: "ぶどう",       pic: "🍇", pl: "grapes",     a: "grapes",    sg: "grape" },
+  orange:  { ja: "みかん",       pic: "🍊", pl: "oranges",    a: "an orange", sg: "orange" },
+  pizza:   { ja: "ピザ",         pic: "🍕", pl: "pizza",      a: "pizza" },
+  cake:    { ja: "ケーキ",       pic: "🍰", pl: "cake",       a: "cake" },
+  onigiri: { ja: "おにぎり",     pic: "🍙", pl: "rice balls", a: "a rice ball", sg: "rice ball" },
+  donut:   { ja: "ドーナツ",     pic: "🍩", pl: "donuts",     a: "a donut",   sg: "donut" },
+  // どうぶつ
+  rabbit:  { ja: "うさぎ",       pic: "🐰", pl: "rabbits",    a: "a rabbit",  sg: "rabbit" },
+  lion:    { ja: "ライオン",     pic: "🦁", pl: "lions",      a: "a lion",    sg: "lion" },
+  elephant:{ ja: "ぞう",         pic: "🐘", pl: "elephants",  a: "an elephant", sg: "elephant" },
+  panda:   { ja: "パンダ",       pic: "🐼", pl: "pandas",     a: "a panda",   sg: "panda" },
+  penguin: { ja: "ペンギン",     pic: "🐧", pl: "penguins",   a: "a penguin", sg: "penguin" },
+  tiger:   { ja: "トラ",         pic: "🐯", pl: "tigers",     a: "a tiger",   sg: "tiger" },
+  monkey:  { ja: "おさる",       pic: "🐵", pl: "monkeys",    a: "a monkey",  sg: "monkey" },
+  // のりもの
+  bus:     { ja: "バス",         pic: "🚌", pl: "buses",      a: "a bus",     sg: "bus" },
+  plane:   { ja: "ひこうき",     pic: "✈️", pl: "airplanes",  a: "an airplane", sg: "airplane" },
+  firetruck:{ ja: "しょうぼうしゃ", pic: "🚒", pl: "fire trucks", a: "a fire truck", sg: "fire truck" },
+  police:  { ja: "パトカー",     pic: "🚓", pl: "police cars", a: "a police car", sg: "police car" },
+  rocket:  { ja: "ロケット",     pic: "🚀", pl: "rockets",    a: "a rocket",  sg: "rocket" },
+  shinkansen: { ja: "しんかんせん", pic: "🚅", pl: "bullet trains", a: "a bullet train", sg: "bullet train" },
+  // おもちゃ
+  robot:   { ja: "ロボット",     pic: "🤖", pl: "robots",     a: "a robot",   sg: "robot" },
+  balloon: { ja: "ふうせん",     pic: "🎈", pl: "balloons",   a: "a balloon", sg: "balloon" },
+  // もちもの（もってる？ステージ）
+  hat:     { ja: "ぼうし",       pic: "🧢", pl: "hats",       a: "a hat",     sg: "hat" },
+  bag:     { ja: "かばん",       pic: "👜", pl: "bags",       a: "a bag",     sg: "bag" },
+  umbrella:{ ja: "かさ",         pic: "☂️", pl: "umbrellas",  a: "an umbrella", sg: "umbrella" },
+  // くもん 2A で ならった ことば（sg が ないものは「かぞえよう」に でない）
+  bike:    { ja: "じてんしゃ",   pic: "🚲", pl: "bikes",      a: "a bike",    sg: "bike" },
+  bear:    { ja: "くま",         pic: "🐻", pl: "bears",      a: "a bear",    sg: "bear" },
+  house:   { ja: "いえ",         pic: "🏠", pl: "houses",     a: "a house",   sg: "house" },
+  park:    { ja: "こうえん",     pic: "🏞️", pl: "the park",   a: "a park" },
+  school:  { ja: "がっこう",     pic: "🏫", pl: "school",     a: "a school" },
+  zoo:     { ja: "どうぶつえん", pic: "🦒", pl: "the zoo",    a: "a zoo" },
+  skirt:   { ja: "スカート",     pic: "👗", pl: "skirts",     a: "a skirt" },
+  shoes:   { ja: "くつ",         pic: "👟", pl: "shoes",      a: "shoes" },
+  gloves:  { ja: "てぶくろ",     pic: "🧤", pl: "gloves",     a: "gloves" },
+  sofa:    { ja: "ソファー",     pic: "🛋️", pl: "sofas",      a: "a sofa",    sg: "sofa" },
+  tv:      { ja: "テレビ",       pic: "📺", pl: "TV",         a: "a TV",      sg: "TV", cpl: "TVs" },
+  window:  { ja: "まど",         pic: "🪟", pl: "windows",    a: "a window",  sg: "window" },
+  tea:     { ja: "おちゃ",       pic: "🍵", pl: "tea",        a: "tea" },
+};
+// きみが もう しってる ことば（ずかんで ⭐ が つく）
+const KNOWN = new Set(["car", "bike", "bus", "train", "house", "park", "school", "zoo", "lion", "tiger", "bear", "monkey",
+  "bag", "skirt", "shoes", "gloves", "sofa", "tv", "window", "tea"]);
+const VERB = {
+  jump:  { en: "jump",  pic: "🦘", can: "ジャンプ できる",   lets: "ジャンプ しよう" },
+  run:   { en: "run",   pic: "🏃", can: "はしれる",          lets: "はしろう" },
+  swim:  { en: "swim",  pic: "🏊", can: "およげる",          lets: "およごう" },
+  sing:  { en: "sing",  pic: "🎤", can: "うたえる",          lets: "うたおう" },
+  dance: { en: "dance", pic: "💃", can: "おどれる",          lets: "おどろう" },
+  clap:  { en: "clap",  pic: "👏", can: "てを たたける",     lets: "てを たたこう" },
+  play:  { en: "play",  pic: "🧸", can: "あそべる",          lets: "あそぼう" },
+  eat:   { en: "eat",   pic: "🍽️", can: "たべられる",        lets: "たべよう" },
+  go:    { en: "go",    pic: "🚶", can: "いける",            lets: "いこう" },
+  draw:  { en: "draw",  pic: "🖍️", can: "えが かける",       lets: "えを かこう" },
+  climb: { en: "climb", pic: "🧗", can: "のぼれる",          lets: "のぼろう" },
+  read:  { en: "read",  pic: "📖", can: "よめる",            lets: "よもう" },
+  gopark: { en: "go to the park", pic: "🏞️", can: "こうえんに いける", lets: "こうえんに いこう" },
+  gozoo:  { en: "go to the zoo",  pic: "🦒", can: "どうぶつえんに いける", lets: "どうぶつえんに いこう" },
+  gohome: { en: "go home",        pic: "🏠", can: "おうちに かえれる", lets: "おうちに かえろう" },
+};
+const FEEL = {
+  happy:  { en: "happy",  pic: "😊", ja: "うれしい" },
+  sad:    { en: "sad",    pic: "😢", ja: "かなしい" },
+  hungry: { en: "hungry", pic: "🤤", ja: "おなかが すいた" },
+  sleepy: { en: "sleepy", pic: "😪", ja: "ねむい" },
+  hot:    { en: "hot",    pic: "🥵", ja: "あつい" },
+  cold:   { en: "cold",   pic: "🥶", ja: "さむい" },
+  angry:  { en: "angry",  pic: "😠", ja: "おこってる" },
+  scared: { en: "scared", pic: "😱", ja: "こわい" },
+};
+const ITEMS = { noun: NOUN, verb: VERB, feel: FEEL };
+
+// =====================================================================
+// 文のかた（まほうのことば）＝ カリキュラムの順番
+// key …… おぼえてほしい「かわらない ところ」
+// =====================================================================
+const FRAMES = {
+  like: {
+    icon: "❤️", color: "#ff5c8a", key: "I like", jaKey: "すき", kind: "noun",
+    ja: n => `ぼくは ${n.ja}が すき`, en: n => `I like ${n.pl}.`,
+    items: ["apple", "strawberry", "dog", "lion", "car", "train", "bus", "bike", "bear", "monkey", "tiger", "zoo", "park", "shinkansen", "ice", "dino", "rocket"],
+  },
+  want: {
+    icon: "🤲", color: "#ff9a1f", key: "I want", jaKey: "ほしい", kind: "noun",
+    ja: n => `${n.ja}が ほしい`, en: n => `I want ${n.a}.`,
+    items: ["apple", "juice", "tea", "ice", "ball", "bike", "shoes", "bag", "cookie", "donut", "robot", "balloon", "cake", "strawberry"],
+  },
+  dontlike: {
+    icon: "😖", color: "#8a7bd8", key: "I don't like", jaKey: "すきじゃない", kind: "noun",
+    ja: n => `${n.ja}は すきじゃない`, en: n => `I don't like ${n.pl}.`,
+    items: ["pepper", "carrot", "tomato", "mushroom", "ghost", "milk"],
+  },
+  can: {
+    icon: "💪", color: "#2fcf6b", key: "I can", jaKey: "できる", kind: "verb",
+    ja: v => `ぼく ${v.can}よ`, en: v => `I can ${v.en}.`,
+    items: ["jump", "run", "swim", "sing", "dance", "clap", "draw", "climb", "read"],
+  },
+  im: {
+    icon: "🙋", color: "#ffb81f", key: "I'm", jaKey: "ぼくは 〜だよ（きもち）", kind: "feel",
+    ja: f => `ぼく ${f.ja}`, en: f => `I'm ${f.en}.`,
+    items: ["happy", "hungry", "sleepy", "sad", "hot", "cold", "angry", "scared"],
+  },
+  // かずを いおう：「13」は？ → Thirteen（数字だけ。いちばん かんたん）
+  num: {
+    icon: "🔟", color: "#1fc2b0", key: "1, 2, 3…", jaKey: "かずを いおう", kind: "num", num: true,
+    items: Array.from({ length: 31 }, (_, i) => String(i + 1)),
+  },
+  // かぞえよう：How many apples? → Three apples!（2こ いじょうで s がつく）
+  // items は「ことば:かず」。ものと数は ひらくたびに かわる（下で つくる）
+  count: {
+    icon: "🔢", color: "#12a7a0", key: "How many?", jaKey: "かぞえよう", kind: "count", count: true,
+    items: [],
+  },
+  have: {
+    icon: "🎒", color: "#3aa0ff", key: "I have", jaKey: "もってる", kind: "noun",
+    ja: n => `${n.ja}を もってる`, en: n => `I have ${n.a}.`,
+    items: ["apple", "ball", "book", "car", "bag", "shoes", "gloves", "bike", "robot", "balloon", "dino", "train"],
+  },
+  // もってる？に こたえる：てに あれば Yes, I have a hat. ／ なければ No, I don't have a hat.
+  // items は「ことば:y（もってる）/n（もってない）」
+  dohave: {
+    icon: "🧢", color: "#ff8a3d", key: "Do you have?", jaKey: "もってる？に こたえる", kind: "hold", hold: true,
+    items: ["hat:y", ...["hat", "bag", "gloves", "umbrella", "ball", "book", "balloon", "apple", "cookie", "robot", "car"].flatMap(k => [k + ":y", k + ":n"]).filter(x => x !== "hat:y")],
+  },
+  please: {
+    icon: "🙏", color: "#b05cff", key: "Can I have", jaKey: "ください", kind: "noun",
+    ja: n => `${n.ja}を ください`, en: n => `Can I have ${n.a}, please?`,
+    items: ["apple", "juice", "tea", "milk", "cookie", "ice", "banana", "donut", "cake", "onigiri", "orange"],
+  },
+  lets: {
+    icon: "🎉", color: "#ff4fa0", key: "Let's", jaKey: "〜しよう", kind: "verb",
+    ja: v => `いっしょに ${v.lets}`, en: v => `Let's ${v.en}!`,
+    items: ["play", "sing", "dance", "eat", "gopark", "gozoo", "gohome", "jump", "draw", "run", "swim", "read"],
+  },
+  // きかれて こたえる（会話のキャッチボール）
+  doyoulike: {
+    icon: "❓", color: "#5c7bff", key: "Do you like", jaKey: "すき？に こたえる", kind: "noun", answer: true,
+    ja: n => `${n.ja} すき？`, en: n => `Do you like ${n.pl}?`,
+    items: ["apple", "dog", "carrot", "train", "ghost", "ice", "lion", "bear", "tiger", "bike", "tea", "pepper", "mushroom", "bus"],
+  },
+};
+// さいしょの 1もんは いつも おなじ ことば（items の 1ばんめ）。
+// りんごで そろえると「うしろは おなじ、まえ（まほうのことば）だけ ちがう」が わかりやすい。
+// すきじゃない だけは りんごだと へんなので ピーマン。
+const firstItem = fid => FRAMES[fid].items[0];
+// ホームは 2つの しま。しまごとに じゅんばんに あく（かずじまは はじめから あそべる）
+const TRACKS = [
+  { id: "talk", name: "おしゃべり じま", icon: "🏝️", stages: ["like", "want", "have", "dohave", "dontlike", "can", "im", "please", "lets", "doyoulike", "mix"] },
+  { id: "num",  name: "かず じま",       icon: "🏝️", stages: ["num", "count"] },
+];
+const STAGES = TRACKS.flatMap(t => t.stages);
+const trackOf = i => TRACKS.find(t => t.stages.includes(STAGES[i]));
+const posInTrack = i => trackOf(i).stages.indexOf(STAGES[i]);
+const stageNo = i => posInTrack(i) + 1;
+// おなじ しまの つぎ（なければ -1）
+const nextInTrack = i => { const t = trackOf(i), k = posInTrack(i); return k + 1 < t.stages.length ? STAGES.indexOf(t.stages[k + 1]) : -1; };
+// おなじ しまで ここまでに ならった文（ふくしゅう用）
+const learnedBefore = i => trackOf(i).stages.slice(0, posInTrack(i)).filter(x => x !== "mix");
+const MIX = { icon: "🌈", color: "#ff7a45", key: "ごちゃまぜ", jaKey: "ぜんぶの ふくしゅう" };
+const YES = { en: "Yes, I do!", icon: "👍", pic: "" };
+const NO  = { en: "No, I don't.", icon: "👎", pic: "" };
+
+const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+  "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = { 2: "twenty", 3: "thirty" };
+const numWord = n => n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : "");
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const SMALL_NUMS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const BIG_NUMS = [11, 12, 13, 15, 20, 21, 30, 31];
+
+const sentence = (fid, iid) => {
+  const f = FRAMES[fid];
+  if (f.hold) {
+    const [nk, yn] = iid.split(":");
+    const it = NOUN[nk], has = yn === "y";
+    return { fid, iid, f, it, nk, has, pic: it.pic, icon: "",
+      ask: `Do you have ${it.a}?`, askJa: `${it.ja} もってる？`,
+      en: has ? `Yes, I have ${it.a}.` : `No, I don't have ${it.a}.`,
+      ja: has ? `${it.ja}を もってる` : `${it.ja}は もってない`,
+      key: has ? "Yes, I have" : "No, I don't have", rest: `${it.a}.` };
+  }
+  if (f.num) {
+    const n = Number(iid), word = cap(numWord(n));
+    return { fid, iid, f, it: {}, n, en: word + ".", ja: String(n), icon: "", pic: "", key: word, rest: "" };
+  }
+  if (f.count) {
+    const [nk, ns] = iid.split(":");
+    const n = Number(ns), it = NOUN[nk], many = it.cpl || it.pl;
+    const word = n === 1 ? it.sg : many;
+    const num = cap(numWord(n));
+    return { fid, iid, f, it, n, nk, en: `${num} ${word}.`, ask: `How many ${many}?`, ja: `${it.ja}は いくつ？`, jaShow: `${it.ja} ${n}`,
+             icon: "", pic: it.pic, key: num, rest: word + ".", plural: n > 1 };
+  }
+  const it = ITEMS[f.kind][iid];
+  const en = f.en(it);
+  return { fid, iid, f, it, en, ja: f.ja(it), icon: f.icon, pic: it.pic, key: f.key, rest: en.slice(f.key.length).trim() };
+};
+
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+// かぞえるステージの もんだい：かぞえられる もの × 小さい数／大きい数
+FRAMES.count.items = Object.keys(NOUN).filter(k => NOUN[k].sg)
+  .flatMap(k => [`${k}:${pick(SMALL_NUMS)}`, `${k}:${pick([...SMALL_NUMS, ...BIG_NUMS])}`]);
+const PRAISE = ["Great job", "Good job", "Wonderful", "Awesome", "Nice"];
+const PRAISE_JA = ["じょうず！", "すごい！", "ばっちり！", "かっこいい！"];
+
+// =====================================================================
+// ほぞん（この端末だけ）
+// =====================================================================
+const store = { stars: {}, mic: true, unlockAll: false, name: "friend" };
+try { Object.assign(store, JSON.parse(localStorage.getItem("omegaEigoDemo") || "{}")); } catch (e) {}
+// まえの版は ⭐を ばんごうで ほぞんしていたので、名前に つけかえる
+{
+  const OLD = ["like", "want", "dontlike", "can", "im", "have", "please", "lets", "doyoulike", "mix"];
+  for (const k of Object.keys(store.stars)) {
+    if (/^\d+$/.test(k)) { const f = OLD[k]; if (f) store.stars[f] = Math.max(store.stars[f] || 0, store.stars[k]); delete store.stars[k]; }
+  }
+}
+const save = () => { try { localStorage.setItem("omegaEigoDemo", JSON.stringify(store)); } catch (e) {} };
+// ⭐は ステージの名前（like など）で ほぞん。ステージを あとから足しても ずれない
+const cleared = i => (store.stars[STAGES[i]] || 0) > 0;
+const unlocked = i => store.unlockAll || posInTrack(i) === 0 || cleared(STAGES.indexOf(trackOf(i).stages[posInTrack(i) - 1]));
+const kidName = () => store.name || "friend";
+
+// =====================================================================
+// 画面の切りかえ（前の画面の読み上げ・マイク・タイマーを止める）
+// =====================================================================
+const app = document.getElementById("app");
+const titleEl = document.getElementById("title");
+const backBtn = document.getElementById("back");
+let screenId = 0, backTo = null;
+backBtn.onclick = () => (backTo || showHome)();
+document.getElementById("gear").onclick = () => showSettings();
+
+function newScreen(title, back, color) {
+  screenId++;
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  stopListening();
+  titleEl.textContent = title;
+  backTo = back; backBtn.hidden = !back;
+  document.documentElement.style.setProperty("--fc", color || "#ff5c8a");
+  app.innerHTML = "";
+  window.scrollTo(0, 0);
+  return screenId;
+}
+const alive = id => id === screenId;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function pop(n) { n.classList.remove("pop"); void n.offsetWidth; n.classList.add("pop"); }
+function celebrate(icon) { const b = document.getElementById("burst"); b.textContent = icon; b.classList.remove("show"); void b.offsetWidth; b.classList.add("show"); }
+
+// =====================================================================
+// こえ（よみあげ）
+// =====================================================================
+let enVoice = null, jaVoice = null;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices();
+  enVoice = vs.find(v => /en-US/i.test(v.lang) && /(Google|Samantha|Jenny|Aria|Natural)/i.test(v.name)) ||
+            vs.find(v => /en-US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+  jaVoice = vs.find(v => /ja/i.test(v.lang) && /(Google|Kyoko|Nanami|Natural)/i.test(v.name)) ||
+            vs.find(v => /ja/i.test(v.lang)) || null;
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speakWait(text, lang = "en") {
+  return new Promise(resolve => {
+    if (!("speechSynthesis" in window)) return resolve();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === "ja" ? "ja-JP" : "en-US";
+    const v = lang === "ja" ? jaVoice : enVoice;
+    if (v) u.voice = v;
+    u.rate = lang === "ja" ? 1.05 : 0.8;
+    u.pitch = 1.15;
+    let done = false;
+    const finish = () => { if (!done) { done = true; resolve(); } };
+    u.onend = finish; u.onerror = finish;
+    setTimeout(finish, 1500 + text.length * 200); // 終わりの合図が来ない端末のため
+    speechSynthesis.speak(u);
+  });
+}
+// parts = [["ja","…"],["en","…"], …]  ふきだしに出して、順番に読む。画面が変わったら false
+async function talk(id, bubble, parts) {
+  if (!alive(id)) return false;
+  if (bubble) {
+    bubble.innerHTML = parts.map(([l, t]) => l === "en" ? `<span class="en">${esc(t)}</span>` : esc(t)).join(" ");
+    pop(bubble);
+  }
+  for (const [l, t] of parts) {
+    if (!alive(id)) return false;
+    await speakWait(t, l);
+  }
+  return alive(id);
+}
+function sayNow(text, lang = "en") {
+  stopListening();
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  return speakWait(text, lang);
+}
+
+// =====================================================================
+// こうかおん
+// =====================================================================
+let actx = null;
+function audioCtx() {
+  actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state === "suspended") actx.resume();
+  return actx;
+}
+function beep(freqs, dur = 0.12) {
+  try {
+    const ctx = audioCtx();
+    freqs.forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      const t = ctx.currentTime + i * dur;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(ctx.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+  } catch (e) {}
+}
+const soundOk = () => beep([523, 659, 784], 0.12);
+const soundNg = () => beep([330, 262], 0.18);
+const soundClear = () => beep([523, 659, 784, 1047, 784, 1047], 0.14);
+
+// =====================================================================
+// マイク：発音の正しさは見ない。「こえが きこえて、言いおわったか」だけ見る
+// =====================================================================
+let micStream = null, micAnalyser = null, micDenied = false, listenLoop = null;
+async function openMic() {
+  if (!store.mic) return false;
+  if (micAnalyser) return true;
+  if (micDenied || !navigator.mediaDevices?.getUserMedia) return false;
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    const ctx = audioCtx();
+    const src = ctx.createMediaStreamSource(micStream);
+    micAnalyser = ctx.createAnalyser(); micAnalyser.fftSize = 1024;
+    src.connect(micAnalyser);
+    return true;
+  } catch (e) { micDenied = true; return false; }
+}
+function stopListening() { if (listenLoop) { cancelAnimationFrame(listenLoop); listenLoop = null; } }
+function listenForVoice({ onLevel, onHeard, onTimeout, timeoutMs = 7000 }) {
+  stopListening();
+  const buf = new Float32Array(micAnalyser.fftSize);
+  const start = performance.now();
+  let last = start, ambient = 0, ambientN = 0, voiced = 0, silent = 0;
+  const tick = now => {
+    micAnalyser.getFloatTimeDomainData(buf);
+    let sum = 0; for (let k = 0; k < buf.length; k++) sum += buf[k] * buf[k];
+    const rms = Math.sqrt(sum / buf.length);
+    const dt = now - last; last = now;
+    const elapsed = now - start;
+    if (elapsed < 300) { ambient += rms; ambientN++; }
+    else {
+      const th = Math.max(0.02, (ambient / Math.max(ambientN, 1)) * 3);
+      onLevel(Math.min(1, rms / (th * 2.5)));
+      if (rms > th) { voiced += dt; silent = 0; } else silent += dt;
+      const spoke = voiced > 350;
+      if (spoke && silent > 800) { listenLoop = null; return onHeard(); }
+      if (elapsed > timeoutMs) { listenLoop = null; return spoke ? onHeard() : onTimeout(); }
+    }
+    listenLoop = requestAnimationFrame(tick);
+  };
+  listenLoop = requestAnimationFrame(tick);
+}
+
+// =====================================================================
+// 画面の部品
+// =====================================================================
+function talkBox() {
+  const box = el(`<div class="talk"><div class="penta">🐧</div><div class="bubble"></div></div>`);
+  app.append(box);
+  return box.querySelector(".bubble");
+}
+// かぞえる絵：10までは 絵を その数だけ並べる。11から上は 数字＋絵
+function countHtml(s) {
+  if (s.n <= 10) return `<span class="cnt">${Array(s.n).fill(`<span>${s.pic}</span>`).join("")}</span>`;
+  return `<span class="bignum">${s.n}</span><span class="cntpic">${s.pic}</span>`;
+}
+// tap: えを おすと よむ（まほうのアイコン → "I like"、もの → "train"）。onSpoken は よみおわった あと
+// てのひら：もってたら 上に のせる。もってなかったら からっぽ
+function handHtml(s) {
+  return `<span class="hand"><span class="palm">🫴</span>${s.has ? `<span class="onhand cardpic">${s.pic}</span>` : `<span class="empty">？</span>`}</span>`;
+}
+function bigCard(s, { tap = false, onSpoken } = {}) {
+  let c;
+  if (s.f && s.f.hold) c = el(`<div class="bigcard">${handHtml(s)}</div>`);
+  else if (s.f && s.f.count) c = el(`<div class="bigcard"><span class="cardpic">${countHtml(s)}</span></div>`);
+  else if (s.f && s.f.num) c = el(`<div class="bigcard"><span class="bignum huge">${s.n}</span></div>`);
+  else c = el(`<div class="bigcard"><span class="cardicon">${s.icon}</span>${s.pic ? `<span class="plus">＋</span><span class="cardpic">${s.pic}</span>` : ""}</div>`);
+  if (tap) {
+    const wire = (node, text) => {
+      if (!node || !text) return;
+      node.classList.add("tap");
+      node.onclick = async () => { pop(node); await sayNow(text, "en"); onSpoken && onSpoken(); };
+    };
+    wire(c.querySelector(".cardicon"), s.f && s.f.key);
+    const word = (s.f.count || s.f.hold) ? s.it.sg : (s.f.kind && s.iid ? zukanWord(s.f.kind, s.iid) : "");
+    wire(c.querySelector(".cardpic"), word);
+  }
+  return c;
+}
+// こたえの文を おすと もういちど よむ
+function tapToReplay(node, text, onSpoken) {
+  node.classList.add("tap");
+  node.onclick = async () => { pop(node); await sayNow(text, "en"); onSpoken && onSpoken(); };
+}
+// 文を「まほうのことば（いろ）」＋「かえるところ（点線）」に分けて出す
+// かぞえる文では、ふくすうの さいごの s を 赤く目立たせる
+// withJa: 上に にほんごの文（ぼくは りんごが すき）も出す
+function chips(s, { hideRest = false, withJa = false } = {}) {
+  let rest = esc(s.rest);
+  if (s.plural && /s\.$/.test(s.rest)) rest = esc(s.rest.slice(0, -2)) + `<span class="s">s</span>.`;
+  const restChip = s.rest ? `<span class="chip rest en${hideRest ? " hide" : ""}">${rest}</span>` : "";
+  const row = `<div class="chips"><span class="chip key en">${esc(s.key)}</span>${restChip}</div>`;
+  return el(withJa ? `<div>${jaLineHtml(s)}${row}</div>` : row);
+}
+function jaLineHtml(s) { return `<div class="jaline">${esc(s.jaShow || s.ja)}</div>`; }
+function jaLine(s) { return el(jaLineHtml(s)); }
+function micRow() {
+  const m = el(`<div class="mic" hidden>🎤 <span class="bar"><i></i></span> <span class="msg">いってみて！</span></div>`);
+  app.append(m);
+  return m;
+}
+function progressDots(n, done) {
+  return el(`<div class="progress">${Array.from({ length: n }, (_, i) => `<span class="${i < done ? "done" : ""}">⭐</span>`).join("")}</div>`);
+}
+function frameOf(i) { return STAGES[i] === "mix" ? MIX : FRAMES[STAGES[i]]; }
+
+// =====================================================================
+// ことば ずかん（つかっている ことばの 絵カード）
+// =====================================================================
+const ZUKAN = [
+  { name: "しってる！", icon: "⭐", kind: "noun", keys: [...KNOWN] },
+  { name: "たべもの", icon: "🍎", kind: "noun", keys: ["apple", "banana", "strawberry", "grape", "orange", "carrot", "tomato", "pepper", "mushroom",
+    "pizza", "cake", "onigiri", "donut", "cookie", "ice", "juice", "milk", "tea"] },
+  { name: "どうぶつ", icon: "🐶", kind: "noun", keys: ["dog", "cat", "rabbit", "lion", "elephant", "panda", "penguin", "tiger", "monkey", "bear"] },
+  { name: "のりもの", icon: "🚃", kind: "noun", keys: ["car", "bike", "bus", "train", "shinkansen", "plane", "firetruck", "police", "rocket"] },
+  { name: "ばしょ・おうち", icon: "🏠", kind: "noun", keys: ["house", "park", "school", "zoo", "sofa", "tv", "window"] },
+  { name: "おもちゃ・もの", icon: "🤖", kind: "noun", keys: ["hat", "bag", "skirt", "shoes", "gloves", "umbrella", "ball", "book", "robot", "balloon", "dino", "ghost"] },
+  { name: "うごき", icon: "🏃", kind: "verb", keys: Object.keys(VERB) },
+  { name: "きもち", icon: "😊", kind: "feel", keys: Object.keys(FEEL) },
+  { name: "かず", icon: "🔢", kind: "num", keys: Array.from({ length: 31 }, (_, i) => String(i + 1)) },
+];
+// カードに のせる えいご（1つのときの かたち。a / an は つけない）
+function zukanWord(kind, k) {
+  if (kind === "noun") { const n = NOUN[k]; return n.sg || n.a.replace(/^(a|an) /, ""); }
+  if (kind === "verb") return VERB[k].en;
+  if (kind === "feel") return FEEL[k].en;
+  return numWord(+k);
+}
+function zukanJa(kind, k) {
+  if (kind === "noun") return NOUN[k].ja;
+  if (kind === "verb") return VERB_JA[k];
+  if (kind === "feel") return FEEL[k].ja;
+  return "";
+}
+const VERB_JA = { jump: "ジャンプ", run: "はしる", swim: "およぐ", sing: "うたう", dance: "おどる", clap: "てを たたく",
+  play: "あそぶ", eat: "たべる", go: "いく", draw: "えを かく", climb: "のぼる", read: "よむ",
+  gopark: "こうえんに いく", gozoo: "どうぶつえんに いく", gohome: "おうちに かえる" };
+let zukanTab = 0;
+function showZukan() {
+  newScreen("ことば ずかん", showHome);
+  const tabs = el(`<div class="ztabs"></div>`);
+  const grid = el(`<div class="zgrid"></div>`);
+  const count = el(`<p class="zcount"></p>`);
+  const render = () => {
+    tabs.querySelectorAll(".ztab").forEach((t, i) => t.classList.toggle("on", i === zukanTab));
+    const g = ZUKAN[zukanTab];
+    grid.innerHTML = "";
+    g.keys.forEach(k => {
+      const word = zukanWord(g.kind, k);
+      const pic = g.kind === "noun" ? NOUN[k].pic : g.kind === "verb" ? VERB[k].pic : g.kind === "feel" ? FEEL[k].pic : "";
+      const c = el(`<button class="zcard">
+        ${g.kind === "noun" && KNOWN.has(k) ? '<span class="zknow">⭐</span>' : ""}
+        <span class="zp${g.kind === "num" ? " n" : ""}">${g.kind === "num" ? esc(k) : pic}</span>
+        <span class="ze en">${esc(word)}</span>
+        ${g.kind === "num" ? "" : `<span class="zj">${esc(zukanJa(g.kind, k))}</span>`}
+      </button>`);
+      c.onclick = () => { pop(c); sayNow(word, "en"); };
+      grid.append(c);
+    });
+    count.textContent = `${g.name}： ${g.keys.length}こ（タップすると えいごを よむよ）${zukanTab === 0 ? "　⭐ ＝ くもんで ならった ことば" : ""}`;
+  };
+  ZUKAN.forEach((g, i) => {
+    const t = el(`<button class="ztab">${g.icon} ${esc(g.name)}</button>`);
+    t.onclick = () => { zukanTab = i; render(); };
+    tabs.append(t);
+  });
+  app.append(tabs, grid, count);
+  render();
+}
+
+// =====================================================================
+// ホーム（カリキュラム）
+// =====================================================================
+function showHome() {
+  const id = newScreen("はじめての えいご かいわ", null);
+  app.append(el(`<div class="hello"><div class="penta">🐧</div><div class="bubble">ぺんただよ！<br>えいごで おしゃべり しよう。</div></div>`));
+  TRACKS.forEach(t => {
+  app.append(el(`<div class="island ${t.id}"><span class="ib">${t.icon}</span><span class="it">${esc(t.name)}</span></div>`));
+  const grid = el(`<div class="stages"></div>`);
+  const nextIdx = STAGES.indexOf(t.stages.find(x => !store.stars[x]));
+  t.stages.forEach(fid => {
+    const i = STAGES.indexOf(fid);
+    const f = frameOf(i);
+    const open = unlocked(i);
+    const st = store.stars[fid] || 0;
+    const b = el(`<button class="stage${open ? "" : " locked"}${i === nextIdx && open ? " next" : ""}" style="--c:${f.color}">
+      <span class="no">${stageNo(i)}</span>
+      <span class="ic">${open ? f.icon : "🔒"}</span>
+      <span class="key en">${esc(f.key)}</span>
+      <span class="ja">${esc(f.jaKey)}</span>
+      <span class="stars">${"⭐".repeat(st)}</span>
+    </button>`);
+    // まだ あいていなくても「おしえて」だけは のぞける
+    b.onclick = () => showTeach(i);
+    grid.append(b);
+  });
+  app.append(grid);
+  });
+  const zb = el(`<button class="btn zukanbtn">📚 ことば ずかん</button>`);
+  zb.onclick = showZukan;
+  app.append(zb);
+}
+
+// =====================================================================
+// ① おしえて：まほうのことばを おぼえる
+// =====================================================================
+// まだ あいてない ステージは「いってみよう」の かわりに これ
+function goPractice(stage) { return unlocked(stage) ? showPractice(stage) : showPeekEnd(stage); }
+async function showPeekEnd(stage) {
+  const f = frameOf(stage);
+  const id = newScreen(`${stageNo(stage)}. ${f.key}`, showHome, f.color);
+  const bubble = talkBox();
+  const prev = STAGES.indexOf(trackOf(stage).stages[posInTrack(stage) - 1]);
+  const pf = frameOf(prev);
+  const row = el(`<div class="row"><button class="btn">🏠 ホーム</button><button class="btn main">${pf.icon} ${esc(pf.key)} を やる ▶</button></div>`);
+  const [homeBtn, prevBtn] = row.querySelectorAll("button");
+  homeBtn.onclick = showHome;
+  prevBtn.onclick = () => showTeach(prev);
+  app.append(row);
+  await talk(id, bubble, [["ja", `おためしは ここまで！ 「${pf.jaKey}」を クリアしたら、きみも いってみようが できるよ！`]]);
+}
+async function showTeach(stage) {
+  const fid = STAGES[stage];
+  if (fid === "mix") return goPractice(stage);
+  const f = FRAMES[fid];
+  const id = newScreen(`${stageNo(stage)}. ${f.key}`, showHome, f.color);
+  if (!unlocked(stage)) app.append(el(`<div class="peek">👀 おためし（みるだけ）</div>`));
+  openMic();
+  if (f.hold) return teachHold(id, stage);
+  if (f.answer) return teachAnswer(id, stage, f);
+  if (f.count) return teachCount(id, stage);
+  if (f.num) return teachNum(id, stage);
+
+  // 見本の1つめは いつも おなじ（りんご）、2つめは 毎回 ちがう ことば
+  const i1 = firstItem(fid);
+  const i2 = pick(f.items.filter(x => x !== i1));
+  const s1 = sentence(fid, i1);
+  const s2 = sentence(fid, i2);
+  const bubble = talkBox();
+  const card = bigCard(s1); app.append(card);
+  let ch = chips(s1, { withJa: true }); app.append(ch);
+  const mic = micRow();
+  const row = el(`<div class="row"><button class="btn small">🔁 もういちど</button><button class="btn small">⏭ スキップ</button><button class="btn main" hidden>いってみよう ▶</button></div>`);
+  const [againBtn, skipBtn, goBtn] = row.querySelectorAll("button");
+  skipBtn.onclick = () => goPractice(stage);
+  app.append(row);
+  againBtn.onclick = () => showTeach(stage);
+  goBtn.onclick = () => goPractice(stage);
+
+  // 1. 見本
+  if (!await talk(id, bubble, [["ja", `「${s1.ja}」は えいごで`], ["en", s1.en], ["ja", "って いうよ"]])) return;
+  // 2. まほうのことばだけを くりかえす
+  ch.querySelector(".key").classList.add("pop");
+  if (!await talk(id, bubble, [["ja", `「${f.jaKey}」は`], ["en", f.key], ["ja", "。 まねしてね。"], ["en", f.key]])) return;
+  if (!await repeatAfter(id, mic)) return;
+  if (!await talk(id, bubble, [["ja", "こんどは ぜんぶ。"], ["en", s1.en]])) return;
+  if (!await repeatAfter(id, mic)) return;
+  // 3. いれかえて みせる
+  card.replaceWith(bigCard(s2)); const ch2 = chips(s2, { withJa: true }); ch.replaceWith(ch2); ch = ch2;
+  if (!await talk(id, bubble, [["ja", `「${s2.ja}」なら`], ["en", s2.en]])) return;
+  if (!await talk(id, bubble, [["ja", "ほら、"], ["en", f.key], ["ja", "は おなじだね！ うしろだけ かえるよ。 まねしてね。"], ["en", s2.en]])) return;
+  if (!await repeatAfter(id, mic)) return;
+  goBtn.hidden = false; skipBtn.hidden = true; pop(goBtn);
+  await talk(id, bubble, [["ja", "こんどは きみの ばんだよ！"]]);
+}
+
+// 「きいて → まねして」。マイクが使えないときは すこし待つだけ
+async function repeatAfter(id, mic) {
+  if (!alive(id)) return false;
+  const ok = await openMic();
+  if (!ok) { await wait(2500); return alive(id); }
+  mic.hidden = false;
+  const bar = mic.querySelector("i");
+  await new Promise(res => listenForVoice({
+    onLevel: v => bar.style.width = (v * 100) + "%",
+    onHeard: () => { soundOk(); res(); },
+    onTimeout: () => res(),
+    timeoutMs: 6000,
+  }));
+  mic.hidden = true; bar.style.width = "0";
+  return alive(id);
+}
+
+// かずを いおう：1, 2, 3 → 10 → 11 → 31
+async function teachNum(id, stage) {
+  const bubble = talkBox();
+  let card = bigCard(sentence("num", "1")); app.append(card);
+  let ch = chips(sentence("num", "1")); app.append(ch);
+  const mic = micRow();
+  const row = el(`<div class="row"><button class="btn small">🔁 もういちど</button><button class="btn small">⏭ スキップ</button><button class="btn main" hidden>いってみよう ▶</button></div>`);
+  const [againBtn, skipBtn, goBtn] = row.querySelectorAll("button");
+  skipBtn.onclick = () => goPractice(stage);
+  againBtn.onclick = () => showTeach(stage);
+  goBtn.onclick = () => goPractice(stage);
+  app.append(row);
+  const show = n => {
+    const s = sentence("num", String(n));
+    const c = bigCard(s); card.replaceWith(c); card = c;
+    const h = chips(s); ch.replaceWith(h); ch = h;
+    return s;
+  };
+  if (!await talk(id, bubble, [["ja", "かずを えいごで いってみよう！"]])) return;
+  const steps = [1, 2, 3, 10, pick([11, 12, 13, 15]), pick([20, 21, 30, 31])];
+  for (const n of steps) {
+    const s = show(n);
+    if (!await talk(id, bubble, [["ja", `「${n}」は`], ["en", s.key], ["ja", "まねしてね。"], ["en", s.key]])) return;
+    if (!await repeatAfter(id, mic)) return;
+  }
+  goBtn.hidden = false; skipBtn.hidden = true; pop(goBtn);
+  await talk(id, bubble, [["ja", "こんどは ぺんたが かずを みせるから、えいごで いってね！"]]);
+}
+
+// かぞえよう：1こ → 2こ（s がつく）→ 3こ
+async function teachCount(id, stage) {
+  const bubble = talkBox();
+  let card = bigCard(sentence("count", "apple:1")); app.append(card);
+  let ch = chips(sentence("count", "apple:1"), { withJa: true }); app.append(ch);
+  const mic = micRow();
+  const row = el(`<div class="row"><button class="btn small">🔁 もういちど</button><button class="btn small">⏭ スキップ</button><button class="btn main" hidden>いってみよう ▶</button></div>`);
+  const [againBtn, skipBtn, goBtn] = row.querySelectorAll("button");
+  skipBtn.onclick = () => goPractice(stage);
+  app.append(row);
+  againBtn.onclick = () => showTeach(stage);
+  goBtn.onclick = () => goPractice(stage);
+  const show = iid => {
+    const s = sentence("count", iid);
+    const c = bigCard(s); card.replaceWith(c); card = c;
+    const h = chips(s, { withJa: true }); ch.replaceWith(h); ch = h;
+  };
+
+  if (!await talk(id, bubble, [["ja", "りんごが 1こ。 えいごで"], ["en", "One apple."], ["ja", "まねしてね。"], ["en", "One apple."]])) return;
+  if (!await repeatAfter(id, mic)) return;
+  show("apple:2");
+  if (!await talk(id, bubble, [["ja", "2こに なると"], ["en", "Two apples."]])) return;
+  const sEl = ch.querySelector(".s"); if (sEl) pop(sEl);
+  if (!await talk(id, bubble, [["ja", "きこえた？"], ["en", "apples"], ["ja", "の さいごに、ちいさく「ズ」って ついたね。 2こ いじょうだと つくんだよ。 まねしてね。"], ["en", "Two apples."]])) return;
+  if (!await repeatAfter(id, mic)) return;
+  show("apple:3");
+  if (!await talk(id, bubble, [["ja", "3こなら"], ["en", "Three apples."], ["ja", "まねしてね。"], ["en", "Three apples."]])) return;
+  if (!await repeatAfter(id, mic)) return;
+  goBtn.hidden = false; skipBtn.hidden = true; pop(goBtn);
+  await talk(id, bubble, [["ja", "ぺんたが"], ["en", "How many?"], ["ja", "って きいたら、「いくつ？」って いみだよ。 かぞえて こたえてね！ おっきい かずも でるよ！"]]);
+}
+
+// もってる？：てに あれば Yes, I have ／ なければ No, I don't have
+async function teachHold(id, stage) {
+  const bubble = talkBox();
+  let card = bigCard(sentence("dohave", "hat:y"), { tap: true }); app.append(card);
+  let ch = chips(sentence("dohave", "hat:y"), { withJa: true }); app.append(ch);
+  const mic = micRow();
+  const row = el(`<div class="row"><button class="btn small">🔁 もういちど</button><button class="btn small">⏭ スキップ</button><button class="btn main" hidden>いってみよう ▶</button></div>`);
+  const [againBtn, skipBtn, goBtn] = row.querySelectorAll("button");
+  skipBtn.onclick = () => goPractice(stage);
+  againBtn.onclick = () => showTeach(stage);
+  goBtn.onclick = () => goPractice(stage);
+  app.append(row);
+  const show = iid => {
+    const s = sentence("dohave", iid);
+    const c = bigCard(s, { tap: true }); card.replaceWith(c); card = c;
+    const h = chips(s, { withJa: true }); ch.replaceWith(h); ch = h;
+    return s;
+  };
+  if (!await talk(id, bubble, [["en", "Do you have a hat?"], ["ja", "は「ぼうし もってる？」って いみだよ。"]])) return;
+  if (!await talk(id, bubble, [["ja", "てに ぼうしを もってたら"], ["en", "Yes, I have a hat."], ["ja", "まねしてね。"], ["en", "Yes, I have a hat."]])) return;
+  if (!await repeatAfter(id, mic)) return;
+  show("hat:n");
+  if (!await talk(id, bubble, [["ja", "てに なにも なかったら"], ["en", "No, I don't have a hat."]])) return;
+  if (!await talk(id, bubble, [["en", "I don't have"], ["ja", "は「もってない」だよ。 まねしてね。"], ["en", "No, I don't have a hat."]])) return;
+  if (!await repeatAfter(id, mic)) return;
+  goBtn.hidden = false; skipBtn.hidden = true; pop(goBtn);
+  await talk(id, bubble, [["ja", "ぺんたが きくから、てを よく みて こたえてね！"]]);
+}
+
+// ステージ9：「Do you like ～？」に こたえる
+async function teachAnswer(id, stage, f) {
+  const n = NOUN[firstItem("doyoulike")];
+  const bubble = talkBox();
+  app.append(el(`<div class="bigcard"><span>❓</span><span class="plus">＋</span><span>${n.pic}</span></div>`));
+  app.append(el(`<div class="jaline">${esc(n.ja)} すき？</div>`));
+  const ans = el(`<div class="choices"><div class="choice"><span>👍</span><span class="lbl en">Yes, I do!</span><span class="lbl jp">うん、すき！</span></div><div class="choice"><span>👎</span><span class="lbl en">No, I don't.</span><span class="lbl jp">ううん、すきじゃない</span></div></div>`);
+  app.append(ans);
+  const mic = micRow();
+  const row = el(`<div class="row"><button class="btn small">🔁 もういちど</button><button class="btn small">⏭ スキップ</button><button class="btn main" hidden>いってみよう ▶</button></div>`);
+  const [againBtn, skipBtn, goBtn] = row.querySelectorAll("button");
+  skipBtn.onclick = () => goPractice(stage);
+  app.append(row);
+  againBtn.onclick = () => showTeach(stage);
+  goBtn.onclick = () => goPractice(stage);
+  const [yes, no] = ans.querySelectorAll(".choice");
+
+  if (!await talk(id, bubble, [["ja", `「${n.ja} すき？」は えいごで`], ["en", `Do you like ${n.pl}?`]])) return;
+  yes.classList.add("reading");
+  if (!await talk(id, bubble, [["ja", "すきなら"], ["en", "Yes, I do!"], ["ja", "まねしてね。"], ["en", "Yes, I do!"]])) return;
+  if (!await repeatAfter(id, mic)) return;
+  yes.classList.remove("reading"); no.classList.add("reading");
+  if (!await talk(id, bubble, [["ja", "すきじゃないなら"], ["en", "No, I don't."], ["ja", "まねしてね。"], ["en", "No, I don't."]])) return;
+  if (!await repeatAfter(id, mic)) return;
+  no.classList.remove("reading");
+  goBtn.hidden = false; skipBtn.hidden = true; pop(goBtn);
+  await talk(id, bubble, [["ja", "ぺんたが きくから、こたえてね！"]]);
+}
+
+// =====================================================================
+// ② いってみよう：にほんごで きかれて、えいごで こたえる
+// =====================================================================
+function practiceList(stage) {
+  const fid = STAGES[stage];
+  const learned = learnedBefore(stage);
+  if (fid === "mix") {
+    return shuffle(STAGES.filter(x => x !== "mix")).slice(0, 6).map(x => sentence(x, pick(FRAMES[x].items)));
+  }
+  const f = FRAMES[fid];
+  // 1もんめは「おしえて」と おなじ ことばで はじめる（なれてから いれかえ）
+  const first = f.items[0];
+  const order = (f.num || f.count) ? shuffle(f.items) : [first, ...shuffle(f.items.filter(x => x !== first))];
+  const list = order.slice(0, 4).map(i => sentence(fid, i));
+  // もってる？は Yes と No の りょうほうが でるように
+  if (f.hold && !list.some(x => !x.has)) list[3] = sentence(fid, pick(f.items.filter(x => x.endsWith(":n"))));
+  // まえに ならった文を 1つ まぜて わすれないように
+  const old = learned.filter(x => !FRAMES[x].answer);
+  if (old.length) { const o = pick(old); list.push(sentence(o, pick(FRAMES[o].items))); }
+  return list;
+}
+
+function showPractice(stage) {
+  const f = frameOf(stage);
+  const list = practiceList(stage);
+  let i = 0;
+  const next = () => (i < list.length ? practiceOne(stage, list, i++, next) : showQuizIntro(stage));
+  next();
+}
+
+async function practiceOne(stage, list, idx, next) {
+  const s = list[idx];
+  const id = newScreen(`${stageNo(stage)}. いってみよう`, showHome, s.f.color);
+  app.append(progressDots(list.length, idx));
+  if (s.f.answer) return practiceAnswer(id, s, next);
+
+  const bubble = talkBox();
+  // えを おして きいたら、また きく（マイク）に もどる
+  const resume = () => { if (!doneFlag && alive(id) && !mic.hidden) listen(); };
+  app.append(bigCard(s, { tap: !s.f.num, onSpoken: () => resume() }));
+  if (s.f.hold) app.append(el(`<div class="jaline">${esc(s.askJa)}</div>`)); // こたえは てを みて きめる
+  else if (!s.f.num) app.append(jaLine(s)); // 数字は 絵と おなじなので 出さない
+  const ch = chips(s, { hideRest: true }); ch.style.visibility = "hidden"; app.append(ch);
+  const mic = micRow();
+  const row = el(`<div class="row">
+      <button class="btn">💡 ヒント</button>
+      <button class="btn">🔊 こたえ</button>
+      <button class="btn ok">⭕ いえた！</button>
+    </div>`);
+  const next1 = el(`<div class="row" hidden><button class="btn small">🔊 もういちど きく</button><button class="btn small">🔁 もういっかい</button><button class="btn main">つぎ ▶</button></div>`);
+  app.append(row, next1);
+  const [hintBtn, ansBtn, okBtn] = row.querySelectorAll("button");
+  const [hearBtn, retryBtn, nextBtn] = next1.querySelectorAll("button");
+  hearBtn.onclick = () => sayNow(s.en, "en");
+  retryBtn.onclick = () => practiceOne(stage, list, idx, next);
+  nextBtn.onclick = next;
+
+  let doneFlag = false, tries = 0;
+  const showHint = () => { ch.style.visibility = "visible"; };
+  let replayWired = false;
+  const showAnswer = () => {
+    ch.style.visibility = "visible"; ch.querySelector(".rest")?.classList.remove("hide");
+    if (!replayWired) { replayWired = true; tapToReplay(ch, s.en, () => resume()); }
+  };
+
+  async function listen() {
+    if (!alive(id) || doneFlag) return;
+    if (!await openMic()) return; // マイクなし → ボタンで すすむ
+    mic.hidden = false;
+    const bar = mic.querySelector("i");
+    listenForVoice({
+      onLevel: v => bar.style.width = (v * 100) + "%",
+      onHeard: () => success(),
+      onTimeout: () => { mic.hidden = true; helpAfterSilence(); },
+    });
+  }
+  // だまっていたら、まず まほうのことばだけ → それでもなら ぜんぶ
+  async function helpAfterSilence() {
+    if (doneFlag) return;
+    tries++;
+    if (tries === 1) await hint();
+    else if (tries === 2) await answer();
+    else listen();
+  }
+  async function hint() {
+    stopListening(); mic.hidden = true;
+    // 数字だけのステージ：答えは言わずに「ひとつ まえの かず」をヒントにする
+    if (s.f.num) {
+      if (s.n === 1) return answer();
+      if (!await talk(id, bubble, [["ja", `ヒントだよ。 ${s.n - 1}の つぎ。`], ["en", cap(numWord(s.n - 1)) + "…"]])) return;
+      return listen();
+    }
+    showHint();
+    if (!await talk(id, bubble, [["ja", "ヒントだよ。"], ["en", s.key + "…"]])) return;
+    listen();
+  }
+  async function answer() {
+    stopListening(); mic.hidden = true; showAnswer();
+    if (!await talk(id, bubble, [["en", s.en], ["ja", "まねして いってみてね。"]])) return;
+    listen();
+  }
+  async function success() {
+    if (doneFlag || !alive(id)) return;
+    doneFlag = true;
+    stopListening(); mic.hidden = true;
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    soundOk(); celebrate("⭐"); showAnswer(); row.hidden = true;
+    if (!await talk(id, bubble, [["en", s.en], ["ja", pick(PRAISE_JA)]])) return;
+    next1.hidden = false; pop(nextBtn);
+  }
+  hintBtn.onclick = () => { tries = Math.max(tries, 1); hint(); };
+  ansBtn.onclick = () => { tries = Math.max(tries, 2); answer(); };
+  okBtn.onclick = () => success();
+
+  const ask = s.f.hold
+    ? [["en", s.ask], ["ja", `「${s.askJa}」って きいてるよ。 てを みて、こたえてね。`]]
+    : s.f.count
+    ? [["en", s.ask], ["ja", `${s.it.ja}は いくつ？ かぞえて、えいごで いってね。`]]
+    : [["ja", `「${s.ja}」は えいごで なんていうかな？`]];
+  if (!await talk(id, bubble, ask)) return;
+  listen();
+}
+
+// ステージ9の れんしゅう：ぺんたが きく → きみが こたえて、👍か👎を おす
+async function practiceAnswer(id, s, next) {
+  const bubble = talkBox();
+  app.append(el(`<div class="bigcard"><span>❓</span><span class="plus">＋</span><span>${s.pic}</span></div>`));
+  app.append(jaLine(s));
+  const ans = el(`<div class="choices"><button class="choice"><span>👍</span><span class="lbl en">Yes, I do!</span><span class="lbl jp">うん、すき！</span></button><button class="choice"><span>👎</span><span class="lbl en">No, I don't.</span><span class="lbl jp">ううん、すきじゃない</span></button></div>`);
+  const row = el(`<div class="row"><button class="btn">🔊 もういちど きく</button><button class="btn">💡 ヒント</button></div>`);
+  const next1 = el(`<div class="row" hidden><button class="btn main">つぎ ▶</button></div>`);
+  app.append(ans, row, next1);
+  const [yes, no] = ans.querySelectorAll(".choice");
+  const [againBtn, hintBtn] = row.querySelectorAll("button");
+  next1.querySelector("button").onclick = next;
+  const ask = () => talk(id, bubble, [["en", s.en], ["ja", `「${s.it.ja} すき？」って きいてるよ。 こたえて、ボタンを おしてね。`]]);
+  againBtn.onclick = () => { speechSynthesis.cancel(); ask(); };
+  hintBtn.onclick = () => { speechSynthesis.cancel(); talk(id, bubble, [["ja", "すきなら"], ["en", "Yes, I do!"], ["ja", "すきじゃないなら"], ["en", "No, I don't."]]); };
+  let done = false;
+  const reply = async (isYes) => {
+    if (done) return; done = true;
+    speechSynthesis.cancel();
+    (isYes ? yes : no).classList.add("good"); soundOk(); celebrate(isYes ? "👍" : "👎");
+    row.hidden = true;
+    const parts = isYes
+      ? [["en", "Yes, I do!"], ["ja", "そうなんだ！"], ["en", "Me too!"]]
+      : [["en", "No, I don't."], ["ja", "そっかあ。"], ["en", "Okay!"]];
+    if (!await talk(id, bubble, parts)) return;
+    next1.hidden = false;
+  };
+  yes.onclick = () => reply(true);
+  no.onclick = () => reply(false);
+  await ask();
+}
+
+// =====================================================================
+// ③ クイズ：まほうのことばの ちがいを ききわける
+// =====================================================================
+function learnedFrames(stage) {
+  return (STAGES[stage] === "mix" ? STAGES : [...learnedBefore(stage), STAGES[stage]]).filter(x => x !== "mix");
+}
+// まちがいの せんたくし：できるだけ「おなじ え・ちがう まほうのことば」にする（ここが いちばん大事）
+function distractors(s, learned, count) {
+  // 数字だけ：まちがえやすい数（13と30、となりの数）を まぜる
+  if (s.f.num) {
+    const n = s.n;
+    const near = [n - 1, n + 1, n + 10, n - 10, n > 10 && n < 20 ? (n - 10) * 10 : 0, n % 10 === 0 ? n / 10 + 10 : 0];
+    const pool = [...new Set([...shuffle(near), ...shuffle(FRAMES.num.items.map(Number))])].filter(x => x >= 1 && x <= 31 && x !== n);
+    return pool.slice(0, count).map(x => sentence("num", String(x)));
+  }
+  // もってる？：おなじ もので はんたい（もってる⇔もってない）→ ちがう もので おなじ こたえ
+  if (s.f.hold) {
+    const opp = sentence("dohave", `${s.nk}:${s.has ? "n" : "y"}`);
+    // からっぽの てが 2つ ならぶと みわけられないので、ほかの ものは いつも「もってる」え
+    const others = shuffle(s.f.items.filter(x => x.endsWith(":y") && !x.startsWith(s.nk + ":")));
+    return [opp, ...others.map(x => sentence("dohave", x))].slice(0, count);
+  }
+  // かぞえる文：おなじ ものの、ちがう かず
+  if (s.f.count) {
+    const pool = shuffle((s.n <= 10 ? SMALL_NUMS : BIG_NUMS).filter(x => x !== s.n));
+    return pool.slice(0, count).map(x => sentence("count", `${s.nk}:${x}`));
+  }
+  const out = [];
+  const sameKind = shuffle(learned.filter(x => x !== s.fid && !FRAMES[x].answer && FRAMES[x].kind === s.f.kind));
+  for (const fx of sameKind) { if (out.length < count) out.push(sentence(fx, s.iid)); }
+  const others = shuffle(s.f.items.filter(x => x !== s.iid));
+  for (const ix of others) { if (out.length < count) out.push(sentence(s.fid, ix)); }
+  return out;
+}
+function makeQuiz(stage) {
+  const learned = learnedFrames(stage);
+  const cur = STAGES[stage];
+  const n = cur === "mix" ? 6 : 4;
+  const qs = [];
+  for (let k = 0; k < n; k++) {
+    // はんぶんは いまの文、のこりは ふくしゅう
+    const fid = (cur !== "mix" && (k % 2 === 0 || learned.length === 1)) ? cur : pick(learned);
+    const f = FRAMES[fid];
+    if (f.answer) {
+      const yes = Math.random() < .5;
+      qs.push({ type: "listen", target: yes ? YES : NO, options: shuffle([YES, NO]) });
+      continue;
+    }
+    const s = sentence(fid, pick(f.items));
+    const type = k % 2 === 0 ? "listen" : "which";
+    const opts = shuffle([s, ...distractors(s, learned, type === "listen" ? 2 : 1)]);
+    qs.push({ type, target: s, options: opts });
+  }
+  return qs;
+}
+
+async function showQuizIntro(stage) {
+  const f = frameOf(stage);
+  const id = newScreen(`${stageNo(stage)}. クイズ`, showHome, f.color);
+  const bubble = talkBox();
+  const row = el(`<div class="row"><button class="btn main">クイズ スタート ▶</button></div>`);
+  row.querySelector("button").onclick = () => runQuiz(stage);
+  app.append(row);
+  await talk(id, bubble, [["ja", "よく できたね！ さいごは クイズだよ。 よーく きいてね。"]]);
+}
+
+function runQuiz(stage) {
+  const qs = makeQuiz(stage);
+  const state = { miss: 0 };
+  let i = 0;
+  const next = () => (i < qs.length ? quizOne(stage, qs, i++, state, next) : showClear(stage, state.miss));
+  next();
+}
+
+async function quizOne(stage, qs, idx, state, next) {
+  const q = qs[idx];
+  const color = q.target.f ? q.target.f.color : FRAMES.doyoulike.color;
+  const id = newScreen(`${stageNo(stage)}. クイズ ${idx + 1}/${qs.length}`, showHome, color);
+  app.append(progressDots(qs.length, idx));
+  const bubble = talkBox();
+  let top;
+  if (q.type === "listen") {
+    top = el(`<button class="speaker" aria-label="もういちど きく">🔊</button>`);
+  } else {
+    top = bigCard(q.target);
+  }
+  app.append(top);
+  const names = ["あか", "あお", "きいろ"];
+  const box = el(`<div class="choices"></div>`);
+  q.options.forEach((o, k) => {
+    // 「どっちかな」は耳で選ぶクイズなので、せんたくしに絵は出さない（絵を出すと見くらべるだけで当たってしまう）
+    if (q.type === "which") {
+      box.append(el(`<button class="choice c${k}"><span>🔊</span><span class="lbl">${names[k]}</span></button>`));
+      return;
+    }
+    const label = o.icon === "👍" || o.icon === "👎" ? o.en : "";
+    const face = o.f && o.f.hold ? handHtml(o) : o.f && o.f.num ? `<span class="bignum huge">${o.n}</span>` : o.f && o.f.count ? countHtml(o) :`<span>${o.icon}${o.pic ? " " + o.pic : ""}</span>`;
+    box.append(el(`<button class="choice c${k}">${face}${label ? `<span class="lbl en">${esc(label)}</span>` : ""}</button>`));
+  });
+  app.append(box);
+  const btns = [...box.children];
+  let locked = true, done = false;
+
+  async function play() {
+    locked = true;
+    if (q.type === "listen") {
+      if (!await talk(id, bubble, [["ja", "どれかな？"], ["en", q.target.en]])) return;
+    } else {
+      const pre = q.target.f && q.target.f.hold ? [["en", q.target.ask]] : [];
+      if (!await talk(id, bubble, [...pre, ["ja", "この えを えいごで いうと、どっちかな？ よく きいてね。"]])) return;
+      for (let k = 0; k < q.options.length; k++) {
+        btns.forEach(b => b.classList.remove("reading"));
+        btns[k].classList.add("reading");
+        if (!await talk(id, null, [["ja", names[k] + "は"], ["en", q.options[k].en]])) return;
+      }
+      btns.forEach(b => b.classList.remove("reading"));
+    }
+    locked = false;
+  }
+  top.onclick = () => { if (!done) { speechSynthesis.cancel(); play(); } };
+  btns.forEach((b, k) => b.onclick = async () => {
+    if (done) return;
+    if (locked) { speechSynthesis.cancel(); locked = false; btns.forEach(x => x.classList.remove("reading")); }
+    const o = q.options[k];
+    if (o === q.target) {
+      done = true;
+      b.classList.add("good"); soundOk(); celebrate("⭕");
+      if (!await talk(id, bubble, [["ja", "せいかい！"], ["en", q.target.en]])) return;
+      await wait(400);
+      if (alive(id)) next();
+    } else {
+      state.miss++;
+      b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); soundNg();
+      if (!await talk(id, bubble, [["ja", "ちがうよ。 もういっかい きいてね。"]])) return;
+      play();
+    }
+  });
+  play();
+}
+
+// =====================================================================
+// ④ クリア
+// =====================================================================
+async function showClear(stage, miss) {
+  const f = frameOf(stage);
+  const stars = miss === 0 ? 3 : miss <= 2 ? 2 : 1;
+  store.stars[STAGES[stage]] = Math.max(store.stars[STAGES[stage]] || 0, stars); save();
+  const id = newScreen("クリア！", showHome, f.color);
+  soundClear(); celebrate("🎉");
+  app.append(el(`<div class="bigstars">${"<span>⭐</span>".repeat(stars)}</div>`));
+  const bubble = talkBox();
+  const nx = nextInTrack(stage);
+  const hasNext = nx >= 0;
+  const row = el(`<div class="row"><button class="btn">🏠 ホーム</button><button class="btn">🔁 もういちど</button>${hasNext ? `<button class="btn main">つぎの ステージ ▶</button>` : ""}</div>`);
+  const b = row.querySelectorAll("button");
+  b[0].onclick = showHome; b[1].onclick = () => showTeach(stage);
+  if (hasNext) b[2].onclick = () => showTeach(nx);
+  app.append(row);
+  const nextF = hasNext ? frameOf(nx) : null;
+  await talk(id, bubble, [
+    ["en", `${pick(PRAISE)}, ${kidName()}!`],
+    ["ja", hasNext ? `クリア！ つぎは「${nextF.jaKey}」だよ。` : `${trackOf(stage).name}は ぜんぶ クリア！ すごいね！`],
+  ]);
+}
+
+// =====================================================================
+// おとなの せってい
+// =====================================================================
+function showSettings() {
+  newScreen("おとなの せってい", showHome);
+  const p = el(`<div class="panel">
+    <h2>せってい</h2>
+    <label><input type="checkbox" id="sMic"> マイクを つかう（こえが きこえたら すすむ。発音の正しさは判定しません）</label>
+    <label><input type="checkbox" id="sAll"> ぜんぶの ステージを あける</label>
+    <label>ほめるときの なまえ（えいご）：<input type="text" id="sName"></label>
+    <div class="row" style="justify-content:flex-start"><button class="btn small" id="sReset">⭐ を ぜんぶ けす</button></div>
+  </div>`);
+  app.append(p);
+  const mic = p.querySelector("#sMic"), all = p.querySelector("#sAll"), name = p.querySelector("#sName");
+  mic.checked = store.mic; all.checked = store.unlockAll; name.value = store.name;
+  mic.onchange = () => { store.mic = mic.checked; save(); };
+  all.onchange = () => { store.unlockAll = all.checked; save(); };
+  name.oninput = () => { store.name = name.value.trim() || "friend"; save(); };
+  // けす操作は画面内で2かい おして かくにんする
+  const resetBtn = p.querySelector("#sReset");
+  resetBtn.onclick = () => {
+    if (resetBtn.dataset.sure) { store.stars = {}; save(); showHome(); return; }
+    resetBtn.dataset.sure = "1"; resetBtn.textContent = "⚠️ もういちど おすと けします";
+  };
+
+  const rows = STAGES.map((fid, i) => {
+    const f = frameOf(i);
+    const head = posInTrack(i) === 0 ? `<tr><td colspan="3"><b>${trackOf(i).icon} ${esc(trackOf(i).name)}</b></td></tr>` : "";
+    const ex = fid === "mix" ? "ここまでの文を まぜて れんしゅう"
+      : fid === "num" ? "「13」は？ → Thirteen（1〜31）"
+      : fid === "count" ? "How many apples? → Three apples!（2こ以上で s。11〜31も出る）"
+      : fid === "dohave" ? "Do you have a hat? → 手にあれば Yes, I have a hat. / なければ No, I don't have a hat."
+      : (FRAMES[fid].answer ? "Do you like apples? → Yes, I do! / No, I don't." : sentence(fid, FRAMES[fid].items[0]).en);
+    return head + `<tr><td>${stageNo(i)}</td><td>${f.icon} <b class="en">${esc(f.key)}</b><br>${esc(f.jaKey)}</td><td class="en">${esc(ex)}</td></tr>`;
+  }).join("");
+  app.append(el(`<div class="panel">
+    <h2>あそびかた（おとな向け）</h2>
+    1つのステージは ①おしえて → ②いってみよう → ③クイズ の順に進みます。<br>
+    ②では ぺんたが日本語で「○○は えいごで なんていうかな？」と聞きます。だまっていると、まず「まほうのことば」（I like など、かわらない部分）だけをヒントに出し、それでも言えなければ答えを読みます。<br>
+    ③のクイズは「同じ絵で、まほうのことばだけ違う」選択肢を出すので、I like と I want の違いを聞き分ける練習になります。<br>
+    2つ目以降のステージでは、前の文が1つ混ざって復習になります。<br>
+    ホームは「おしゃべり じま」と「かず じま」の2つ。しまごとに順番に開きます（かず じまは最初から遊べます）。まだ開いていないステージも「おしえて」だけは のぞけます。
+  </div>`));
+  app.append(el(`<div class="panel"><h2>カリキュラム</h2><table>${rows}</table></div>`));
+}
+
+showHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="3歳から、おうちで英語にふれられる『はじめての えいご かいわ』の公開用見本です。">
+  <title>はじめての えいご かいわ｜おうちえいご</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Kiwi+Maru:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coral: #E2805A;
+      --coral-deep: #C9673F;
+      --cream: #F3EEE7;
+      --yellow: #F3E27C;
+      --brown: #4A3B32;
+      --muted: #806f63;
+      --white: #fffdf9;
+      --line: #eadfd4;
+      --shadow: 0 16px 40px rgba(92, 66, 50, .10), 0 3px 8px rgba(92, 66, 50, .06);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--brown); background: var(--cream);
+      font-family: "Kiwi Maru", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.7; font-size: 14px; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid rgba(226,128,90,.38); outline-offset: 3px; }
+    .page { max-width: 1180px; margin: 0 auto; padding: 20px 22px 76px; }
+    .notice { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: .04em; margin: 0 0 11px; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, .9fr) minmax(390px, 1.1fr); gap: 28px; align-items: center;
+      padding: clamp(25px, 4vw, 50px); border-radius: 32px; background: #FFF8F1; border: 2px solid #F5DCCB;
+      box-shadow: var(--shadow); overflow: hidden; position: relative;
+    }
+    .hero::before { content: ""; position: absolute; width: 250px; height: 250px; border-radius: 50%; background: rgba(226,128,90,.14); left: -100px; top: -110px; }
+    .hero::after { content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%; background: rgba(243,226,124,.45); right: 35%; bottom: -110px; }
+    .hero-copy, .hero-visual { position: relative; z-index: 1; }
+    .brand-mark { font-family: Caveat, cursive; color: #9A4A28; font-size: 21px; margin-bottom: 14px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-weight: 500; }
+    h1 { color: #3B2E26; font-size: clamp(26px, 3vw, 34px); line-height: 1.35; letter-spacing: .02em; margin-bottom: 13px; }
+    .lead { font-size: clamp(16px, 2vw, 20px); margin-bottom: 23px; }
+    .hero .primary { background: var(--brown); color: #fff; font-size: 15px; letter-spacing: .06em; padding: 14px 26px; box-shadow: 0 6px 0 rgba(74,59,50,.18); }
+    .hero .primary:hover { background: #382c26; transform: translateY(-1px); }
+    .button { display: inline-block; border: 0; border-radius: 999px; padding: 10px 18px; text-decoration: none; transition: .2s ease; }
+    .button:hover { transform: translateY(-1px); }
+    .button.yellow { background: var(--yellow); color: var(--brown); box-shadow: 0 4px 0 rgba(182,155,48,.16); }
+    .hero-visual { min-height: 310px; border-radius: 24px; overflow: hidden; background: #f9eedf; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
+    .hero-visual img { display: block; width: 100%; height: 100%; min-height: 310px; object-fit: cover; }
+    .section { margin-top: 54px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+    .section-heading h2 { margin: 0; font-size: clamp(23px, 3vw, 34px); line-height: 1.35; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .marker { background: linear-gradient(transparent 56%, var(--yellow) 56%); padding: 0 .08em; }
+    .caveat { font-family: Caveat, cursive; color: var(--coral-deep); font-size: 26px; line-height: 1; margin-bottom: 5px; }
+    .intro-card, .card, .app-frame, .cta { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .intro-card { padding: 24px 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .8fr); gap: 26px; align-items: center; }
+    .intro-card h2 { font-size: 20px; margin: 0 0 8px; }
+    .intro-card p { margin: 0; color: var(--muted); }
+    .mini-key { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+    .mini-key div { background: #fff8f1; border-radius: 14px; padding: 12px 13px; color: var(--muted); font-size: 12px; }
+    .mini-key b { display: block; color: var(--brown); font-size: 17px; font-weight: 500; }
+    .worries-intro { color: var(--muted); margin-bottom: 16px; }
+    .worry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .worry-card { min-height: 190px; perspective: 1000px; cursor: pointer; }
+    .worry-inner { height: 100%; min-height: 190px; position: relative; transform-style: preserve-3d; transition: transform .55s ease; }
+    .worry-card.is-flipped .worry-inner { transform: rotateY(180deg); }
+    .worry-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 20px; border: 1px solid var(--line); box-shadow: 0 9px 20px rgba(92,66,50,.07); display: flex; flex-direction: column; justify-content: space-between; }
+    .worry-face.front { background: #fffaf5; }
+    .worry-face.back { background: #fff1e8; transform: rotateY(180deg); border-color: #f1cdb8; }
+    .worry-label { color: var(--coral-deep); font-size: 12px; }
+    .worry-face p { margin: 11px 0 0; font-size: 18px; line-height: 1.6; }
+    .click { text-align: right; color: var(--coral-deep); font-family: Caveat, cursive; font-size: 24px; line-height: 1; }
+    .back-note { color: var(--muted); font-size: 12px; }
+    .try-heading { margin-bottom: 22px; }
+    .try-heading p { margin: 7px 0 0; color: var(--muted); }
+    .app-frame { padding: 17px; display: flex; justify-content: center; background: #fffaf5; }
+    .phone-wrap { width: 430px; max-width: 100%; padding: 15px; border-radius: 38px; background: #fff; box-shadow: 0 16px 32px rgba(74,59,50,.16), inset 0 0 0 1px #eadfd4; }
+    .phone-wrap iframe { display: block; width: 390px; max-width: 100%; height: 760px; border: 0; border-radius: 26px; background: #b8ecff; }
+    .open-app { text-align: center; margin: 15px 0 0; }
+    .open-app a { color: var(--coral-deep); text-decoration: none; border-bottom: 1px solid #e3b8a3; }
+    .words { margin: 17px 0 0; padding: 15px 18px; background: #fffaf5; border-radius: 15px; color: var(--muted); font-size: 12px; }
+    .words b { color: var(--coral-deep); font-weight: 500; }
+    .cta { margin-top: 54px; padding: 28px 32px; background: var(--brown); color: #fffaf5; border-color: var(--brown); display: flex; justify-content: space-between; align-items: center; gap: 22px; }
+    .cta h2 { margin: 0 0 7px; font-size: clamp(19px, 2.6vw, 28px); }
+    .cta p { margin: 0; color: #eadfd4; }
+    footer { text-align: center; color: var(--muted); font-size: 11px; margin-top: 25px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .worry-inner { transition: none; } }
+    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-visual, .hero-visual img { min-height: 250px; } .worry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) {
+      .page { padding: 13px 12px 55px; }
+      .hero { padding: 25px 21px; border-radius: 24px; gap: 17px; }
+      .hero-visual, .hero-visual img { min-height: 210px; }
+      .section { margin-top: 40px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 8px; }
+      .intro-card { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+      .worry-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 12px 12px; margin: 0 -12px; }
+      .worry-card { flex: 0 0 82%; min-height: 175px; scroll-snap-align: center; }
+      .worry-inner { min-height: 175px; }
+      .worry-face p { font-size: 17px; }
+      .app-frame { padding: 8px; border-radius: 18px; }
+      .phone-wrap { width: 100%; padding: 8px; border-radius: 25px; }
+      .phone-wrap iframe { width: 100%; height: 78vh; min-height: 560px; border-radius: 19px; }
+      .cta { display: block; padding: 24px 21px; }
+      .cta .button { margin-top: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="notice">※見本です。データはこの端末にだけ保存されます</p>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="brand-mark">おうちえいご</div>
+        <h1 id="hero-title">3歳から、<br>おうちで えいご かいわ</h1>
+        <p class="lead">タップして、聞いて、まねして。</p>
+        <a class="button primary" href="#try">あそんでみる</a>
+      </div>
+      <div class="hero-visual"><img src="img/hero.webp" alt="タブレットで英語を楽しむ子どもを、親とペンギンが見守っているイラスト"></div>
+    </section>
+
+    <section class="section" aria-labelledby="intro-title">
+      <div class="intro-card">
+        <div>
+          <div class="caveat">このアプリについて</div>
+          <h2 id="intro-title">ことばカード・クイズ・まねっこ会話で、英語にふれるアプリです</h2>
+          <p>絵をタップすると英語で読み上げます。ステージを進めると、「How many?」のような短い会話もできるように。</p>
+        </div>
+        <div class="mini-key" aria-label="アプリの特徴">
+          <div><b>タップ</b>絵と声であそぶ</div>
+          <div><b>まねっこ</b>聞いて言ってみる</div>
+          <div><b>クイズ</b>聞き分けて答える</div>
+          <div><b>ずかん</b>覚えたことばを見る</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="worries-title">
+      <div class="section-heading"><div><h2 id="worries-title">こんなお困りごと、ありませんか？</h2></div><p>カードを押すと解決策が出ます</p></div>
+      <div class="worry-grid">
+        <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><span class="worry-label">お困りごと</span><p>英語を教えたいけれど、親の発音に自信がない</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><span class="worry-label">解決</span><p>絵をタップすると、英語の声で読み上げます</p></div><div class="back-note">もう一度押すともどります</div></div></div></article>
+        <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><span class="worry-label">お困りごと</span><p>英語の動画を見せても、見ているだけで口に出さない</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><span class="worry-label">解決</span><p>まねして言う・答えるステージで、自分から話せるように</p></div><div class="back-note">もう一度押すともどります</div></div></div></article>
+        <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><span class="worry-label">お困りごと</span><p>教材を買っても、すぐにあきてしまう</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><span class="worry-label">解決</span><p>ステージをクリアすると進めるので、ゲームのように続けられます</p></div><div class="back-note">もう一度押すともどります</div></div></div></article>
+        <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><span class="worry-label">お困りごと</span><p>子どもが好きなもので遊ばせたい</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><span class="worry-label">解決</span><p>くだもの・のりもの・どうぶつなど、身近なことばから始めます</p></div><div class="back-note">もう一度押すともどります</div></div></div></article>
+        <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><span class="worry-label">お困りごと</span><p>どこまで覚えたのか分からない</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><span class="worry-label">解決</span><p>覚えたことばには ⭐ がついて、ずかんで見られます</p></div><div class="back-note">もう一度押すともどります</div></div></div></article>
+        <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><span class="worry-label">お困りごと</span><p>3歳でも1人でさわれるアプリが少ない</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><span class="worry-label">解決</span><p>文字が読めなくても、絵と声だけで遊べます</p></div><div class="back-note">もう一度押すともどります</div></div></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="try" aria-labelledby="try-title">
+      <div class="section-heading try-heading"><div><div class="caveat">let's try!</div><h2 id="try-title"><span class="marker">まずはお試し！</span></h2></div><p>ここから下は、実際にさわれる見本です。音が出ます</p></div>
+      <div class="app-frame"><div class="phone-wrap"><iframe src="app.html" title="はじめての えいご かいわ アプリ見本" allow="microphone; autoplay"></iframe></div></div>
+      <p class="open-app"><a href="app.html" target="_blank" rel="noopener">大きな画面でひらく →</a></p>
+      <p class="words"><b>ことば</b>　まねっこ会話＝アプリが言った英語を、まねして言う練習</p>
+    </section>
+
+    <section class="cta"><div><h2>お子さんや生徒さんに合わせた、学習アプリをお作りします</h2><p>好きなことばや、教室の教材に合わせて。</p></div><a class="button yellow" href="../../contact.html?from=eigo">相談する →</a></section>
+    <footer>おうちえいご｜公開用の見本です</footer>
+  </main>
+  <script>
+    document.querySelectorAll('.worry-card').forEach((card) => {
+      card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+    });
+  </script>
+</body>
+</html>
