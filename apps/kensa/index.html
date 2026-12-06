@@ -92,8 +92,12 @@ a{color:inherit}
 @media (max-width:560px){.container{width:min(100% - 20px,1120px)}.notice{font-size:11px}.hero{border-radius:20px;padding:22px 18px;gap:20px}.hero h1{font-size:30px}.hero .lead{font-size:16px}.hero-visual img{min-height:200px;max-height:260px}.info-card{padding:20px 19px}.info-card h2{font-size:19px}.worries{display:flex;overflow-x:auto;gap:12px;padding-bottom:8px;scroll-snap-type:x mandatory}.worry-card{min-width:82vw;scroll-snap-align:start}.scroll-hint{display:block}.demo-wrap{padding:10px;border-radius:17px}.tabs{gap:6px}.tab{padding:10px 7px;border-radius:13px}.tab strong{font-size:13px}.tab small{font-size:10px}.app-main{padding:10px}.app-top{padding:13px 12px;display:block}.app-top p{margin-top:2px}.app-stage h1{font-size:24px}.app-stage .lead{font-size:14px}.switches,.cues{grid-template-columns:1fr}.vals{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(90px,1fr) auto;gap:6px}.row .m{grid-column:1/-1}.cta{padding:24px 20px}.cta h2{font-size:19px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.worry-card{transition:none}}
 </style>
+<script>function kensaTop(){var e=document.querySelector(".tabs");if(!e)return;var r=e.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.6)e.scrollIntoView({behavior:"smooth",block:"start"});}</script>
 </head>
 <body>
+<style>.omega-back{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0 16px;padding:8px 18px;border-radius:999px;background:#fff;border:1.5px solid #E2805A;color:#C9673F;font:15px/1.2 "Kiwi Maru",sans-serif;text-decoration:none;position:relative;z-index:30}.omega-back:hover{background:#E2805A;color:#fff}</style>
+<a class="omega-back" href="../../works.html" onclick="if(document.referrer&&document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false;}">← 一覧にもどる</a>
+
 <main class="container">
   <p class="notice">※架空のクリニックの見本です。データはこの端末にだけ保存されます</p>
   <section class="hero">
@@ -190,7 +194,7 @@ function drawRail(){
   var m = results.reduce(function(a,r){return a+r.max;},0);
   document.getElementById("xray-pill").textContent = m ? "得点 "+g+" / "+m : "得点 --";
 }
-function next(){ clearTimers(); step++; render(); window.scrollTo(0,0); }
+function next(){ clearTimers(); step++; render(); kensaTop(); }
 
 /* ================= 1. オーダー ================= */
 function renderOrder(){
@@ -633,7 +637,7 @@ function render結果(){
   + '</div>'
   + '<div class="actions"><button class="go" id="xray-again">もう一度</button></div>';
   document.getElementById("xray-again").onclick = function(){
-    results=[]; ST={tubeY:0,field:1,cues:0,insp:0}; step=0; render(); window.scrollTo(0,0);
+    results=[]; ST={tubeY:0,field:1,cues:0,insp:0}; step=0; render(); kensaTop();
   };
 }
 
@@ -670,7 +674,7 @@ function drawRail(){
   var m = results.reduce(function(a,r){return a+r.max;},0);
   document.getElementById("spiro-pill").textContent = m ? "得点 "+g+" / "+m : "得点 --";
 }
-function next(){ clearTimers(); step++; render(); window.scrollTo(0,0); }
+function next(){ clearTimers(); step++; render(); kensaTop(); }
 
 /* ================= 1. 準備 ================= */
 var PREP = [
@@ -955,7 +959,7 @@ function render結果(){
   + '<div class="hintbox">実際は同じ測定を<b>3回</b>行い、いちばんよい値と再現性で採用を決めます。ここでは1回分だけを練習しています。</div>'
   + '<div class="actions"><button class="go" id="spiro-again">もう一度</button></div>';
   document.getElementById("spiro-again").onclick = function(){
-    results=[]; RES={fvc:0,fev1:0,pef:0,q:[0,0,0]}; step=0; render(); window.scrollTo(0,0);
+    results=[]; RES={fvc:0,fev1:0,pef:0,q:[0,0,0]}; step=0; render(); kensaTop();
   };
 }
 
@@ -991,7 +995,7 @@ function drawRail(){
   var m = results.reduce(function(a,r){return a+r.max;},0);
   document.getElementById("pico-pill").textContent = m ? "得点 "+g+" / "+m : "得点 --";
 }
-function next(){ clearTimers(); step++; render(); window.scrollTo(0,0); }
+function next(){ clearTimers(); step++; render(); kensaTop(); }
 
 /* ---------- 機器の絵 ---------- */
 function person(mode){
@@ -1262,7 +1266,7 @@ function render結果(){
   + '</div>'
   + '<div class="actions"><button class="go" id="pico-again">もう一度</button></div>';
   document.getElementById("pico-again").onclick = function(){
-    results=[]; M={held:0,blow:0,ppm:0}; step=0; render(); window.scrollTo(0,0);
+    results=[]; M={held:0,blow:0,ppm:0}; step=0; render(); kensaTop();
   };
 }
 
