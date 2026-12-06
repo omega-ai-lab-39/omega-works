@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="さくら通りリハビリ病院の土曜・連休の出勤シフト表の公開用見本">
-  <title>さくら通りリハビリ病院｜土曜・連休の出勤シフト表</title>
+  <title>さくら通りリハビリ病院｜土曜・連休の休日出勤シフト表</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Kiwi+Maru:wght@300;400;500&display=swap" rel="stylesheet">
@@ -234,6 +234,51 @@
     .try-head h2 { font-size: clamp(24px, 3vw, 30px); margin: 0; }
     .try-head h2 span { background: linear-gradient(transparent 62%, rgba(243,226,124,.8) 62%); }
     .try-head p { margin: 0; color: #6B5A4E; }
+    .h1-small { display: inline-block; font-size: .58em; letter-spacing: .06em; margin-bottom: 4px; }
+    .words { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+    .words b { margin-right: 0 !important; }
+    .leave-tag { display: inline-block; font-style: normal; font-size: 10px; line-height: 1.5; padding: 0 6px; border-radius: 999px; background: #EDE3F2; color: #5E4470; border: 1px solid #D9C6E3; margin-left: 6px; vertical-align: middle; }
+    .leave-tag.ikukyu { background: #E3EEF4; color: #2F5869; border-color: #C3DCE8; }
+    .lock.edit { background: #FFF4C9; color: #6B5A1E; }
+    .setting-row select, .setting-row input { min-width: 0; width: 100%; padding: 7px 9px; color: var(--brown); background: var(--white); border: 1px solid #D9C9BB; border-radius: 9px; font-size: 14px; }
+    .unit { display: flex; align-items: center; gap: 6px; }
+    .unit em { font-style: normal; color: var(--brown); font-size: 14px; }
+    .team-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+    .team-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 10px; border-radius: 10px; background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--team); font-size: 12px; }
+    .stepper { display: flex; align-items: center; gap: 4px; }
+    .stepper button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid #D9C9BB; background: #fff; color: var(--brown); font-size: 15px; line-height: 1; padding: 0; }
+    .stepper button:disabled { opacity: .35; cursor: default; }
+    .stepper output { min-width: 34px; text-align: center; font-size: 14px; }
+    .hol-rows { display: grid; gap: 8px; }
+    .hol-row { display: grid; grid-template-columns: 120px minmax(0,1fr) auto minmax(0,1fr); gap: 6px; align-items: center; }
+    .hol-row input { min-width: 0; width: 100%; padding: 6px 8px; color: var(--brown); background: var(--white); border: 1px solid #D9C9BB; border-radius: 9px; font-size: 13px; }
+    .hol-name { font-size: 13px; line-height: 1.3; }
+    .hol-name small { display: block; color: var(--muted); font-size: 10.5px; }
+    .tilde { color: var(--muted); }
+    .setting-block.locked { background: #f7f3ee; border-style: dashed; }
+    .lock-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; }
+    .lock-row h3 { margin: 0 !important; }
+    .leave-row { display: grid; grid-template-columns: 120px minmax(0,1fr) auto minmax(0,1fr); gap: 6px; align-items: center; font-size: 13px; }
+    .leave-row input { min-width: 0; width: 100%; padding: 6px 8px; color: var(--muted); background: #efe9e2; border: 1px solid var(--line); border-radius: 9px; font-size: 13px; }
+    .leave-rows { display: grid; gap: 8px; }
+    .leave-note { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: #F6F0F8; color: #4E3A5C; font-size: 12px; }
+    .big-auto { position: relative; font-size: 17px; letter-spacing: .06em; padding: 15px 30px; background: var(--yellow); color: #3B2E26; border: 2px solid #E0C24E; box-shadow: 0 6px 0 #D2B13E; animation: bob 2.6s ease-in-out infinite; }
+    .big-auto .spark { display: inline-block; margin-right: 6px; animation: twinkle 1.6s ease-in-out infinite; }
+    .big-auto::after { content: ""; position: absolute; inset: -5px; border-radius: 999px; border: 3px solid rgba(226,128,90,.6); animation: ring 1.8s ease-out infinite; pointer-events: none; }
+    .big-auto:hover { background: #F7EA9A; transform: translateY(-2px); }
+    .big-auto:active { transform: translateY(4px); box-shadow: 0 2px 0 #D2B13E; animation: none; }
+    .poke { position: relative; margin-left: 8px; padding: 6px 13px; border-radius: 999px; background: #3B2E26; color: #fff; font-size: 13px; animation: poke 1.2s ease-in-out infinite; }
+    .poke::before { content: ""; position: absolute; left: -6px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-left: 0; border-right-color: #3B2E26; }
+    body.tried .poke { display: none; }
+    body.tried .big-auto::after { display: none; }
+    @keyframes ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.22, 1.5); opacity: 0; } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(15deg); } }
+    @keyframes poke { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-5px); } }
+    #matrix.pop td.cell.on { animation: popin .45s ease-out; }
+    @keyframes popin { 0% { transform: scale(.4); opacity: .2; } 100% { transform: scale(1); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .big-auto, .big-auto .spark, .poke, #matrix.pop td.cell.on { animation: none !important; } .big-auto::after { display: none; } }
+    @media (max-width: 560px) { .team-rows { grid-template-columns: 1fr; } .hol-row, .leave-row { grid-template-columns: 1fr 1fr; } .hol-name, .leave-row .hol-name { grid-column: 1 / -1; } .tilde { display: none; } .poke { display: none; } }
   </style>
 </head>
 <body>
@@ -242,7 +287,7 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
         <div class="brand-mark">さくら通りリハビリ病院</div>
-        <h1 id="page-title">土曜・連休の<br>出勤シフト表</h1>
+        <h1 id="page-title"><span class="h1-small">土曜・連休の</span><br>休日出勤シフト表</h1>
         <p class="lead">土曜も連休も、みんなで公平に。</p>
         <button class="button primary" id="heroAuto">自動で割り当ててみる</button>
       </div>
@@ -250,40 +295,41 @@
     </section>
 
     <section class="section guide" aria-labelledby="guide-title">
-      <div><div class="eyebrow">この表の見かた</div><h2 id="guide-title">リハビリ科の20人で、土曜日と連休の出勤を順番に回す表です</h2><p>●＝その日に出勤。だれかに偏らないよう、ボタンひとつで自動で振り分けます。</p></div>
+      <div><div class="eyebrow">この表の見かた</div><h2 id="guide-title">リハビリ科の<span id="guideCount">20</span>人で、土曜日と連休の出勤を順番に回す表です</h2><p>だれかに偏らないよう、ボタンひとつで自動で振り分けます。</p></div>
     </section>
 
     <section class="section" aria-labelledby="feature-title">
       <div class="section-title"><h2 id="feature-title">こんなお困りごと、ありませんか？</h2><p>リハビリ科の現場の声から生まれた表です</p></div>
-      <p class="worry-tip">カードを押すと、くるんと回って解決策が出ます</p>
+      <p class="worry-tip">カードを押すと解決策が出ます</p>
       <div class="worry-grid">
-        <button type="button" class="worry" aria-pressed="false"><span class="flip"><span class="face front"><span class="badge">お困りごと</span><span class="q">ゴールデンウィークもシルバーウィークも、同じ人が出勤になってしまった</span><span class="hint">タップで解決策 ↻</span></span><span class="face back"><span class="badge">解決</span><span class="a">連休どうしで、同じ人が重なりにくくします</span><span class="hint">もう一度タップでもどる</span></span></span></button>
-        <button type="button" class="worry" aria-pressed="false"><span class="flip"><span class="face front"><span class="badge">お困りごと</span><span class="q">チームによって回り方がちがい、「なんで私ばかり」と不満が出る</span><span class="hint">タップで解決策 ↻</span></span><span class="face back"><span class="badge">解決</span><span class="a">チームに関係なく、全員の出勤回数をそろえます</span><span class="hint">もう一度タップでもどる</span></span></span></button>
-        <button type="button" class="worry" aria-pressed="false"><span class="flip"><span class="face front"><span class="badge">お困りごと</span><span class="q">気づくと、2週続けて出勤の人がいた</span><span class="hint">タップで解決策 ↻</span></span><span class="face back"><span class="badge">解決</span><span class="a">前回出た人はなるべく外します。どうしても無理な日は ⚠ でお知らせ</span><span class="hint">もう一度タップでもどる</span></span></span></button>
-        <button type="button" class="worry" aria-pressed="false"><span class="flip"><span class="face front"><span class="badge">お困りごと</span><span class="q">せっかく1年分作ったのに、急な産休でやり直しに</span><span class="hint">タップで解決策 ↻</span></span><span class="face back"><span class="badge">解決</span><span class="a">お休みの期間を入れて、ボタンを押すだけで作り直せます</span><span class="hint">もう一度タップでもどる</span></span></span></button>
-        <button type="button" class="worry" aria-pressed="false"><span class="flip"><span class="face front"><span class="badge">お困りごと</span><span class="q">産休・育休明けの人も公平にしたいけれど、回数の数え方が難しい</span><span class="hint">タップで解決策 ↻</span></span><span class="face back"><span class="badge">解決</span><span class="a">働く期間に合わせて、出勤回数を自動で少なめに調整します</span><span class="hint">もう一度タップでもどる</span></span></span></button>
-        <button type="button" class="worry" aria-pressed="false"><span class="flip"><span class="face front"><span class="badge">お困りごと</span><span class="q">年末年始の手当の「ある日・ない日」で不満が出た</span><span class="hint">タップで解決策 ↻</span></span><span class="face back"><span class="badge">解決</span><span class="a">手当の日に印をつけて、だれが何回当たったかをひと目で</span><span class="hint">もう一度タップでもどる</span></span></span></button>
+        <button type="button" class="worry" aria-pressed="false"><span class="flip"><span class="face front"><span class="badge">お困りごと</span><span class="q">ゴールデンウィークもシルバーウィークも、同じ人が出勤になってしまった</span><span class="hint click">Click!</span></span><span class="face back"><span class="badge">解決</span><span class="a">連休どうしで、同じ人が重なりにくくします</span><span class="hint">もう一度押すともどる</span></span></span></button>
+        <button type="button" class="worry" aria-pressed="false"><span class="flip"><span class="face front"><span class="badge">お困りごと</span><span class="q">チームによって回り方がちがい、「なんで私ばかり」と不満が出る</span><span class="hint click">Click!</span></span><span class="face back"><span class="badge">解決</span><span class="a">チームに関係なく、全員の出勤回数をそろえます</span><span class="hint">もう一度押すともどる</span></span></span></button>
+        <button type="button" class="worry" aria-pressed="false"><span class="flip"><span class="face front"><span class="badge">お困りごと</span><span class="q">気づくと、2週続けて出勤の人がいた</span><span class="hint click">Click!</span></span><span class="face back"><span class="badge">解決</span><span class="a">前回出た人はなるべく外します。どうしても無理な日は ⚠ でお知らせ</span><span class="hint">もう一度押すともどる</span></span></span></button>
+        <button type="button" class="worry" aria-pressed="false"><span class="flip"><span class="face front"><span class="badge">お困りごと</span><span class="q">せっかく1年分作ったのに、急な産休でやり直しに</span><span class="hint click">Click!</span></span><span class="face back"><span class="badge">解決</span><span class="a">お休みの期間を入れて、ボタンを押すだけで作り直せます</span><span class="hint">もう一度押すともどる</span></span></span></button>
+        <button type="button" class="worry" aria-pressed="false"><span class="flip"><span class="face front"><span class="badge">お困りごと</span><span class="q">産休・育休明けの人も公平にしたいけれど、回数の数え方が難しい</span><span class="hint click">Click!</span></span><span class="face back"><span class="badge">解決</span><span class="a">働く期間に合わせて、出勤回数を自動で少なめに調整します</span><span class="hint">もう一度押すともどる</span></span></span></button>
+        <button type="button" class="worry" aria-pressed="false"><span class="flip"><span class="face front"><span class="badge">お困りごと</span><span class="q">年末年始の手当の「ある日・ない日」で不満が出た</span><span class="hint click">Click!</span></span><span class="face back"><span class="badge">解決</span><span class="a">手当の日に印をつけて、だれが何回当たったかをひと目で</span><span class="hint">もう一度押すともどる</span></span></span></button>
       </div>
     </section>
 
     <div class="try-head" id="try">
       <span class="en">let's try!</span>
       <h2><span>まずはお試し！</span></h2>
-      <p>ここから下は、実際にさわれる見本です。「自動で割り当て」を押したり、右の「条件をためしに変えてみる」を切りかえてみてください。</p>
+      <p>ここから下は、実際にさわれる見本です。年度や人数、連休の日にちを変えたり、「自動で割り当て」を押したりして、試してみてください。</p>
     </div>
     <section class="section demo-layout" aria-label="シフト表の見本">
       <div class="card">
-        <div class="card-head"><div><div class="eyebrow">2026年度 / SAMPLE</div><h2>土曜・連休の出勤シフト</h2></div><span class="lock">🔒 見本では変更できません</span></div>
+        <div class="card-head"><div><div class="eyebrow" id="fyEyebrow">2026年度 / SAMPLE</div><h2>土曜・連休の休日出勤シフト</h2></div><span class="lock edit">✏️ ここは変えて試せます</span></div>
         <div class="card-body settings">
-          <div class="setting-block"><h3>年度・出勤人数</h3><div class="setting-row"><label>年度<input type="number" value="2026" disabled></label><label>1回あたりの出勤人数<input type="text" value="全体の50%" disabled></label></div><p class="setting-note">ご依頼いただくと、ここを職場の皆さんで自由に設定できます。</p></div>
-          <div class="setting-block"><h3>チームとスタッフ</h3><div class="setting-row"><label>チーム数<input type="text" value="4チーム" disabled></label><label>スタッフ数<input type="text" value="20人" disabled></label></div><p class="setting-note">ご依頼いただくと、名前の追加・削除やチーム変更もできます。</p></div>
-          <div class="setting-block"><h3>連休の期間</h3><div class="setting-row"><label>登録されている連休<input type="text" value="年末年始・GW・SW" disabled></label><label>手当日の設定<input type="text" value="年末年始" disabled></label></div><p class="setting-note">ご依頼いただくと、職場に合わせて連休や手当日を設定できます。</p></div>
+          <div class="setting-block"><h3>年度・出勤人数</h3><div class="setting-row"><label>年度<select id="setYear"><option value="2025">2025年度</option><option value="2026">2026年度</option><option value="2027">2027年度</option><option value="2028">2028年度</option><option value="2029">2029年度</option><option value="2030">2030年度</option></select></label><label>1回あたりの出勤人数（全体の何%）<span class="unit"><input type="number" id="setRatio" min="10" max="90" step="5"><em>%</em></span></label></div><p class="setting-note" id="ratioNote"></p></div>
+          <div class="setting-block"><h3>チームとスタッフ数</h3><div class="team-rows" id="setTeams"></div><p class="setting-note" id="teamNote"></p></div>
+          <div class="setting-block"><h3>連休の期間</h3><div class="hol-rows"><div class="hol-row"><span class="hol-name">年末年始<small>手当あり</small></span><input type="date" data-hol="nenmatsu" data-k="from" aria-label="年末年始のはじまり"><span class="tilde">〜</span><input type="date" data-hol="nenmatsu" data-k="to" aria-label="年末年始のおわり"></div><div class="hol-row"><span class="hol-name">GW<small>5月の大型連休</small></span><input type="date" data-hol="gw" data-k="from" aria-label="GWのはじまり"><span class="tilde">〜</span><input type="date" data-hol="gw" data-k="to" aria-label="GWのおわり"></div><div class="hol-row"><span class="hol-name">SW<small>9月の大型連休</small></span><input type="date" data-hol="sw" data-k="from" aria-label="SWのはじまり"><span class="tilde">〜</span><input type="date" data-hol="sw" data-k="to" aria-label="SWのおわり"></div></div><p class="setting-note">日付を変えると、表の連休の列が入れかわります。</p></div>
+          <div class="setting-block locked"><div class="lock-row"><h3>産休・育休の人</h3><span class="lock">🔒 見本では入力できません</span></div><div class="leave-rows" id="setLeave"></div><p class="setting-note">ご依頼いただくと、ここに休みの期間を入れるだけで、その期間は自動でお休み扱いになり、1年の目標回数も少なめになります。</p></div>
         </div>
-        <div class="table-toolbar"><button class="button yellow" id="autoBtn">自動で割り当て</button><button class="button secondary small" id="printBtn">印刷して見る</button><span class="status" id="summaryLine"></span></div>
+        <div class="table-toolbar"><button class="button big-auto" id="autoBtn"><span class="spark" aria-hidden="true">✨</span>自動で割り当て</button><span class="poke" aria-hidden="true">押してみて！</span><button class="button secondary small" id="printBtn">印刷して見る</button><span class="status" id="summaryLine"></span></div>
         <div class="message" id="message" aria-live="polite"></div>
         <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
         <div class="legend"><span><i class="swatch"></i>出勤</span><span><i class="swatch" style="background:var(--coral-deep)"></i>手当日の出勤</span><span><i class="swatch" style="background:#fff5eb;border:1px solid var(--line)"></i>手当日の列</span><span><i class="swatch leave"></i>産休・育休中（対象外）</span></div>
-        <p class="words"><b>ことば</b>手当＝休日手当がつく日（年末年始など）　／　GW・SW＝5月・9月の大型連休</p>
+        <p class="words"><b>表の見かた</b><span>●＝その日に出勤</span><span>手当＝休日手当がつく日（年末年始など）</span><span>GW・SW＝5月・9月の大型連休</span><span><i class="leave-tag">産休</i>＝お休み中（斜線の日は出勤なし）</span></p>
         <div class="fairness"><h3>公平性チェック（回数 と 目標）</h3><p>色のついたバーが現在の回数、黒い線が目標回数です。条件を変えると変わった行が一瞬ハイライトされます。</p><div class="fair-grid" id="fairGrid"></div></div>
       </div>
       <aside class="side-stack">
@@ -323,6 +369,8 @@
         return {
           fiscalYear: 2026,
           ratio: 50,
+          holidays: defaultHolidays(2026),
+          nenmatsuAllow: true,
           teams: [
             { id: uid(), name: "PT（理学療法士）Aチーム", note: "", color: teamColors[0], members: makeMembers(["青木", "石井", "上田", "遠藤", "大野", "加藤"]) },
             { id: uid(), name: "PT（理学療法士）Bチーム", note: "", color: teamColors[1], members: makeMembers(["木村", "久保", "小池", "斉藤", "清水"]) },
@@ -333,13 +381,28 @@
         };
       }
 
+      const EXTRA_NAMES = ["岡田", "森", "藤田", "後藤", "長谷川", "村上", "近藤", "坂本", "福田", "太田", "三浦", "藤井", "岡本", "松田", "中島", "小野", "竹内", "今井", "河野", "宮本", "千葉", "菅原", "桜井", "安藤"];
+      function defaultHolidays(year) {
+        const first = new Date(year, 8, 1); const firstMon = 1 + ((8 - first.getDay()) % 7); const thirdMon = firstMon + 14;
+        return {
+          nenmatsu: { from: `${year}-12-29`, to: `${year + 1}-01-03` },
+          gw: { from: `${year}-05-03`, to: `${year}-05-06` },
+          sw: { from: localIso(new Date(year, 8, thirdMon - 2)), to: localIso(new Date(year, 8, thirdMon + 1)) }
+        };
+      }
+      function leaveLabel(member) {
+        if (member.name === "鈴木さん" && leaveSuzuki) return { text: "育休", cls: "ikukyu", from: `${state.fiscalYear}-07-01`, to: `${state.fiscalYear}-12-31` };
+        if (member.from || member.to) return { text: "産休", cls: "", from: member.from, to: member.to };
+        return null;
+      }
+      const monthText = (s) => s ? `${parseDate(s).getFullYear()}年${parseDate(s).getMonth() + 1}月` : "…";
       function allMembers() { return state.teams.flatMap((team) => team.members.map((member) => ({ ...member, team: team.name, teamId: team.id, color: team.color }))); }
       function onLeave(member, date) {
-        if (!member.from && !member.to) return false;
         if (member.name === "鈴木さん" && leaveSuzuki) {
           const year = state.fiscalYear;
           if (date >= `${year}-07-01` && date <= `${year}-12-31`) return true;
         }
+        if (!member.from && !member.to) return false;
         if (member.from && date < member.from) return false;
         if (member.to && date > member.to) return false;
         return (!member.from || date >= member.from) && (!member.to || date <= member.to);
@@ -362,12 +425,28 @@
         });
       }
       function prepareDays() {
+        state.groups = {}; state.allow = {}; state.overrides = {}; state.assignments = {};
         generateSaturdays();
-        addRange("2026-12-29", "2027-01-03", "年末年始", true);
-        addRange("2026-05-03", "2026-05-06", "GW", false);
-        addRange("2026-09-19", "2026-09-22", "SW", false);
+        const h = state.holidays;
+        addRange(h.nenmatsu.from, h.nenmatsu.to, "年末年始", state.nenmatsuAllow);
+        addRange(h.gw.from, h.gw.to, "GW", false);
+        addRange(h.sw.from, h.sw.to, "SW", false);
         state.days.sort((a, b) => a.date.localeCompare(b.date));
       }
+      function renderSettings() {
+        $("#setYear").value = String(state.fiscalYear);
+        $("#fyEyebrow").textContent = `${state.fiscalYear}年度 / SAMPLE`;
+        $("#setRatio").value = state.ratio;
+        const total = allMembers().length;
+        $("#ratioNote").textContent = `${total}人中 ${Math.round(total * state.ratio / 100)}人が、毎回出勤します。`;
+        $("#guideCount").textContent = total;
+        $("#setTeams").innerHTML = state.teams.map((team) => `<div class="team-row" style="--team:${team.color}"><span>${esc(team.name)}</span><span class="stepper"><button type="button" data-team="${team.id}" data-step="-1" aria-label="${esc(team.name)}を1人減らす" ${team.members.length <= 1 ? "disabled" : ""}>－</button><output>${team.members.length}人</output><button type="button" data-team="${team.id}" data-step="1" aria-label="${esc(team.name)}を1人増やす" ${team.members.length >= 8 ? "disabled" : ""}>＋</button></span></div>`).join("");
+        $("#teamNote").textContent = `合計 ${total}人。増やした人には、架空の名前が入ります。`;
+        document.querySelectorAll("[data-hol]").forEach((input) => { input.value = state.holidays[input.dataset.hol][input.dataset.k]; });
+        const leaves = allMembers().map((m) => ({ m, l: leaveLabel(m) })).filter((x) => x.l);
+        $("#setLeave").innerHTML = leaves.length ? leaves.map(({ m, l }) => `<div class="leave-row"><span class="hol-name">${esc(m.name)}<i class="leave-tag ${l.cls}">${l.text}</i></span><input type="date" value="${l.from}" disabled aria-label="${esc(m.name)}の休みのはじまり"><span class="tilde">〜</span><input type="date" value="${l.to}" disabled aria-label="${esc(m.name)}の休みのおわり"></div>`).join("") : `<p class="setting-note" style="margin:0">いまはお休みの人はいません。</p>`;
+      }
+      function rebuild(message) { prepareDays(); autoAssign(); renderSettings(); if (message) showMessage(message); }
       function reqFor(day) { return state.overrides[day.id] ?? Math.round(allMembers().length * state.ratio / 100); }
       function groupFor(day) { return state.groups[day.id] || ""; }
       function computeTargets() {
@@ -407,7 +486,7 @@
         state.days.forEach((day) => (state.assignments[day.id] || []).forEach((memberId) => { if (stats[memberId]) { stats[memberId].count++; if (state.allow[day.id]) stats[memberId].allowance++; } }));
         return stats;
       }
-      function render() { renderMatrix(); renderFairness(); renderSummary(); syncSwitches(); }
+      function render() { renderMatrix(); renderFairness(); renderSummary(); syncSwitches(); renderSettings(); }
       function renderSummary() {
         const stats = memberStats(); const counts = Object.values(stats).map((stat) => stat.count); const filled = counts.reduce((sum, count) => sum + count, 0); const total = state.days.reduce((sum, day) => sum + reqFor(day), 0);
         $("#summaryLine").textContent = `対象日 ${state.days.length}日 / 割当 ${filled}人分 / 必要 ${total}人分`;
@@ -418,13 +497,15 @@
         html += `</tr></thead><tbody>`;
         state.teams.forEach((team) => {
           html += `<tr class="team-band" style="--team:${team.color}"><td colspan="${state.days.length + 1}">${esc(team.name)}</td></tr>`;
-          team.members.forEach((member) => { const stat = stats[member.id]; html += `<tr><td class="name">${esc(member.name)}<small>${stat.count}回</small></td>`; state.days.forEach((day) => { const isOff = onLeave(member, day.date), isOn = (state.assignments[day.id] || []).includes(member.id), isAllowance = !!state.allow[day.id]; html += `<td class="cell ${isOff ? "off" : ""} ${isOn ? "on" : ""} ${isAllowance ? "allow-col" : ""} ${isOn && isAllowance ? "allow-cell" : ""}" data-cell="${day.id}" data-member="${member.id}" data-date="${day.date}" title="${isOff ? "休み中のため対象外" : "タップで出勤を入れかえ"}"></td>`; }); html += `</tr>`; });
+          team.members.forEach((member) => { const stat = stats[member.id]; const lv = leaveLabel(member); html += `<tr><td class="name">${esc(member.name)}${lv ? `<i class="leave-tag ${lv.cls}">${lv.text}</i>` : ""}<small>${stat.count}回</small></td>`; state.days.forEach((day) => { const isOff = onLeave(member, day.date), isOn = (state.assignments[day.id] || []).includes(member.id), isAllowance = !!state.allow[day.id]; html += `<td class="cell ${isOff ? "off" : ""} ${isOn ? "on" : ""} ${isAllowance ? "allow-col" : ""} ${isOn && isAllowance ? "allow-cell" : ""}" data-cell="${day.id}" data-member="${member.id}" data-date="${day.date}" title="${isOff ? "休み中のため対象外" : "タップで出勤を入れかえ"}"></td>`; }); html += `</tr>`; });
         });
         $("#matrix").innerHTML = html + "</tbody>";
       }
       function renderFairness() {
         const stats = memberStats(); const max = Math.max(1, ...Object.values(stats).map((stat) => Math.max(stat.count, stat.target))); let html = "";
-        state.teams.forEach((team) => { html += `<div class="fair-team" style="--team:${team.color}">${esc(team.name)}</div>`; team.members.forEach((member) => { const stat = stats[member.id], current = Math.min(100, stat.count / max * 100), target = Math.min(100, stat.target / max * 100); html += `<div class="fair-row ${changedIds.has(member.id) ? "changed" : ""}" style="--team:${team.color}"><div class="fair-name">${esc(member.name)}</div><div class="fair-bar"><i style="width:${current}%"></i><b style="left:${target}%"></b></div><div class="fair-num">${stat.count}<span> / ${stat.target.toFixed(1)}</span></div></div>`; }); });
+        state.teams.forEach((team) => { html += `<div class="fair-team" style="--team:${team.color}">${esc(team.name)}</div>`; team.members.forEach((member) => { const stat = stats[member.id], current = Math.min(100, stat.count / max * 100), target = Math.min(100, stat.target / max * 100); html += `<div class="fair-row ${changedIds.has(member.id) ? "changed" : ""}" style="--team:${team.color}"><div class="fair-name">${esc(member.name)}${leaveLabel(member) ? `<i class="leave-tag ${leaveLabel(member).cls}">${leaveLabel(member).text}</i>` : ""}</div><div class="fair-bar"><i style="width:${current}%"></i><b style="left:${target}%"></b></div><div class="fair-num">${stat.count}<span> / ${stat.target.toFixed(1)}</span></div></div>`; }); });
+        const notes = allMembers().map((m) => ({ m, l: leaveLabel(m) })).filter((x) => x.l).map(({ m, l }) => `${m.name}は${l.text}中（${monthText(l.from)}〜${monthText(l.to)}）なので、その期間は出勤なし。1年の目標回数も、そのぶん少なめです。`);
+        html += notes.length ? `<p class="leave-note">${notes.map(esc).join("<br>")}</p>` : "";
         $("#fairGrid").innerHTML = html;
       }
       function showMessage(text) { $("#message").textContent = text; }
@@ -438,12 +519,39 @@
         const member = allMembers().find((item) => item.id === memberId); if (!member || onLeave(member, date)) return;
         const list = state.assignments[dayId] || (state.assignments[dayId] = []); const index = list.indexOf(memberId); if (index >= 0) list.splice(index, 1); else list.push(memberId); render(); showMessage("表をタップして出勤を入れかえました。");
       }
-      function setAllowance(enabled) { state.days.filter((day) => groupFor(day) === "年末年始").forEach((day) => { if (enabled) state.allow[day.id] = true; else delete state.allow[day.id]; }); }
+      function setAllowance(enabled) { state.nenmatsuAllow = enabled; state.days.filter((day) => groupFor(day) === "年末年始").forEach((day) => { if (enabled) state.allow[day.id] = true; else delete state.allow[day.id]; }); }
 
       $("#matrix").addEventListener("click", (event) => { const cell = event.target.closest("[data-cell]"); if (cell) { toggleCell(cell.dataset.cell, cell.dataset.member, cell.dataset.date); return; } const allowance = event.target.closest("[data-allow]"); if (allowance && allowance.dataset.allow.length > 1) { const id = allowance.dataset.allow; state.allow[id] ? delete state.allow[id] : state.allow[id] = true; render(); showMessage("手当日の表示を切りかえました。"); } });
-      $("#autoBtn").addEventListener("click", autoAssign);
+      const userAuto = () => { document.body.classList.add("tried"); autoAssign(); const m = $("#matrix"); m.classList.remove("pop"); void m.offsetWidth; m.classList.add("pop"); setTimeout(() => m.classList.remove("pop"), 600); };
+      $("#autoBtn").addEventListener("click", userAuto);
+      $("#setYear").addEventListener("change", (e) => {
+        const year = Number(e.target.value); state.fiscalYear = year; state.holidays = defaultHolidays(year);
+        allMembers().forEach(() => {}); state.teams.forEach((t) => t.members.forEach((m) => { if (m.from || m.to) { m.from = `${year}-10-01`; m.to = `${year + 1}-03-31`; } }));
+        rebuild(`${year}年度（${year}年4月〜${year + 1}年3月）の土曜日と連休で、割り当てし直しました。`);
+      });
+      $("#setRatio").addEventListener("change", (e) => {
+        let v = Math.round(Number(e.target.value) / 5) * 5; if (!v || v < 10) v = 10; if (v > 90) v = 90;
+        state.ratio = v; autoAssign(); renderSettings(); showMessage(`出勤人数を全体の${v}%にして、割り当てし直しました。`);
+      });
+      $("#setTeams").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-step]"); if (!b || b.disabled) return;
+        const team = state.teams.find((t) => t.id === b.dataset.team); const step = Number(b.dataset.step);
+        if (step > 0 && team.members.length < 8) {
+          const used = new Set(allMembers().map((m) => m.name)); const name = EXTRA_NAMES.find((n) => !used.has(`${n}さん`)) || `スタッフ${allMembers().length + 1}`;
+          team.members.push({ id: uid(), name: `${name}さん`, from: "", to: "" });
+          rebuild(`${team.name}に${name}さんを足して、割り当てし直しました。`);
+        } else if (step < 0 && team.members.length > 1) {
+          const gone = team.members.pop(); rebuild(`${team.name}から${gone.name}を外して、割り当てし直しました。`);
+        }
+      });
+      document.querySelectorAll("[data-hol]").forEach((input) => input.addEventListener("change", () => {
+        const h = state.holidays[input.dataset.hol]; const next = { ...h, [input.dataset.k]: input.value };
+        if (!next.from || !next.to || next.from > next.to) { renderSettings(); showMessage("連休は「はじまり」が「おわり」より前になるように選んでください。"); return; }
+        const days = (parseDate(next.to) - parseDate(next.from)) / 86400000; if (days > 13) { renderSettings(); showMessage("連休は2週間までにしてください。"); return; }
+        state.holidays[input.dataset.hol] = next; rebuild("連休の期間を変えて、割り当てし直しました。");
+      }));
       document.querySelectorAll(".worry").forEach(b => b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true")));
-      $("#heroAuto").addEventListener("click", () => { autoAssign(); $("#matrix").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      $("#heroAuto").addEventListener("click", () => { userAuto(); $("#matrix").scrollIntoView({ behavior: "smooth", block: "start" }); });
       $("#printBtn").addEventListener("click", () => { showMessage("印刷画面を開きます。見本 / SAMPLE の透かしが入ります。"); window.print(); });
       $("#ratioSwitch").addEventListener("click", (event) => { const button = event.target.closest("[data-ratio]"); if (!button) return; state.ratio = Number(button.dataset.ratio); autoAssign(); showMessage(`出勤人数を${state.ratio}%にして割り当てを更新しました。`); });
       $("#suzukiSwitch").addEventListener("click", (event) => { const button = event.target.closest("[data-suzuki]"); if (!button) return; leaveSuzuki = Number(button.dataset.suzuki) === 1; autoAssign(); showMessage(`鈴木さんの育休を「${leaveSuzuki ? "する" : "しない"}」にして更新しました。`); });
