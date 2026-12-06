@@ -334,11 +334,27 @@
 </footer>
 
 <script>
-// お問い合わせ（送信先はまだ準備中）
-document.getElementById('form').addEventListener('submit',function(e){
-  e.preventDefault();
-  document.getElementById('formMsg').textContent='ただいま送信の準備中です。お急ぎの方は、ココナラかInstagramのメッセージからご連絡ください。';
-});
+// お問い合わせ → Googleフォーム（omega works お問い合わせ）に送る
+(function(){
+  var f=document.getElementById('form'), msg=document.getElementById('formMsg');
+  var URL='https://docs.google.com/forms/d/e/1FAIpQLSfzSLnnC_7rbvoMJOdkocgYI7XLvIaGxfdtYEBZ5GOr_Jqkow/formResponse';
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=f.querySelector('button[type=submit]');
+    var k=f.querySelector('input[name=kind]:checked');
+    var d=new URLSearchParams();
+    d.append('entry.1349332342',k?k.value:'');
+    d.append('entry.439338215',f.name.value);
+    d.append('entry.2080940447',f.email.value);
+    d.append('entry.264712772',f.body.value);
+    btn.disabled=true; msg.textContent='送信しています…';
+    fetch(URL,{method:'POST',mode:'no-cors',body:d}).then(function(){
+      f.reset(); msg.textContent='送信しました。ありがとうございます！2〜3日以内にメールでお返事します。';
+    }).catch(function(){
+      msg.textContent='うまく送れませんでした。お手数ですが、ココナラかInstagramのメッセージからご連絡ください。';
+    }).finally(function(){btn.disabled=false;});
+  });
+})();
 </script>
 <nav class="sp-bar" aria-label="ご相談の入り口">
   <a class="b-main" href="#contact"><span class="ic"><img class="emo" src="img/icons/chat.png" alt=""></span>相談する</a>
