@@ -212,6 +212,48 @@
       .edit-grid .wide { grid-column: auto; }
       .check-field { padding-top: 4px; }
     }
+    /* v2: 文字を大きく・スクロールを少なく */
+    .app-layout { grid-template-columns: minmax(0, 1fr); }
+    .worry-face p { font-size: 18px; line-height: 1.6; }
+    .worry-num { font-size: 13px; }
+    .click { font-size: 24px; }
+    .back-note { font-size: 12px; }
+    .table-note { font-size: 12px; line-height: 2; }
+    .table-note .status { margin: 0 4px 0 0; }
+    .table-note b { font-weight: 500; color: var(--brown); }
+    .records td { padding: 9px 12px; vertical-align: middle; }
+    .person-name { margin-bottom: 0; white-space: nowrap; }
+    .person-meta { margin-left: 4px; }
+    .paused-label { margin-top: 0; }
+    .row-actions { margin-top: 5px; }
+    .records .person-col { width: 190px; min-width: 190px; }
+    .task-line { gap: 6px 8px; }
+    .task-month { font-size: 13px; white-space: nowrap; }
+    .task-actions { display: inline-flex; margin-top: 0; }
+    .task-actions button, .row-actions button { font-size: 11px; }
+    .worry-hint-sp { display: none; }
+    .person-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .person-row .row-actions { margin-top: 0; flex: none; }
+    .records .person-col { width: 290px; min-width: 290px; }
+    @media (max-width: 620px) {
+      .worry-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 2px 12px; margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+      .worry-card { flex: 0 0 82%; scroll-snap-align: center; }
+      .worry-card, .worry-inner { min-height: 175px; }
+      .worry-face p { font-size: 17px; }
+      .worry-hint-sp { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+      .stats { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+      .stats .stat-card:last-child { grid-column: auto; }
+      .stat-card { min-height: 0; padding: 9px 8px; }
+      .stat-card strong { font-size: 21px; margin-top: 2px; }
+      .app-tools { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; padding: 11px; }
+      .field, .field.grow { min-width: 0; }
+      .field.grow { grid-column: 1 / -1; }
+      .reset-demo { grid-column: 1 / -1; justify-self: end; }
+      .records .person-col { width: 128px; min-width: 128px; }
+      .person-row { display: block; }
+      .person-row .row-actions { margin-top: 5px; }
+      .person-name { white-space: normal; }
+    }
   </style>
 </head>
 <body>
@@ -243,7 +285,7 @@
     <section class="section" aria-labelledby="worries-title">
       <div class="section-heading">
         <div><div class="caveat">もやもやを、ひとつずつ</div><h2 id="worries-title">こんなお困りごと、<span class="marker">ありませんか？</span></h2></div>
-        <p class="worries-intro">カードを押すと解決策が出ます。</p>
+        <p class="worries-intro">カードを押すと解決策が出ます。<span class="worry-hint-sp">横にすべらせると、次のカードが見られます →</span></p>
       </div>
       <div class="worry-grid">
         <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-num">01</div><p>利用者さんが約200人。今月だれの評価をする月なのか、すぐに分からない</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-num">解決策</div><p>今月やる人・期限がすぎた人を、色でひと目でお知らせします</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
@@ -271,7 +313,7 @@
             <label class="field grow">名前で探す<input type="search" id="nameFilter" placeholder="例：青山"></label>
             <button class="reset-demo" id="resetDemo">最初の見本にもどす</button>
           </div>
-          <div class="table-note">表の中を横に動かすと、名前の列を固定したまま2つの予定を確認できます。</div>
+          <div class="table-note"><span class="status overdue">期限すぎ</span>先月までにやる予定　<span class="status due">今月やる</span>今月が予定月　<b>提出待ち</b>＝今月やる・期限すぎのうち、国への提出（LIFE）がまだのもの</div>
           <div class="table-wrap"><table class="records" id="records"><thead><tr><th class="person-col">利用者さん</th><th>リハビリ計画の見直し<br><small>3か月ごと</small></th><th>生活動作の測定<br><small>6か月ごと・要介護の方のみ</small></th></tr></thead><tbody></tbody></table></div>
           <div class="message" id="message" aria-live="polite"></div>
           <div class="add-row"><button class="add-btn" id="addUser">＋ 利用者さんを追加</button></div>
@@ -287,10 +329,6 @@
             <div class="edit-actions"><button class="button secondary small" id="cancelEdit">もどる</button><button class="button yellow small" id="saveEdit">保存する</button></div>
           </div>
         </div>
-        <aside class="side-stack">
-          <div class="card"><div class="eyebrow">この表の見かた</div><h2>評価の予定と提出を、同じ行で確認</h2><p>色のついた表示は、予定月と提出状況を表しています。</p><ul class="side-list"><li><b>期限すぎ</b>　先月までにやる予定でした</li><li><b>今月やる</b>　今月が予定月です</li><li><b>提出待ち</b>　今月やる・期限すぎのうち、国への提出（LIFE）がまだのもの</li></ul><p>生活動作の評価は、食事や移動など生活の動作を100点満点で評価するものです。</p></div>
-          <div class="card"><div class="eyebrow">設定について</div><h2>施設に合わせて整えられます</h2><p>評価の周期（3か月・6か月）や項目は、施設の運用に合わせて変えられます</p><a class="button secondary small" href="../../contact.html?from=rehab">ご相談はこちら →</a></div>
-        </aside>
       </div>
       <p class="words"><b>ことば</b>　LIFE＝国の介護データの提出システム　／　要支援・要介護＝介護の必要さの区分（要介護のほうが手助けが多い）　／　生活動作の評価＝食事や移動などを100点満点で評価（バーサルインデックス）</p>
       <p class="caution">※もれを防ぐための台帳の見本です。実際の算定や期限は、保険者・最新の通知でご確認ください。</p>
@@ -404,11 +442,11 @@
         const title = type === "plan" ? "リハビリ計画の見直し" : "生活動作の測定";
         if (status === "none") return `<span class="status none">対象外</span>`;
         const doneButtonLabel = task.done ? "次の予定へ" : "今月やった";
-        return `<div class="task-line"><span class="task-month">${displayMonth(task.month)}</span><span class="status ${statusClass(status)}">${statusLabels[status]}</span></div><div class="task-actions"><button class="submitted-toggle ${task.submitted ? "is-submitted" : ""}" data-action="submit" data-id="${user.id}" data-type="${type}">${task.submitted ? "提出済み" : "未提出"}</button><button data-action="advance" data-id="${user.id}" data-type="${type}" ${user.paused ? "disabled" : ""}>${doneButtonLabel}</button></div>`;
+        return `<div class="task-line"><span class="task-month">${displayMonth(task.month)}</span><span class="status ${statusClass(status)}">${statusLabels[status]}</span><span class="task-actions"><button class="submitted-toggle ${task.submitted ? "is-submitted" : ""}" data-action="submit" data-id="${user.id}" data-type="${type}">${task.submitted ? "提出済み" : "未提出"}</button><button data-action="advance" data-id="${user.id}" data-type="${type}" ${user.paused ? "disabled" : ""}>${doneButtonLabel}</button></span></div>`;
       }
       function renderRows() {
         const users = visibleUsers();
-        $("#records tbody").innerHTML = users.length ? users.map((user) => `<tr><td class="person-col"><div class="person-name">${esc(user.name)}</div><div class="person-meta">${esc(user.level)}</div>${user.paused ? '<span class="paused-label">休止中</span>' : ""}<div class="row-actions"><button data-action="edit" data-id="${user.id}">編集</button><button data-action="delete" data-id="${user.id}">削除</button></div>${deleteId === user.id ? `<div class="confirm-box">本当に消す？<button data-action="delete-yes" data-id="${user.id}">はい</button><button data-action="delete-no" data-id="${user.id}">いいえ</button></div>` : ""}</td><td class="task-cell">${renderTask(user, "plan")}</td><td class="task-cell">${renderTask(user, "measure")}</td></tr>`).join("") : '<tr><td colspan="3" class="empty">条件に合う利用者さんはいません。絞り込みを変えてみてください。</td></tr>';
+        $("#records tbody").innerHTML = users.length ? users.map((user) => `<tr><td class="person-col"><div class="person-row"><div class="person-name">${esc(user.name)} <span class="person-meta">${esc(user.level)}</span>${user.paused ? ' <span class="paused-label">休止中</span>' : ""}</div><div class="row-actions"><button data-action="edit" data-id="${user.id}">編集</button><button data-action="delete" data-id="${user.id}">削除</button></div></div>${deleteId === user.id ? `<div class="confirm-box">本当に消す？<button data-action="delete-yes" data-id="${user.id}">はい</button><button data-action="delete-no" data-id="${user.id}">いいえ</button></div>` : ""}</td><td class="task-cell">${renderTask(user, "plan")}</td><td class="task-cell">${renderTask(user, "measure")}</td></tr>`).join("") : '<tr><td colspan="3" class="empty">条件に合う利用者さんはいません。絞り込みを変えてみてください。</td></tr>';
       }
       function syncFilters() { $("#monthFilter").value = state.filters.month; $("#itemFilter").value = state.filters.item; $("#statusFilter").value = state.filters.status; $("#nameFilter").value = state.filters.name; $("#sortFilter").value = state.filters.sort || "name"; }
       function render() { syncFilters(); renderStats(); renderRows(); saveState(); }
