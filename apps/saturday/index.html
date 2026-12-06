@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="さくら通りリハビリ病院の土曜・連休の出勤シフト表の公開用見本">
+  <title>さくら通りリハビリ病院｜土曜・連休の出勤シフト表</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Kiwi+Maru:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coral: #E2805A;
+      --coral-deep: #C9673F;
+      --cream: #F3EEE7;
+      --yellow: #F3E27C;
+      --brown: #4A3B32;
+      --muted: #806f63;
+      --white: #fffdf9;
+      --line: #eadfd4;
+      --sage: #a9c9a8;
+      --sky: #a9cfe0;
+      --shadow: 0 16px 40px rgba(92, 66, 50, .10), 0 3px 8px rgba(92, 66, 50, .06);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--cream);
+      font-family: "Kiwi Maru", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.7;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid rgba(226,128,90,.38); outline-offset: 2px; }
+    .page { max-width: 1260px; margin: 0 auto; padding: 20px 22px 80px; }
+    .notice { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: .04em; margin: 0 0 10px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(390px, 1.08fr);
+      gap: 26px;
+      align-items: center;
+      padding: clamp(24px, 4vw, 52px);
+      border-radius: 32px;
+      background: var(--coral);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,.10); right: 34%; bottom: -110px; }
+    .hero-copy { position: relative; z-index: 1; }
+    .brand-mark { font-family: Caveat, cursive; color: rgba(74,59,50,.72); font-size: 20px; margin-bottom: 16px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(27px, 4vw, 48px); line-height: 1.34; letter-spacing: .02em; margin-bottom: 13px; }
+    .lead { font-size: clamp(16px, 2vw, 20px); margin-bottom: 23px; }
+    .hero .primary { background: var(--brown); color: #fff; box-shadow: 0 7px 0 rgba(74,59,50,.16); }
+    .hero .primary:hover { background: #382c26; transform: translateY(-1px); }
+    .hero-art { position: relative; z-index: 1; min-width: 0; }
+    .hero-art img { display: block; width: 100%; border-radius: 24px; box-shadow: 0 12px 24px rgba(74,59,50,.13); }
+    .button { border: 0; border-radius: 999px; padding: 12px 20px; font-weight: 600; transition: .16s ease; }
+    .button:hover { transform: translateY(-1px); }
+    .button.secondary { background: var(--white); color: var(--brown); border: 1px solid var(--line); }
+    .button.yellow { background: var(--yellow); color: var(--brown); }
+    .button.small { padding: 8px 13px; font-size: 12px; }
+    .section { margin-top: 26px; }
+    .section-title { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 0 4px 12px; }
+    .section-title h2 { font-size: 22px; margin: 0; letter-spacing: .03em; }
+    .section-title p { margin: 0; color: var(--muted); font-size: 12px; }
+    .guide {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px;
+      box-shadow: var(--shadow); display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center;
+    }
+    .guide h2 { font-size: 20px; margin-bottom: 6px; }
+    .guide p { margin: 0; color: var(--muted); }
+    .guide-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .guide-list li { display: flex; gap: 8px; align-items: baseline; }
+    .guide-list li::before { content: "●"; color: var(--coral); font-size: 12px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .feature { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 17px 15px; min-height: 135px; box-shadow: 0 8px 22px rgba(92,66,50,.06); }
+    .feature .icon { font-size: 24px; line-height: 1; margin-bottom: 12px; }
+    .feature h3 { font-size: 14px; margin-bottom: 5px; }
+    .feature p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
+    .demo-layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 20px; align-items: start; }
+    .card { min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .card-head { padding: 20px 22px 15px; display: flex; justify-content: space-between; align-items: start; gap: 12px; border-bottom: 1px solid var(--line); }
+    .card-head h2, .card-head h3 { margin: 0; font-size: 18px; }
+    .eyebrow { color: var(--coral-deep); font-size: 11px; font-weight: 600; letter-spacing: .10em; }
+    .lock { white-space: nowrap; color: var(--muted); font-size: 11px; background: #f7f0e8; border-radius: 999px; padding: 5px 9px; }
+    .card-body { padding: 18px 22px 22px; }
+    .settings { display: grid; gap: 13px; }
+    .setting-block { border: 1px solid var(--line); border-radius: 15px; padding: 13px; background: #fffaf4; }
+    .setting-block h3 { font-size: 13px; margin: 0 0 9px; }
+    .setting-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .setting-row label { color: var(--muted); font-size: 11px; display: grid; gap: 4px; }
+    input[type="text"], input[type="number"], input[type="date"] { min-width: 0; width: 100%; padding: 7px 9px; color: var(--brown); background: var(--white); border: 1px solid var(--line); border-radius: 9px; }
+    input:disabled { opacity: .72; cursor: not-allowed; }
+    .setting-note { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+    .table-toolbar { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; padding: 17px 22px 0; }
+    .table-toolbar .status { color: var(--muted); font-size: 12px; margin-left: auto; }
+    .matrix-wrap { overflow: auto; margin: 15px 22px 0; max-height: 690px; border: 1px solid var(--line); border-radius: 15px; background: #fffaf4; }
+    table.matrix { border-collapse: separate; border-spacing: 0; min-width: 2800px; font-size: 12px; }
+    .matrix th, .matrix td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; }
+    .matrix thead th { position: sticky; top: 0; z-index: 4; background: #fff8ee; }
+    .matrix .corner { position: sticky; left: 0; z-index: 7; min-width: 154px; width: 154px; text-align: left; padding: 11px 12px; vertical-align: bottom; background: #fff8ee; }
+    .corner small { display: block; color: var(--muted); font-weight: 400; }
+    .dayhead { min-width: 52px; text-align: center; vertical-align: top; }
+    .dayhead .day-inner { display: grid; gap: 3px; padding: 7px 3px 6px; }
+    .dayhead .date { font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .dayhead .weekday { color: var(--muted); font-size: 10px; }
+    .dayhead .group { min-height: 17px; padding: 1px 2px; border-radius: 5px; font-size: 9px; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .dayhead .allow { color: var(--coral-deep); background: #fce7d9; }
+    .dayhead .normal { color: #918075; background: #f3eee7; }
+    .dayhead .count { color: var(--brown); font-size: 10px; }
+    .dayhead .pay { border: 0; border-radius: 999px; padding: 2px 4px; color: var(--muted); background: transparent; font-size: 9px; }
+    .dayhead .pay.on { color: #fff; background: var(--coral-deep); }
+    .team-band td { height: 27px; padding: 5px 12px; font-size: 11px; font-weight: 600; background: #fff8ee; color: var(--team); }
+    .team-band td:first-child { position: sticky; left: 0; z-index: 3; border-left: 4px solid var(--team); }
+    td.name { position: sticky; left: 0; z-index: 2; min-width: 154px; padding: 6px 12px; background: var(--white); font-weight: 600; white-space: nowrap; }
+    td.name small { color: var(--muted); font-weight: 400; margin-left: 5px; }
+    td.cell { width: 52px; height: 31px; text-align: center; cursor: pointer; background: var(--white); }
+    td.cell:hover { background: #fff1e5; }
+    td.cell.on { background: var(--team); }
+    td.cell.on::after { content: "●"; color: var(--brown); font-size: 12px; }
+    td.cell.on.allow-cell { background: var(--coral-deep); }
+    td.cell.on.allow-cell::after { color: #fff; }
+    td.cell.allow-col { background: #fff5eb; }
+    td.cell.off { cursor: not-allowed; background: repeating-linear-gradient(135deg, #ede6dd 0 5px, #fffaf4 5px 10px); }
+    td.cell.off::after { content: ""; }
+    .legend { display: flex; flex-wrap: wrap; gap: 11px 16px; padding: 13px 22px 0; color: var(--muted); font-size: 11px; }
+    .legend span { display: inline-flex; gap: 5px; align-items: center; }
+    .swatch { width: 12px; height: 12px; border-radius: 4px; background: var(--coral); display: inline-block; }
+    .swatch.leave { background: repeating-linear-gradient(135deg, #ede6dd 0 4px, #fffaf4 4px 8px); border: 1px solid var(--line); }
+    .fairness { margin: 18px 22px 22px; padding-top: 16px; border-top: 1px dashed var(--line); }
+    .fairness h3 { font-size: 15px; margin-bottom: 5px; }
+    .fairness > p { color: var(--muted); font-size: 11px; margin-bottom: 13px; }
+    .fair-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 20px; }
+    .fair-team { grid-column: 1 / -1; color: var(--team); border-left: 4px solid var(--team); padding-left: 8px; font-size: 12px; font-weight: 600; margin-top: 5px; }
+    .fair-row { display: grid; grid-template-columns: 92px 1fr 50px; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px dashed #eee1d6; }
+    .fair-row.changed { animation: blink 1.5s ease; }
+    @keyframes blink { 0%,100% { background: transparent; } 25%,65% { background: #fff0b5; border-radius: 8px; } }
+    .fair-name { font-weight: 600; white-space: nowrap; }
+    .fair-bar { position: relative; height: 9px; border-radius: 999px; background: #f0e9e1; overflow: visible; }
+    .fair-bar i { display: block; height: 100%; border-radius: inherit; background: var(--team); }
+    .fair-bar b { position: absolute; top: -2px; width: 2px; height: 13px; background: var(--brown); opacity: .58; }
+    .fair-num { text-align: right; font-weight: 600; font-size: 12px; }
+    .fair-num span { color: var(--muted); font-size: 10px; font-weight: 400; }
+    .side-stack { display: grid; gap: 16px; }
+    .try-box { padding: 20px; background: #fff8d7; border-color: #eedb83; }
+    .try-box h2 { font-size: 17px; margin-bottom: 5px; }
+    .try-box > p { color: #806c3a; font-size: 12px; margin-bottom: 15px; }
+    .try-item { padding: 13px 0; border-top: 1px dashed rgba(128,108,58,.28); }
+    .try-item:first-of-type { border-top: 0; }
+    .try-label { font-size: 12px; font-weight: 600; margin-bottom: 7px; }
+    .switch { display: flex; gap: 6px; flex-wrap: wrap; }
+    .switch button { border: 1px solid #e7d273; border-radius: 999px; padding: 6px 9px; color: #806c3a; background: rgba(255,255,255,.55); font-size: 11px; }
+    .switch button.active { color: var(--brown); background: #fff; box-shadow: 0 2px 5px rgba(128,108,58,.10); font-weight: 600; }
+    .side-info { padding: 20px; }
+    .side-info h2 { font-size: 17px; margin-bottom: 8px; }
+    .side-info p { color: var(--muted); font-size: 12px; margin-bottom: 13px; }
+    .message { min-height: 25px; margin: 12px 22px 0; color: var(--coral-deep); font-size: 12px; }
+    .cta { display: flex; justify-content: space-between; gap: 22px; align-items: center; padding: 25px 30px; background: var(--brown); color: #fff8ef; border-radius: 24px; box-shadow: var(--shadow); }
+    .cta h2 { margin-bottom: 4px; font-size: 20px; }
+    .cta p { margin: 0; color: #e9dacf; font-size: 12px; }
+    .cta .button { flex: none; }
+    footer { text-align: center; color: var(--muted); font-size: 11px; margin-top: 34px; }
+    .print-watermark { display: none; }
+    @media (max-width: 1000px) {
+      .feature-grid { grid-template-columns: repeat(3, 1fr); }
+      .demo-layout { grid-template-columns: minmax(0, 1fr); }
+      .side-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .page { padding: 14px 12px 55px; }
+      .hero { grid-template-columns: 1fr; gap: 18px; border-radius: 24px; padding: 25px 20px 20px; }
+      .hero-art { order: 2; }
+      .hero-art img { border-radius: 18px; }
+      .guide { grid-template-columns: 1fr; gap: 14px; padding: 17px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-title { display: block; }
+      .section-title p { margin-top: 3px; }
+      .card-head { padding: 17px; }
+      .card-body { padding: 15px 17px 18px; }
+      .table-toolbar { padding: 14px 17px 0; }
+      .table-toolbar .status { width: 100%; margin-left: 0; }
+      .matrix-wrap { margin-left: 17px; margin-right: 17px; }
+      .legend { padding-left: 17px; padding-right: 17px; }
+      .fairness { margin-left: 17px; margin-right: 17px; }
+      .fair-grid { grid-template-columns: 1fr; }
+      .side-stack { grid-template-columns: 1fr; }
+      .cta { display: block; padding: 22px; }
+      .cta .button { margin-top: 15px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 0; }
+      .notice, .hero, .guide, .feature-grid, .side-stack, .table-toolbar, .message, footer, .cta { display: none !important; }
+      .section { margin-top: 0; }
+      .card { box-shadow: none; border: 0; }
+      .card-head { padding: 0 0 8px; }
+      .matrix-wrap { max-height: none; overflow: visible; margin: 0; }
+      .fairness { margin-left: 0; margin-right: 0; }
+      .print-watermark { display: block; position: fixed; inset: 0; z-index: 20; pointer-events: none; color: rgba(201,103,63,.15); font-family: Caveat, cursive; font-size: 120px; font-weight: 600; transform: rotate(-28deg); text-align: center; padding-top: 35vh; }
+    }
+    .worry-grid { grid-template-columns: repeat(3, 1fr) !important; }
+    .worry { display:flex; flex-direction:column; gap:6px; min-height:0; }
+    .worry .q { background: var(--cream, #F3EEE7); border-radius: 12px; padding: 9px 11px; font-size: 12.5px; color: var(--muted); }
+    .worry .arrow { color: #E2805A; font-weight: 700; text-align:center; line-height:1; }
+    .worry h3 { font-size: 14.5px; line-height:1.55; margin:0; color:#4A3B32; }
+    @media (max-width: 900px) { .worry-grid { grid-template-columns: repeat(2, 1fr) !important; } }
+    @media (max-width: 560px) { .worry-grid { grid-template-columns: 1fr !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="notice">※架空の病院の見本です。データは保存されません</p>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <div class="brand-mark">さくら通りリハビリ病院</div>
+        <h1 id="page-title">土曜・連休の出勤シフト表</h1>
+        <p class="lead">土曜も連休も、みんなで公平に。</p>
+        <button class="button primary" id="heroAuto">自動で割り当ててみる</button>
+      </div>
+      <div class="hero-art"><img src="img/hero.webp" alt="リハビリ室でスタッフが大きなカレンダーを囲んで相談しているイラスト"></div>
+    </section>
+
+    <section class="section guide" aria-labelledby="guide-title">
+      <div><div class="eyebrow">この表の見かた</div><h2 id="guide-title">リハビリ科の20人で、土曜日と連休の出勤を順番に回す表です</h2><p>●＝その日に出勤。だれかに偏らないよう、ボタンひとつで自動で振り分けます。</p></div>
+      <ul class="guide-list">
+        <li>手当＝休日手当がつく日（年末年始など）</li>
+        <li>GW・SW＝5月・9月の大型連休</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="feature-title">
+      <div class="section-title"><h2 id="feature-title">こんなお困りごと、ありませんか？</h2><p>リハビリ科の現場の声から生まれた表です</p></div>
+      <div class="feature-grid worry-grid">
+        <article class="feature worry"><p class="q">毎年、Excelで1年分を手作り。出勤の割合が変わると作り直し…</p><div class="arrow">↓</div><h3>割合と名前を入れて、ボタンひとつで1年分</h3></article>
+        <article class="feature worry"><p class="q">チームで回り方がちがう（2回に1回の人も、3回に1回の人も）</p><div class="arrow">↓</div><h3>チームに関係なく、全員の回数をそろえます</h3></article>
+        <article class="feature worry"><p class="q">気づくと2週続けて出勤の人がいる</p><div class="arrow">↓</div><h3>前回出た人はなるべく外します。どうしても無理な日は⚠でお知らせ</h3></article>
+        <article class="feature worry"><p class="q">ゴールデンウィークも9月の連休も、同じ人に当たる</p><div class="arrow">↓</div><h3>連休どうしで同じ人が重なりにくくします</h3></article>
+        <article class="feature worry"><p class="q">産休・育休明けの人は、何回出ればいいの？</p><div class="arrow">↓</div><h3>お休みの期間を入れるだけ。回数も自動で少なめに</h3></article>
+        <article class="feature worry"><p class="q">年末年始の手当の日に「当たる人・当たらない人」で不満が出る</p><div class="arrow">↓</div><h3>手当の日に印をつけて、だれが何回出たかを数えます</h3></article>
+      </div>
+    </section>
+
+    <section class="section demo-layout" aria-label="シフト表の見本">
+      <div class="card">
+        <div class="card-head"><div><div class="eyebrow">2026年度 / SAMPLE</div><h2>土曜・連休の出勤シフト</h2></div><span class="lock">🔒 見本では変更できません</span></div>
+        <div class="card-body settings">
+          <div class="setting-block"><h3>年度・出勤人数</h3><div class="setting-row"><label>年度<input type="number" value="2026" disabled></label><label>1回あたりの出勤人数<input type="text" value="全体の50%" disabled></label></div><p class="setting-note">ご依頼いただくと、ここを職場の皆さんで自由に設定できます。</p></div>
+          <div class="setting-block"><h3>チームとスタッフ</h3><div class="setting-row"><label>チーム数<input type="text" value="4チーム" disabled></label><label>スタッフ数<input type="text" value="20人" disabled></label></div><p class="setting-note">ご依頼いただくと、名前の追加・削除やチーム変更もできます。</p></div>
+          <div class="setting-block"><h3>連休の期間</h3><div class="setting-row"><label>登録されている連休<input type="text" value="年末年始・GW・SW" disabled></label><label>手当日の設定<input type="text" value="年末年始" disabled></label></div><p class="setting-note">ご依頼いただくと、職場に合わせて連休や手当日を設定できます。</p></div>
+        </div>
+        <div class="table-toolbar"><button class="button yellow" id="autoBtn">自動で割り当て</button><button class="button secondary small" id="printBtn">印刷して見る</button><span class="status" id="summaryLine"></span></div>
+        <div class="message" id="message" aria-live="polite"></div>
+        <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
+        <div class="legend"><span><i class="swatch"></i>出勤</span><span><i class="swatch" style="background:var(--coral-deep)"></i>手当日の出勤</span><span><i class="swatch" style="background:#fff5eb;border:1px solid var(--line)"></i>手当日の列</span><span><i class="swatch leave"></i>産休・育休中（対象外）</span></div>
+        <div class="fairness"><h3>公平性チェック（回数 と 目標）</h3><p>色のついたバーが現在の回数、黒い線が目標回数です。条件を変えると変わった行が一瞬ハイライトされます。</p><div class="fair-grid" id="fairGrid"></div></div>
+      </div>
+      <aside class="side-stack">
+        <div class="card try-box"><div class="eyebrow">少しだけ体験</div><h2>条件をためしに変えてみる</h2><p>切りかえると、自動で割り当てをやり直します。</p>
+          <div class="try-item"><div class="try-label">1回あたりの出勤人数</div><div class="switch" id="ratioSwitch"><button data-ratio="50" class="active">半分（50%）</button><button data-ratio="35">少なめ（35%）</button></div></div>
+          <div class="try-item"><div class="try-label">鈴木さんが育休に入る（7月〜12月）</div><div class="switch" id="suzukiSwitch"><button data-suzuki="0" class="active">しない</button><button data-suzuki="1">する</button></div></div>
+          <div class="try-item"><div class="try-label">年末年始を手当日にする</div><div class="switch" id="allowSwitch"><button data-allow="1" class="active">する</button><button data-allow="0">しない</button></div></div>
+        </div>
+        <div class="card side-info"><div class="eyebrow">設定について</div><h2>職場に合わせて整えられます</h2><p>年度、チーム、スタッフ、連休の期間などを、実際の運用に合わせて設定できます。</p><a class="button secondary small" href="../../index.html#contact">ご相談はこちら →</a></div>
+      </aside>
+    </section>
+
+    <section class="section cta"><div><h2>この表を、職場に合わせて自由に設定できる版をお作りします</h2><p>毎年の調整を、みんなが見やすく、納得しやすい形に。</p></div><a class="button yellow" href="../../index.html#contact">相談する →</a></section>
+    <footer>さくら通りリハビリ病院（架空）｜公開用の見本です</footer>
+  </main>
+  <div class="print-watermark">見本 / SAMPLE</div>
+
+  <script>
+    (() => {
+      const $ = (selector) => document.querySelector(selector);
+      const WD = ["日", "月", "火", "水", "木", "金", "土"];
+      const teamColors = ["#E2805A", "#E5C85E", "#9DBE9C", "#9AC8DC"];
+      let changedIds = new Set();
+      let leaveSuzuki = false;
+      let state;
+
+      const uid = () => Math.random().toString(36).slice(2, 10);
+      const pad = (n) => String(n).padStart(2, "0");
+      const localIso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const parseDate = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+      const fmtDate = (s) => { const d = parseDate(s); return `${d.getMonth() + 1}/${d.getDate()}`; };
+      const eachDay = (from, to, callback) => { let d = parseDate(from); const end = parseDate(to); while (d <= end) { callback(new Date(d)); d.setDate(d.getDate() + 1); } };
+      const esc = (value) => String(value ?? "").replace(/[&<>\"]/g, (char) => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;"}[char]));
+
+      function seed() {
+        const makeMembers = (names) => names.map((name) => ({ id: uid(), name: `${name}さん`, from: "", to: "" }));
+        return {
+          fiscalYear: 2026,
+          ratio: 50,
+          teams: [
+            { id: uid(), name: "PT（理学療法士）Aチーム", note: "", color: teamColors[0], members: makeMembers(["青木", "石井", "上田", "遠藤", "大野", "加藤"]) },
+            { id: uid(), name: "PT（理学療法士）Bチーム", note: "", color: teamColors[1], members: makeMembers(["木村", "久保", "小池", "斉藤", "清水"]) },
+            { id: uid(), name: "OT（作業療法士）チーム", note: "", color: teamColors[2], members: makeMembers(["鈴木", "高橋", "田村", "中川", "西村", "野口"]) },
+            { id: uid(), name: "ST（言語聴覚士）チーム", note: "", color: teamColors[3], members: makeMembers(["原田", "平野", "松本"]) }
+          ],
+          days: [], assignments: {}, allow: {}, groups: {}, overrides: {}
+        };
+      }
+
+      function allMembers() { return state.teams.flatMap((team) => team.members.map((member) => ({ ...member, team: team.name, teamId: team.id, color: team.color }))); }
+      function onLeave(member, date) {
+        if (!member.from && !member.to) return false;
+        if (member.name === "鈴木さん" && leaveSuzuki) {
+          const year = state.fiscalYear;
+          if (date >= `${year}-07-01` && date <= `${year}-12-31`) return true;
+        }
+        if (member.from && date < member.from) return false;
+        if (member.to && date > member.to) return false;
+        return (!member.from || date >= member.from) && (!member.to || date <= member.to);
+      }
+      function activeOn(date) { return allMembers().filter((member) => !onLeave(member, date)); }
+      function generateSaturdays() {
+        const year = state.fiscalYear;
+        const start = new Date(year, 3, 1), end = new Date(year + 1, 2, 31);
+        const days = []; let day = new Date(start);
+        day.setDate(day.getDate() + ((6 - day.getDay() + 7) % 7));
+        while (day <= end) { days.push({ id: `sat-${localIso(day)}`, date: localIso(day), saturday: true }); day.setDate(day.getDate() + 7); }
+        state.days = days;
+      }
+      function addRange(from, to, group, isAllowance) {
+        eachDay(from, to, (date) => {
+          const dateText = localIso(date); let item = state.days.find((day) => day.date === dateText);
+          if (!item) { item = { id: `holiday-${dateText}`, date: dateText, saturday: false }; state.days.push(item); }
+          if (group) state.groups[item.id] = group;
+          if (isAllowance) state.allow[item.id] = true;
+        });
+      }
+      function prepareDays() {
+        generateSaturdays();
+        addRange("2026-12-29", "2027-01-03", "年末年始", true);
+        addRange("2026-05-03", "2026-05-06", "GW", false);
+        addRange("2026-09-19", "2026-09-22", "SW", false);
+        state.days.sort((a, b) => a.date.localeCompare(b.date));
+      }
+      function reqFor(day) { return state.overrides[day.id] ?? Math.round(allMembers().length * state.ratio / 100); }
+      function groupFor(day) { return state.groups[day.id] || ""; }
+      function computeTargets() {
+        const targets = {}; allMembers().forEach((member) => { targets[member.id] = 0; });
+        state.days.forEach((day) => { const need = reqFor(day), available = activeOn(day.date); if (!need || !available.length) return; const share = need / available.length; available.forEach((member) => { targets[member.id] += share; }); });
+        return targets;
+      }
+      const RECENT_DAYS = 10;
+      function snapshotCounts() { const stats = memberStats(); return Object.fromEntries(Object.entries(stats).map(([id, stat]) => [id, stat.count])); }
+      function autoAssign() {
+        const before = snapshotCounts(); const targets = computeTargets(); const members = allMembers().map((member) => ({ id: member.id, from: member.from, to: member.to, count: 0, last: null, groups: {}, target: targets[member.id] }));
+        state.assignments = {};
+        for (const day of state.days) {
+          const need = reqFor(day); if (!need) { state.assignments[day.id] = []; continue; }
+          const group = groupFor(day); const stamp = parseDate(day.date).getTime();
+          const available = members.filter((member) => !onLeave(member, day.date));
+          const recent = (member) => member.last !== null && (stamp - member.last) / 86400000 <= RECENT_DAYS;
+          const deficit = (member) => member.target > 0 ? member.count / member.target : 99;
+          const otherGroup = (member) => group && Object.keys(member.groups).some((key) => key !== group) ? 1 : 0;
+          const fresh = available.filter((member) => !recent(member)).sort((a, b) => otherGroup(a) - otherGroup(b) || deficit(a) - deficit(b) || Math.random() - .5);
+          let selected = fresh.slice(0, need);
+          if (selected.length < need) {
+            const recentMembers = available.filter(recent).sort((a, b) => (a.last - b.last) || deficit(a) - deficit(b) || Math.random() - .5);
+            selected = selected.concat(recentMembers.slice(0, need - selected.length));
+          }
+          state.assignments[day.id] = selected.map((member) => member.id);
+          selected.forEach((member) => { member.count++; member.last = stamp; if (group) member.groups[group] = (member.groups[group] || 0) + 1; });
+        }
+        const after = snapshotCounts(); changedIds = new Set(Object.keys(after).filter((id) => before[id] !== after[id]));
+        render();
+        showMessage("自動で割り当てを更新しました。表の●をタップして入れかえもできます。");
+        setTimeout(() => { changedIds = new Set(); renderFairness(); }, 1700);
+      }
+      function memberStats() {
+        const targets = computeTargets(); const stats = {};
+        allMembers().forEach((member) => { stats[member.id] = { count: 0, allowance: 0, target: targets[member.id] }; });
+        state.days.forEach((day) => (state.assignments[day.id] || []).forEach((memberId) => { if (stats[memberId]) { stats[memberId].count++; if (state.allow[day.id]) stats[memberId].allowance++; } }));
+        return stats;
+      }
+      function render() { renderMatrix(); renderFairness(); renderSummary(); syncSwitches(); }
+      function renderSummary() {
+        const stats = memberStats(); const counts = Object.values(stats).map((stat) => stat.count); const filled = counts.reduce((sum, count) => sum + count, 0); const total = state.days.reduce((sum, day) => sum + reqFor(day), 0);
+        $("#summaryLine").textContent = `対象日 ${state.days.length}日 / 割当 ${filled}人分 / 必要 ${total}人分`;
+      }
+      function renderMatrix() {
+        const stats = memberStats(); let html = `<thead><tr><th class="corner">スタッフ＼日付<small>${state.days.length}日分</small></th>`;
+        state.days.forEach((day) => { const date = parseDate(day.date), group = groupFor(day), isAllowance = !!state.allow[day.id], assigned = (state.assignments[day.id] || []).length, required = reqFor(day); html += `<th class="dayhead"><div class="day-inner"><span class="date">${fmtDate(day.date)}</span><span class="weekday">${WD[date.getDay()]}${day.saturday ? "" : "・祝"}</span><span class="group ${isAllowance ? "allow" : "normal"}">${esc(group || "土曜")}</span><span class="count">${assigned}/${required}</span><button class="pay ${isAllowance ? "on" : ""}" data-allow="${day.id}">${isAllowance ? "手当日" : "手当"}</button></div></th>`; });
+        html += `</tr></thead><tbody>`;
+        state.teams.forEach((team) => {
+          html += `<tr class="team-band" style="--team:${team.color}"><td colspan="${state.days.length + 1}">${esc(team.name)}</td></tr>`;
+          team.members.forEach((member) => { const stat = stats[member.id]; html += `<tr><td class="name">${esc(member.name)}<small>${stat.count}回</small></td>`; state.days.forEach((day) => { const isOff = onLeave(member, day.date), isOn = (state.assignments[day.id] || []).includes(member.id), isAllowance = !!state.allow[day.id]; html += `<td class="cell ${isOff ? "off" : ""} ${isOn ? "on" : ""} ${isAllowance ? "allow-col" : ""} ${isOn && isAllowance ? "allow-cell" : ""}" data-cell="${day.id}" data-member="${member.id}" data-date="${day.date}" title="${isOff ? "休み中のため対象外" : "タップで出勤を入れかえ"}"></td>`; }); html += `</tr>`; });
+        });
+        $("#matrix").innerHTML = html + "</tbody>";
+      }
+      function renderFairness() {
+        const stats = memberStats(); const max = Math.max(1, ...Object.values(stats).map((stat) => Math.max(stat.count, stat.target))); let html = "";
+        state.teams.forEach((team) => { html += `<div class="fair-team" style="--team:${team.color}">${esc(team.name)}</div>`; team.members.forEach((member) => { const stat = stats[member.id], current = Math.min(100, stat.count / max * 100), target = Math.min(100, stat.target / max * 100); html += `<div class="fair-row ${changedIds.has(member.id) ? "changed" : ""}" style="--team:${team.color}"><div class="fair-name">${esc(member.name)}</div><div class="fair-bar"><i style="width:${current}%"></i><b style="left:${target}%"></b></div><div class="fair-num">${stat.count}<span> / ${stat.target.toFixed(1)}</span></div></div>`; }); });
+        $("#fairGrid").innerHTML = html;
+      }
+      function showMessage(text) { $("#message").textContent = text; }
+      function syncSwitches() {
+        document.querySelectorAll("[data-ratio]").forEach((button) => button.classList.toggle("active", Number(button.dataset.ratio) === state.ratio));
+        document.querySelectorAll("[data-suzuki]").forEach((button) => button.classList.toggle("active", Number(button.dataset.suzuki) === (leaveSuzuki ? 1 : 0)));
+        const allowanceOn = state.days.some((day) => groupFor(day) === "年末年始" && state.allow[day.id]);
+        document.querySelectorAll("[data-allow]").forEach((button) => { if (button.dataset.allow.length === 1) button.classList.toggle("active", Number(button.dataset.allow) === (allowanceOn ? 1 : 0)); });
+      }
+      function toggleCell(dayId, memberId, date) {
+        const member = allMembers().find((item) => item.id === memberId); if (!member || onLeave(member, date)) return;
+        const list = state.assignments[dayId] || (state.assignments[dayId] = []); const index = list.indexOf(memberId); if (index >= 0) list.splice(index, 1); else list.push(memberId); render(); showMessage("表をタップして出勤を入れかえました。");
+      }
+      function setAllowance(enabled) { state.days.filter((day) => groupFor(day) === "年末年始").forEach((day) => { if (enabled) state.allow[day.id] = true; else delete state.allow[day.id]; }); }
+
+      $("#matrix").addEventListener("click", (event) => { const cell = event.target.closest("[data-cell]"); if (cell) { toggleCell(cell.dataset.cell, cell.dataset.member, cell.dataset.date); return; } const allowance = event.target.closest("[data-allow]"); if (allowance && allowance.dataset.allow.length > 1) { const id = allowance.dataset.allow; state.allow[id] ? delete state.allow[id] : state.allow[id] = true; render(); showMessage("手当日の表示を切りかえました。"); } });
+      $("#autoBtn").addEventListener("click", autoAssign);
+      $("#heroAuto").addEventListener("click", () => { autoAssign(); $("#matrix").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      $("#printBtn").addEventListener("click", () => { showMessage("印刷画面を開きます。見本 / SAMPLE の透かしが入ります。"); window.print(); });
+      $("#ratioSwitch").addEventListener("click", (event) => { const button = event.target.closest("[data-ratio]"); if (!button) return; state.ratio = Number(button.dataset.ratio); autoAssign(); showMessage(`出勤人数を${state.ratio}%にして割り当てを更新しました。`); });
+      $("#suzukiSwitch").addEventListener("click", (event) => { const button = event.target.closest("[data-suzuki]"); if (!button) return; leaveSuzuki = Number(button.dataset.suzuki) === 1; autoAssign(); showMessage(`鈴木さんの育休を「${leaveSuzuki ? "する" : "しない"}」にして更新しました。`); });
+      $("#allowSwitch").addEventListener("click", (event) => { const button = event.target.closest("[data-allow]"); if (!button) return; setAllowance(Number(button.dataset.allow) === 1); autoAssign(); showMessage(`年末年始の手当日を「${Number(button.dataset.allow) ? "する" : "しない"}」にして更新しました。`); });
+
+      state = seed();
+      const upper = state.teams[0].members.find((member) => member.name === "上田さん"); upper.from = "2026-10-01"; upper.to = "2027-03-31";
+      prepareDays();
+      autoAssign();
+    })();
+  </script>
+</body>
+</html>
