@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="機関車で空をかけぬける、きかんしゃシューティングの公開用見本です。">
+  <title>きかんしゃシューティング｜公開用の見本</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Kiwi+Maru:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coral: #E2805A;
+      --coral-deep: #C9673F;
+      --cream: #F3EEE7;
+      --yellow: #F3E27C;
+      --brown: #4A3B32;
+      --muted: #806f63;
+      --white: #fffdf9;
+      --line: #eadfd4;
+      --shadow: 0 16px 40px rgba(92, 66, 50, .10), 0 3px 8px rgba(92, 66, 50, .06);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--cream);
+      font-family: "Kiwi Maru", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.7;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a, button { font: inherit; }
+    a:focus-visible { outline: 3px solid rgba(226,128,90,.38); outline-offset: 3px; }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 12px 0 0 16px;
+      padding: 8px 18px;
+      border: 1.5px solid var(--coral);
+      border-radius: 999px;
+      color: var(--coral-deep);
+      background: #fff;
+      text-decoration: none;
+      position: relative;
+      z-index: 2;
+    }
+    .back:hover { color: #fff; background: var(--coral); }
+    .page { max-width: 1180px; margin: 0 auto; padding: 20px 22px 76px; }
+    .notice { margin: 0 0 11px; color: var(--muted); text-align: center; font-size: 11px; letter-spacing: .04em; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(390px, 1.1fr);
+      gap: 28px;
+      align-items: center;
+      padding: clamp(25px, 4vw, 50px);
+      border: 2px solid #F5DCCB;
+      border-radius: 32px;
+      background: #FFF8F1;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before { content: ""; position: absolute; width: 250px; height: 250px; left: -100px; top: -110px; border-radius: 50%; background: rgba(226,128,90,.14); }
+    .hero::after { content: ""; position: absolute; width: 170px; height: 170px; right: 35%; bottom: -110px; border-radius: 50%; background: rgba(243,226,124,.45); }
+    .hero-copy, .hero-visual { position: relative; z-index: 1; }
+    .brand-mark { margin-bottom: 14px; color: #9A4A28; font-family: Caveat, cursive; font-size: 21px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-weight: 500; }
+    h1 { margin-bottom: 13px; color: #3B2E26; font-size: clamp(26px, 3.2vw, 42px); white-space: nowrap; line-height: 1.34; letter-spacing: .02em; }
+    .lead { margin-bottom: 23px; font-size: clamp(16px, 2vw, 20px); }
+    .button { display: inline-block; border: 0; border-radius: 999px; padding: 10px 18px; text-decoration: none; transition: .2s ease; }
+    .button:hover { transform: translateY(-1px); }
+    .primary { padding: 14px 26px; color: #fff; background: var(--brown); font-size: 15px; letter-spacing: .06em; box-shadow: 0 6px 0 rgba(74,59,50,.18); }
+    .primary:hover { color: #fff; background: #382c26; }
+    .yellow { color: var(--brown); background: var(--yellow); box-shadow: 0 4px 0 rgba(182,155,48,.16); }
+    .hero-visual { min-height: 310px; border-radius: 24px; overflow: hidden; background: #f9eedf; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
+    .hero-visual img { display: block; width: 100%; height: 100%; min-height: 310px; object-fit: cover; }
+    .section { margin-top: 54px; }
+    .intro-card, .card, .app-frame, .cta { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
+    .intro-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .8fr); gap: 26px; align-items: center; padding: 24px 28px; }
+    .caveat { margin-bottom: 5px; color: var(--coral-deep); font-family: Caveat, cursive; font-size: 26px; line-height: 1; }
+    .intro-card h2 { margin: 0 0 8px; font-size: 20px; }
+    .intro-card p { margin: 0; color: var(--muted); }
+    .mini-key { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+    .mini-key div { padding: 12px 13px; border-radius: 14px; color: var(--muted); background: #fff8f1; font-size: 12px; }
+    .mini-key b { display: block; color: var(--brown); font-size: 17px; font-weight: 500; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 18px; }
+    .section-heading h2 { margin: 0; font-size: clamp(23px, 3vw, 34px); line-height: 1.35; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .feature { min-height: 190px; padding: 22px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: 0 9px 20px rgba(92,66,50,.07); }
+    .feature .num { display: inline-block; margin-bottom: 17px; padding: 2px 10px; border-radius: 999px; color: var(--coral-deep); background: #fff1e8; font-size: 11px; }
+    .feature h3 { margin-bottom: 8px; font-size: 19px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .try-heading { margin-bottom: 22px; }
+    .try-heading p { margin-top: 7px; }
+    .marker { padding: 0 .08em; background: linear-gradient(transparent 56%, var(--yellow) 56%); }
+    .app-frame { display: flex; justify-content: center; padding: 17px; background: #fffaf5; }
+    .phone-wrap { width: 430px; max-width: 100%; padding: 15px; border-radius: 38px; background: #fff; box-shadow: 0 16px 32px rgba(74,59,50,.16), inset 0 0 0 1px #eadfd4; }
+    .phone-wrap iframe { display: block; width: 390px; max-width: 100%; height: 585px; border: 0; border-radius: 26px; background: #060814; }
+    .open-app { margin: 15px 0 0; text-align: center; }
+    .open-app a { color: var(--coral-deep); text-decoration: none; border-bottom: 1px solid #e3b8a3; }
+    .words { margin: 17px 0 0; padding: 15px 18px; border-radius: 15px; color: var(--muted); background: #fffaf5; font-size: 12px; }
+    .words b { color: var(--coral-deep); font-weight: 500; }
+    .cta { display: flex; justify-content: space-between; align-items: center; gap: 22px; margin-top: 54px; padding: 28px 32px; color: #fffaf5; background: var(--brown); border-color: var(--brown); }
+    .cta h2 { margin: 0 0 7px; font-size: clamp(19px, 2.6vw, 28px); }
+    .cta p { margin: 0; color: #eadfd4; }
+    footer { margin-top: 25px; color: var(--muted); text-align: center; font-size: 11px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .hero-visual, .hero-visual img { min-height: 250px; }
+    }
+    @media (max-width: 620px) { h1 { white-space: normal; }
+      .page { padding: 13px 12px 55px; }
+      .back { margin-left: 12px; }
+      .hero { gap: 17px; padding: 25px 21px; border-radius: 24px; }
+      .hero-visual, .hero-visual img { min-height: 210px; }
+      .section { margin-top: 40px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 8px; }
+      .intro-card { grid-template-columns: minmax(0,1fr); padding: 20px; }
+      .feature-grid { grid-template-columns: minmax(0,1fr); }
+      .feature { min-height: 0; }
+      .app-frame { padding: 8px; border-radius: 18px; }
+      .phone-wrap { width: 100%; padding: 8px; border-radius: 25px; }
+      .phone-wrap iframe { width: 100%; height: min(585px, 78vh); min-height: 500px; border-radius: 19px; }
+      .cta { display: block; padding: 24px 21px; }
+      .cta .button { margin-top: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="../../works.html" onclick="if(document.referrer&&document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false;}">← 一覧にもどる</a>
+
+  <main class="page">
+    <p class="notice">※見本です。最高点はこの端末にだけ保存されます</p>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="brand-mark">きかんしゃシューティング</div>
+        <h1 id="hero-title">機関車で、<br>空をかけぬけろ</h1>
+        <p class="lead">よけて、うって、ボスをたおす。</p>
+        <a class="button primary" href="#try">あそんでみる</a>
+      </div>
+      <div class="hero-visual"><img src="img/hero.webp?v=1" alt="子ども部屋で、女の子とお父さんがタブレットのゲームを楽しんでいる版画風のイラスト"></div>
+    </section>
+
+    <section class="section" aria-labelledby="intro-title">
+      <div class="intro-card">
+        <div>
+          <div class="caveat">このゲームの見かた</div>
+          <h2 id="intro-title">機関車を動かして、向かってくる敵をうつゲームです</h2>
+          <p>画面を指でなぞると機関車が動きます。自動でうつ弾で敵をたおし、最後に出てくる大きなボスをやっつけます。</p>
+        </div>
+        <div class="mini-key" aria-label="ゲームの遊び方">
+          <div><b>よける</b>敵の弾をかわす</div>
+          <div><b>うつ</b>弾は自動で発射</div>
+          <div><b>集める</b>アイテムを取る</div>
+          <div><b>たおす</b>ボスに挑戦</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="points-title">
+      <div class="section-heading">
+        <h2 id="points-title">このゲームのポイント</h2>
+        <p>短い時間でも、何度でも遊べます</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><span class="num">ポイント 1</span><h3>ボスが出てくる</h3><p>最後に大きな敵。たおすと気持ちいい</p></article>
+        <article class="feature"><span class="num">ポイント 2</span><h3>パワーアップとボム</h3><p>アイテムを取ると、どんどん強くなる</p></article>
+        <article class="feature"><span class="num">ポイント 3</span><h3>指1本で遊べる</h3><p>画面をなぞるだけで動いて、自動でうつ</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="try" aria-labelledby="try-title">
+      <div class="section-heading try-heading">
+        <div><div class="caveat">let's try!</div><h2 id="try-title"><span class="marker">まずはお試し！</span></h2></div>
+        <p>ここから下は、実際にさわれる見本です。音が出ます</p>
+      </div>
+      <div class="app-frame"><div class="phone-wrap"><iframe src="app.html?v=2" title="きかんしゃシューティング アプリ見本" allow="autoplay"></iframe></div></div>
+      <p class="open-app"><a href="app.html?v=2">大きな画面でひらく →</a></p>
+      <p class="words"><b>ことば</b>　ボム＝画面上の敵や弾をまとめて消す、お助けアイテム</p>
+    </section>
+
+    <section class="cta">
+      <div><h2>好きなものをテーマにした、小さなゲームをお作りします</h2><p>お店の待ち時間や、イベントの景品にも。</p></div>
+      <a class="button yellow" href="../../contact.html?from=shooting">相談する →</a>
+    </section>
+    <footer>きかんしゃシューティング｜公開用の見本です</footer>
+  </main>
+</body>
+</html>
