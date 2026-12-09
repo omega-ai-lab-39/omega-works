@@ -1,0 +1,25 @@
+name: YouTubeの新しい動画を取ってくる
+on:
+  schedule:
+    - cron: '0 21 * * *'   # 毎日 朝6時（日本時間）
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/update-youtube.py
+      - name: 変わっていたら保存
+        run: |
+          if [ -n "$(git status --porcelain data/youtube.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add data/youtube.json
+            git commit -m "YouTubeの新しい動画を更新"
+            git push
+          fi
