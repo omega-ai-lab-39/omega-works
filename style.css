@@ -622,3 +622,18 @@ img.emo{display:inline-block;width:1.2em;height:1.2em;max-width:none;object-fit:
 .work[hidden]{display:none}
 .work .yt-title{margin:0;font-size:13.5px;line-height:1.7;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:400}
 .yt-card .yt-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:18px}
+
+/* 制作事例：いちばんの売り（お店のホームページ）12/9 */
+.feature-sec{padding-top:36px}
+.feature-kicker{display:inline-block;margin:0 0 10px;background:var(--orange);color:#fff;font-weight:700;font-size:13px;letter-spacing:.08em;padding:5px 16px;border-radius:999px}
+.feature-sec h2.feature-title{display:block;font-size:clamp(24px,3.4vw,36px);line-height:1.5;margin:0 0 12px}
+.feature-lead{color:var(--sub);margin:0 0 30px;line-height:1.9}
+.works.feature{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+@media (max-width:760px){.works.feature{grid-template-columns:minmax(0,1fr)}}
+.works.feature .work .shot{position:relative;aspect-ratio:16/10}
+.works.feature .work h3{font-size:21px}
+.works.feature .try{font-size:15px;padding:11px 22px}
+.demo-ribbon{position:absolute;top:12px;left:12px;z-index:2;background:rgba(42,38,34,.82);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.06em;padding:4px 12px;border-radius:999px;pointer-events:none}
+.feature-cta{text-align:center;margin:38px 0 0}
+.feature-title span{display:inline-block}
+@media (max-width:580px){.feature-sec h2.feature-title{font-size:20px;letter-spacing:.02em}.works.feature .work h3{font-size:18px}}
