@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>おみせやさん｜公開用の見本</title>
+  <meta name="description" content="お店屋さんごっこで、おかねとことばをおぼえる学びのアプリです。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coral: #E2805A;
+      --coral-deep: #C9673F;
+      --cream: #F3EEE7;
+      --yellow: #F3E27C;
+      --brown: #4A3B32;
+      --muted: #806f63;
+      --white: #fffdf9;
+      --line: #eadfd4;
+      --shadow: 0 16px 40px rgba(92, 66, 50, .10), 0 3px 8px rgba(92, 66, 50, .06);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--brown); background: var(--cream);
+      font-family: "Kiwi Maru", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.7; font-size: 14px; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid rgba(226, 128, 90, .38); outline-offset: 3px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 0 16px; padding: 8px 18px;
+      border-radius: 999px; background: #fff; border: 1.5px solid var(--coral); color: var(--coral-deep);
+      text-decoration: none; font-size: 15px; line-height: 1.2; position: relative; z-index: 2;
+    }
+    .back-link:hover { background: var(--coral); color: #fff; }
+    .page { max-width: 1180px; margin: 0 auto; padding: 20px 22px 76px; }
+    .notice { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: .04em; margin: 0 0 11px; overflow-wrap: anywhere; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, .9fr) minmax(390px, 1.1fr); gap: 28px; align-items: center;
+      padding: clamp(25px, 4vw, 50px); border-radius: 32px; background: #FFF8F1; border: 2px solid #F5DCCB;
+      box-shadow: var(--shadow); overflow: hidden; position: relative;
+    }
+    .hero::before { content: ""; position: absolute; width: 250px; height: 250px; border-radius: 50%; background: rgba(226, 128, 90, .14); left: -100px; top: -110px; }
+    .hero::after { content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%; background: rgba(243, 226, 124, .45); right: 35%; bottom: -110px; }
+    .hero-copy, .hero-visual { position: relative; z-index: 1; min-width: 0; }
+    .brand-mark { font-family: Caveat, cursive; color: #9A4A28; font-size: 21px; margin-bottom: 14px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-weight: 500; }
+    h1 .nw { white-space: nowrap; }
+    @media (max-width: 620px) { h1 .nw { white-space: normal; } }
+    h1 { color: #3B2E26; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.35; letter-spacing: .02em; margin-bottom: 13px; }
+    .lead { font-size: clamp(16px, 2vw, 20px); margin-bottom: 23px; overflow-wrap: anywhere; word-break: break-word; }
+    .button { display: inline-block; border: 0; border-radius: 999px; padding: 10px 18px; text-decoration: none; transition: .2s ease; }
+    .button:hover { transform: translateY(-1px); }
+    .hero .primary { background: var(--brown); color: #fff; font-size: 15px; letter-spacing: .06em; padding: 14px 26px; box-shadow: 0 6px 0 rgba(74, 59, 50, .18); }
+    .hero .primary:hover { background: #382c26; }
+    .hero-visual { min-height: 310px; border-radius: 24px; overflow: hidden; background: #f9eedf; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7); }
+    .hero-visual img { display: block; width: 100%; height: 100%; min-height: 310px; object-fit: cover; }
+    .section { margin-top: 54px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+    .section-heading h2 { margin: 0; font-size: clamp(23px, 3vw, 34px); line-height: 1.35; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .marker { background: linear-gradient(transparent 56%, var(--yellow) 56%); padding: 0 .08em; }
+    .caveat { font-family: Caveat, cursive; color: var(--coral-deep); font-size: 26px; line-height: 1; margin-bottom: 5px; }
+    .worries-intro { color: var(--muted); margin-bottom: 16px; }
+    .worry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .worry-card { min-height: 190px; perspective: 1000px; cursor: pointer; }
+    .worry-inner { height: 100%; min-height: 190px; position: relative; transform-style: preserve-3d; transition: transform .55s ease; }
+    .worry-card.is-flipped .worry-inner { transform: rotateY(180deg); }
+    .worry-face {
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 20px;
+      border: 1px solid var(--line); box-shadow: 0 9px 20px rgba(92, 66, 50, .07);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .worry-face.front { background: #fffaf5; }
+    .worry-face.back { background: #fff1e8; transform: rotateY(180deg); border-color: #f1cdb8; }
+    .worry-label { color: var(--coral-deep); font-size: 12px; }
+    .worry-face p { margin: 11px 0 0; font-size: 18px; line-height: 1.6; }
+    .click { text-align: right; color: var(--coral-deep); font-family: Caveat, cursive; font-size: 24px; line-height: 1; }
+    .back-note { color: var(--muted); font-size: 12px; }
+    .try-heading { margin-bottom: 22px; }
+    .try-heading p { margin: 7px 0 0; color: var(--muted); }
+    .app-frame { padding: 22px; background: #fffaf5; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .play-card {
+      display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 34px; align-items: center;
+      width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left;
+    }
+    .play-shot { position: relative; display: block; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 34px rgba(30, 35, 60, .28); transform: rotate(-1.5deg); transition: transform .25s ease, box-shadow .25s ease; }
+    .play-shot img { display: block; width: 100%; height: auto; }
+    .play-shot::after { content: "▶"; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(255, 209, 102, .95); color: var(--brown); font-size: 28px; line-height: 76px; text-align: center; text-indent: 6px; box-shadow: 0 8px 22px rgba(0, 0, 0, .35); transition: transform .25s ease; }
+    .play-card:hover .play-shot, .play-card:focus-visible .play-shot { transform: rotate(0deg) translateY(-4px); box-shadow: 0 24px 42px rgba(30, 35, 60, .34); }
+    .play-card:hover .play-shot::after { transform: scale(1.1); }
+    .play-card:focus-visible { outline: 3px solid var(--coral); outline-offset: 6px; border-radius: 22px; }
+    .play-side { display: block; }
+    .play-kicker { display: block; color: var(--coral-deep); font-size: 13px; }
+    .play-title { display: block; margin-top: 4px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.3; }
+    .play-desc { display: block; margin-top: 12px; color: var(--muted); line-height: 1.9; }
+    .play-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 15px 30px; border-radius: 999px; background: var(--coral); color: #fff; font-size: 18px; box-shadow: 0 6px 0 #c9673f; transition: transform .15s ease, box-shadow .15s ease; }
+    .play-icon { font-size: 14px; }
+    .play-card:hover .play-btn { transform: translateY(2px); box-shadow: 0 4px 0 #c9673f; }
+    .play-note { display: block; margin-top: 14px; color: var(--muted); font-size: 12px; }
+    .words { margin: 17px 0 0; padding: 15px 18px; background: #fffaf5; border-radius: 15px; color: var(--muted); font-size: 12px; }
+    .words b { color: var(--coral-deep); font-weight: 500; }
+    .cta { margin-top: 54px; padding: 28px 32px; background: var(--brown); color: #fffaf5; border: 1px solid var(--brown); border-radius: var(--radius); display: flex; justify-content: space-between; align-items: center; gap: 22px; }
+    .cta h2 { margin: 0 0 7px; font-size: clamp(19px, 2.6vw, 28px); }
+    .cta p { margin: 0; color: #eadfd4; }
+    .button.yellow { background: var(--yellow); color: var(--brown); box-shadow: 0 4px 0 rgba(182, 155, 48, .16); white-space: nowrap; }
+    footer { text-align: center; color: var(--muted); font-size: 11px; margin-top: 25px; }
+    .game-modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 3vh 3vw; background: rgba(30, 26, 24, .72); }
+    .game-modal.open { display: flex; }
+    .game-box { position: relative; width: min(1100px, 100%); height: min(820px, 94vh); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; background: #f6ead3; box-shadow: 0 30px 60px rgba(0, 0, 0, .45); }
+    .game-box iframe { display: block; width: 100%; flex: 1; min-height: 0; border: 0; background: #f6ead3; }
+    .game-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 8px 18px; background: var(--brown); color: #fffaf5; font-size: 15px; }
+    .game-close { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #fff; background: transparent; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+    .game-close:hover, .game-close:focus-visible { background: var(--coral); }
+    body.modal-open { overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .worry-inner { transition: none; } }
+    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-visual, .hero-visual img { min-height: 250px; } .worry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) {
+      .page { padding: 13px 12px 55px; }
+      .back-link { margin-left: 10px; }
+      .hero { padding: 25px 21px; border-radius: 24px; gap: 17px; }
+      .notice { padding-inline: 10px; word-break: break-all; }
+      .lead { font-size: 15px; line-height: 1.8; word-break: break-all; }
+      .hero-visual, .hero-visual img { min-height: 210px; }
+      .section { margin-top: 40px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 8px; }
+      .worry-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 12px 12px; margin: 0 -12px; }
+      .worry-card { flex: 0 0 82%; min-height: 175px; scroll-snap-align: center; }
+      .worry-inner { min-height: 175px; }
+      .worry-face p { font-size: 17px; }
+      .app-frame { padding: 18px 16px 22px; border-radius: 18px; }
+      .play-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .play-shot { max-width: 100%; margin: 0 auto; }
+      .play-side { text-align: center; }
+      .game-modal { padding: 0; }
+      .game-box { width: 100%; height: 100%; border-radius: 0; }
+      .cta { display: block; padding: 24px 21px; }
+      .cta .button { margin-top: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="../../works.html" onclick="if (document.referrer && document.referrer.indexOf(location.origin) === 0 && history.length > 1) { history.back(); return false; }">← 一覧にもどる</a>
+  <main class="page">
+    <p class="notice">※見本です。おさいふの中身などは、この端末にだけ保存されます</p>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="brand-mark">おみせやさん</div>
+        <h1 id="hero-title">お店屋さんごっこで、<br><span class="nw">おかねと ことばを おぼえる</span></h1>
+        <p class="lead">おかいもの・おしごと・りょうがえ。遊びながら、しぜんに。</p>
+        <a class="button primary" href="#try">あそんでみる</a>
+      </div>
+      <div class="hero-visual"><img src="img/hero.webp" alt="リビングの床で、お店屋さんごっこをする子どもとお父さんの版画風イラスト" width="1200" height="800"></div>
+    </section>
+
+    <section class="section" aria-labelledby="worries-title">
+      <div class="section-heading">
+        <div><div class="caveat">もやもやを、ひとつずつ</div><h2 id="worries-title">こんなお困りごと、<span class="marker">ありませんか？</span></h2></div>
+        <p class="worries-intro">カードを押すと解決策が出ます。<br>もう一度押すともどります</p>
+      </div>
+      <div class="worry-grid">
+        <article class="worry-card" tabindex="0" role="button" aria-label="カード1をめくる"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-label">01</div><p>お店屋さんごっこが大好き。でも親が毎回つきあうのは大変</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-label">解決策</div><p>子どもひとりでも、アプリのお店で遊べます</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
+        <article class="worry-card" tabindex="0" role="button" aria-label="カード2をめくる"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-label">02</div><p>ハンバーガー屋さんなのに、うどんやカレーが出てくる</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-label">解決策</div><p>お店ごとに商品が決まっていて、遊びながら名前を覚えます</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
+        <article class="worry-card" tabindex="0" role="button" aria-label="カード3をめくる"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-label">03</div><p>おかねの数え方を、楽しく教えたい</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-label">解決策</div><p>おさいふから10円・100円を出して払う、おつりの練習も</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
+        <article class="worry-card" tabindex="0" role="button" aria-label="カード4をめくる"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-label">04</div><p>「おしごとって なに？」と聞かれる</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-label">解決策</div><p>うる・つくる・おてつだいで、おかねをかせぐ遊びがあります</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
+        <article class="worry-card" tabindex="0" role="button" aria-label="カード5をめくる"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-label">05</div><p>英語にもふれさせたい</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-label">解決策</div><p>「えいごのせんせい」モードで、お店の英語を聞いて答えます</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
+        <article class="worry-card" tabindex="0" role="button" aria-label="カード6をめくる"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-label">06</div><p>おもちゃのレジやお金は、すぐになくなる</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-label">解決策</div><p>スマホやタブレットひとつで、いつでも遊べます</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="try" aria-labelledby="try-title">
+      <div class="section-heading try-heading"><div><div class="caveat">let's try!</div><h2 id="try-title"><span class="marker">まずはお試し！</span></h2></div><p>アプリの画面を押すと、その場で遊べます。声が出ます</p></div>
+      <div class="app-frame">
+        <button type="button" class="play-card" data-app="app.html" aria-haspopup="dialog">
+          <span class="play-shot"><img src="img/play.webp" alt="おみせやさんアプリの画面写真" width="1000" height="480"></span>
+          <span class="play-side"><span class="play-kicker">お店屋さんごっこアプリ</span><span class="play-title">おみせやさん</span><span class="play-desc">しょうてんがいのお店で、おかいもの・おしごと・りょうがえ。横向きの画面で遊べます。</span><span class="play-btn"><span class="play-icon" aria-hidden="true">▶</span>あそんでみる</span><span class="play-note">押すと、この画面の上でアプリが開きます</span></span>
+        </button>
+      </div>
+    </section>
+
+    <p class="words"><b>ことば</b>　りょうがえ＝お札や大きいお金を、小さいお金にかえること　／　おつり＝はらったお金が多かったときに、かえってくるお金</p>
+    <section class="cta"><div><h2>子どもの「好き」に合わせた、学びのアプリをお作りします</h2><p>お店ごっこ・おかね・ことばの練習に。</p></div><a class="button yellow" href="../../contact.html?from=omise">相談する →</a></section>
+    <footer>おみせやさん｜公開用の見本です</footer>
+  </main>
+
+  <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-label="おみせやさんであそぶ">
+    <div class="game-box">
+      <div class="game-bar"><span class="game-name">おみせやさん</span><button type="button" class="game-close" id="gameClose" aria-label="とじる">✕</button></div>
+      <iframe id="gameFrame" title="おみせやさん アプリ見本" allow="autoplay"></iframe>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var modal = document.getElementById("gameModal");
+      var frame = document.getElementById("gameFrame");
+      var closeBtn = document.getElementById("gameClose");
+      var opener = null;
+      function openGame(btn) {
+        opener = btn;
+        frame.src = btn.getAttribute("data-app");
+        modal.classList.add("open");
+        document.body.classList.add("modal-open");
+        closeBtn.focus();
+        frame.addEventListener("load", function focusFrame() {
+          frame.removeEventListener("load", focusFrame);
+          try { frame.contentWindow.focus(); } catch (error) { /* 別文書のフォーカス制限 */ }
+        });
+      }
+      function closeGame() {
+        modal.classList.remove("open");
+        document.body.classList.remove("modal-open");
+        frame.src = "about:blank";
+        if (opener) opener.focus();
+      }
+      document.querySelectorAll(".play-card").forEach(function (button) { button.addEventListener("click", function () { openGame(button); }); });
+      closeBtn.addEventListener("click", closeGame);
+      modal.addEventListener("click", function (event) { if (event.target === modal) closeGame(); });
+      document.addEventListener("keydown", function (event) { if (event.key === "Escape" && modal.classList.contains("open")) closeGame(); });
+      document.querySelectorAll(".worry-card").forEach(function (card) {
+        function flip() { card.classList.toggle("is-flipped"); }
+        card.addEventListener("click", flip);
+        card.addEventListener("keydown", function (event) { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flip(); } });
+      });
+    }());
+  </script>
+</body>
+</html>

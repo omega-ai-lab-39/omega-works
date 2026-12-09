@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="言わなくても、自分でしたくができる『できたよボード』の公開用見本です。">
+  <title>できたよボード｜公開用の見本</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Kiwi+Maru:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coral: #E2805A;
+      --coral-deep: #C9673F;
+      --cream: #F3EEE7;
+      --yellow: #F3E27C;
+      --brown: #4A3B32;
+      --muted: #806f63;
+      --white: #fffdf9;
+      --line: #eadfd4;
+      --shadow: 0 16px 40px rgba(92, 66, 50, .10), 0 3px 8px rgba(92, 66, 50, .06);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--brown); background: var(--cream);
+      font-family: "Kiwi Maru", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.7; font-size: 14px; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid rgba(226,128,90,.38); outline-offset: 3px; }
+    .page { max-width: 1180px; margin: 0 auto; padding: 20px 22px 76px; }
+    .notice { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: .04em; margin: 0 0 11px; }
+    .omega-back { display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 0 16px; padding: 8px 18px; border-radius: 999px; background: #fff; border: 1.5px solid var(--coral); color: var(--coral-deep); font: 15px/1.2 "Kiwi Maru", sans-serif; text-decoration: none; position: relative; z-index: 30; }
+    .omega-back:hover { background: var(--coral); color: #fff; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, .9fr) minmax(390px, 1.1fr); gap: 28px; align-items: center;
+      padding: clamp(25px, 4vw, 50px); border-radius: 32px; background: #FFF8F1; border: 2px solid #F5DCCB;
+      box-shadow: var(--shadow); overflow: hidden; position: relative;
+    }
+    .hero::before { content: ""; position: absolute; width: 250px; height: 250px; border-radius: 50%; background: rgba(226,128,90,.14); left: -100px; top: -110px; }
+    .hero::after { content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%; background: rgba(243,226,124,.45); right: 35%; bottom: -110px; }
+    .hero-copy, .hero-visual { position: relative; z-index: 1; }
+    .brand-mark { color: #9A4A28; font-size: 16px; margin-bottom: 14px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-weight: 500; }
+    h1 { color: #3B2E26; font-size: clamp(26px, 3vw, 34px); line-height: 1.45; letter-spacing: .02em; margin-bottom: 13px; }
+    .lead { font-size: clamp(16px, 2vw, 20px); margin-bottom: 23px; }
+    .button { display: inline-block; border: 0; border-radius: 999px; padding: 10px 18px; text-decoration: none; transition: .2s ease; }
+    .button:hover { transform: translateY(-1px); }
+    .hero .primary { background: var(--brown); color: #fff; font-size: 15px; letter-spacing: .06em; padding: 14px 26px; box-shadow: 0 6px 0 rgba(74,59,50,.18); }
+    .hero .primary:hover { background: #382c26; transform: translateY(-1px); }
+    .hero-visual { min-height: 310px; border-radius: 24px; overflow: hidden; background: #f9eedf; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
+    .hero-visual img { display: block; width: 100%; height: 100%; min-height: 310px; object-fit: cover; }
+    .section { margin-top: 54px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+    .section-heading h2 { margin: 0; font-size: clamp(23px, 3vw, 34px); line-height: 1.35; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .marker { background: linear-gradient(transparent 56%, var(--yellow) 56%); padding: 0 .08em; }
+    .caveat { font-family: Caveat, cursive; color: var(--coral-deep); font-size: 26px; line-height: 1; margin-bottom: 5px; }
+    .intro-card, .card, .app-frame, .cta { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .intro-card { padding: 24px 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .8fr); gap: 26px; align-items: center; }
+    .intro-card h2 { font-size: 20px; margin: 0 0 8px; }
+    .intro-card p { margin: 0; color: var(--muted); }
+    .mini-key { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+    .mini-key div { background: #fff8f1; border-radius: 14px; padding: 12px 13px; color: var(--muted); font-size: 12px; }
+    .mini-key b { display: block; color: var(--brown); font-size: 16px; font-weight: 500; }
+    .worries-intro { color: var(--muted); margin-bottom: 16px; }
+    .worry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .worry-card { min-height: 190px; perspective: 1000px; cursor: pointer; }
+    .worry-inner { height: 100%; min-height: 190px; position: relative; transform-style: preserve-3d; transition: transform .55s ease; }
+    .worry-card.is-flipped .worry-inner { transform: rotateY(180deg); }
+    .worry-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 20px; border: 1px solid var(--line); box-shadow: 0 9px 20px rgba(92,66,50,.07); display: flex; flex-direction: column; justify-content: space-between; }
+    .worry-face.front { background: #fffaf5; }
+    .worry-face.back { background: #fff1e8; transform: rotateY(180deg); border-color: #f1cdb8; }
+    .worry-label { color: var(--coral-deep); font-size: 12px; }
+    .worry-face p { margin: 11px 0 0; font-size: 18px; line-height: 1.6; }
+    .click { text-align: right; color: var(--coral-deep); font-family: Caveat, cursive; font-size: 24px; line-height: 1; }
+    .back-note { color: var(--muted); font-size: 12px; }
+    .try-heading { margin-bottom: 22px; }
+    .try-heading p { margin: 7px 0 0; color: var(--muted); }
+    .app-frame { padding: 22px; background: #fffaf5; }
+    .play-card { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 34px; align-items: center; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    .play-shot { position: relative; display: block; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 34px rgba(30,35,60,.28); transform: rotate(-1.5deg); transition: transform .25s ease, box-shadow .25s ease; }
+    .play-shot img { display: block; width: 100%; height: auto; }
+    .play-shot::after { content: "▶"; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(255,209,102,.95); color: #4A3B32; font-size: 28px; line-height: 76px; text-align: center; text-indent: 6px; box-shadow: 0 8px 22px rgba(0,0,0,.35); transition: transform .25s ease; }
+    .play-card:hover .play-shot, .play-card:focus-visible .play-shot { transform: rotate(0deg) translateY(-4px); box-shadow: 0 24px 42px rgba(30,35,60,.34); }
+    .play-card:hover .play-shot::after { transform: scale(1.1); }
+    .play-card:focus-visible { outline: 3px solid var(--coral); outline-offset: 6px; border-radius: 22px; }
+    .play-side { display: block; }
+    .play-kicker { display: block; color: var(--coral-deep); font-size: 13px; }
+    .play-title { display: block; margin-top: 4px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.3; }
+    .play-desc { display: block; margin-top: 12px; color: var(--muted); line-height: 1.9; }
+    .play-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 15px 30px; border-radius: 999px; background: var(--coral); color: #fff; font-size: 18px; box-shadow: 0 6px 0 #c9673f; transition: transform .15s ease, box-shadow .15s ease; }
+    .play-icon { font-size: 14px; }
+    .play-card:hover .play-btn { transform: translateY(2px); box-shadow: 0 4px 0 #c9673f; }
+    .play-note { display: block; margin-top: 14px; color: var(--muted); font-size: 12px; }
+    .game-modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 3vh 3vw; background: rgba(30,26,24,.72); }
+    .game-modal.open { display: flex; }
+    .game-box { position: relative; width: min(1100px, 100%); height: min(860px, 94vh); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; background: #dce9f2; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+    .game-box iframe { display: block; width: 100%; flex: 1; min-height: 0; border: 0; background: #dce9f2; }
+    .game-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 8px 18px; background: #4A3B32; color: #fffaf5; font-size: 15px; }
+    .game-close { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #fff; background: transparent; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+    .game-close:hover, .game-close:focus-visible { background: var(--coral); }
+    body.modal-open { overflow: hidden; }
+    .words { margin: 17px 0 0; padding: 15px 18px; background: #fffaf5; border-radius: 15px; color: var(--muted); font-size: 12px; }
+    .words b { color: var(--coral-deep); font-weight: 500; }
+    .cta { margin-top: 54px; padding: 28px 32px; background: var(--brown); color: #fffaf5; border-color: var(--brown); display: flex; justify-content: space-between; align-items: center; gap: 22px; }
+    .cta h2 { margin: 0 0 7px; font-size: clamp(19px, 2.6vw, 28px); }
+    .cta p { margin: 0; color: #eadfd4; }
+    .button.yellow { background: var(--yellow); color: var(--brown); box-shadow: 0 4px 0 rgba(182,155,48,.16); }
+    footer { text-align: center; color: var(--muted); font-size: 11px; margin-top: 25px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .worry-inner { transition: none; } }
+    @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-visual, .hero-visual img { min-height: 250px; } .worry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) {
+      .page { padding: 13px 12px 55px; }
+      .omega-back { margin-left: 4px; }
+      .hero { padding: 25px 21px; border-radius: 24px; gap: 17px; }
+      .hero-visual, .hero-visual img { min-height: 210px; }
+      .section { margin-top: 40px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 8px; }
+      .intro-card { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+      .worry-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 12px 12px; margin: 0 -12px; }
+      .worry-card { flex: 0 0 82%; min-height: 175px; scroll-snap-align: center; }
+      .worry-inner { min-height: 175px; }
+      .worry-face p { font-size: 17px; }
+      .app-frame { padding: 18px 16px 22px; border-radius: 18px; }
+      .play-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .play-shot { max-width: 460px; margin: 0 auto; }
+      .play-side { text-align: center; }
+      .game-modal { padding: 0; }
+      .game-box { width: 100%; height: 100%; border-radius: 0; }
+      .cta { display: block; padding: 24px 21px; }
+      .cta .button { margin-top: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="omega-back" href="../../works.html" onclick="if(document.referrer&&document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false;}">← 一覧にもどる</a>
+
+  <main class="page">
+    <p class="notice">※見本です。データはこの端末にだけ保存されます</p>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="brand-mark">できたよボード</div>
+        <h1 id="hero-title">言わなくても、<br>自分でしたくができる</h1>
+        <p class="lead">押したくなるボタンと、時計つきのカードで。</p>
+        <a class="button primary" href="#try">さわってみる</a>
+      </div>
+      <div class="hero-visual"><img src="img/hero.webp?v=1" alt="朝の玄関で、園の帽子とリュックの男の子がタブレットのカードを押し、お母さんが見守っている版画風のイラスト。壁に丸い時計がある"></div>
+    </section>
+
+    <section class="section" aria-labelledby="intro-title">
+      <div class="intro-card">
+        <div>
+          <h2 id="intro-title">この表の見かた</h2>
+          <p>朝・夜のしたくをカードにして、できたら押します。カードの時計と星、カレンダーで、毎日のがんばりが見えるようになります。</p>
+        </div>
+        <div class="mini-key" aria-label="できたよボードの見かた">
+          <div><b>カードを押す</b>できた！に変わる</div>
+          <div><b>時計つき</b>何時までか分かる</div>
+          <div><b>星と記録</b>がんばりが残る</div>
+          <div><b>予定を変える</b>おとなが調整できる</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="worries-title">
+      <div class="section-heading">
+        <div><div class="caveat">気持ちを、ひとつずつ</div><h2 id="worries-title">こんなお困りごと、<span class="marker">ありませんか？</span></h2></div>
+        <p>カードを押すと解決策が出ます</p>
+      </div>
+      <p class="worries-intro">毎日のしたくで感じる「困った」を、カードにしてみました。</p>
+      <div class="worry-grid">
+        <article class="worry-card" tabindex="0" role="button" aria-pressed="false"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-label">お困りごと</div><p>朝、言わないとゴロゴロ。言っても全然やらない</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-label">解決</div><p>自分でボタンを押したくて、自分から動くように</p></div><div class="back-note">もう一度押すともどります</div></div></div></article>
+        <article class="worry-card" tabindex="0" role="button" aria-pressed="false"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-label">お困りごと</div><p>「早くして！」と毎朝怒ってしまう</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-label">解決</div><p>やることはボードが教えてくれるので、声をかける回数が減ります</p></div><div class="back-note">もう一度押すともどります</div></div></div></article>
+        <article class="worry-card" tabindex="0" role="button" aria-pressed="false"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-label">お困りごと</div><p>次に何をするのか、子どもが覚えていない</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-label">解決</div><p>絵と文字のカードで、つぎのしたくがひと目で分かります</p></div><div class="back-note">もう一度押すともどります</div></div></div></article>
+        <article class="worry-card" tabindex="0" role="button" aria-pressed="false"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-label">お困りごと</div><p>時計の読み方を、そろそろ教えたい</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-label">解決</div><p>カードの時計と今の時計をくらべて、自然に読めるように</p></div><div class="back-note">もう一度押すともどります</div></div></div></article>
+        <article class="worry-card" tabindex="0" role="button" aria-pressed="false"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-label">お困りごと</div><p>できた日も、できなかった日も、すぐ忘れてしまう</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-label">解決</div><p>星とカレンダーで、がんばりが残ります</p></div><div class="back-note">もう一度押すともどります</div></div></div></article>
+        <article class="worry-card" tabindex="0" role="button" aria-pressed="false"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-label">お困りごと</div><p>休みの日や行事の日は、予定がちがう</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-label">解決</div><p>「この日だけ」予定を足したり、外したりできます</p></div><div class="back-note">もう一度押すともどります</div></div></div></article>
+      </div>
+      <p class="worries-intro">スマホでは横にすべらせると、次のカードが見られます →</p>
+    </section>
+
+    <section class="section" id="try" aria-labelledby="try-title">
+      <div class="section-heading try-heading"><div><div class="caveat">let's try!</div><h2 id="try-title"><span class="marker">まずはお試し！</span></h2></div><p>アプリの画面を押すと、その場でさわれます。音が出ます</p></div>
+      <div class="app-frame">
+        <button type="button" class="play-card" data-app="app.html" aria-haspopup="dialog">
+          <span class="play-shot"><img src="img/play.webp" alt="できたよボードの画面。したくのカードが並んでいる" width="1000" height="700"></span>
+          <span class="play-side">
+            <span class="play-kicker">おしたくボード</span>
+            <span class="play-title">できたよボード</span>
+            <span class="play-desc">カードを押すと「できた！」に変わります。あさ・よるのタブ、カレンダーも見てみてください。</span>
+            <span class="play-btn"><span class="play-icon" aria-hidden="true">▶</span>さわってみる</span>
+            <span class="play-note">押すと、この画面の上でアプリが開きます</span>
+          </span>
+        </button>
+      </div>
+      <p class="words"><b>ことば</b>　ルーティン＝毎日決まってすること（したく）　／　この日だけ＝その日だけ予定を変えること</p>
+    </section>
+
+    <section class="cta"><div><h2>おうちや教室に合わせた、したくボードをお作りします</h2><p>保育園・学童・療育の場面にも。</p></div><a class="button yellow" href="../../contact.html?from=dekitayo">相談する →</a></section>
+    <footer>できたよボード｜公開用の見本です</footer>
+  </main>
+
+  <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-label="できたよボードをさわる">
+    <div class="game-box">
+      <div class="game-bar"><span class="game-name">できたよボード</span><button type="button" class="game-close" id="gameClose" aria-label="とじる">✕</button></div>
+      <iframe id="gameFrame" title="できたよボード アプリ見本" allow="autoplay"></iframe>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.worry-card').forEach(function (card) {
+        function flip() {
+          var flipped = card.classList.toggle('is-flipped');
+          card.setAttribute('aria-pressed', String(flipped));
+        }
+        card.addEventListener('click', flip);
+        card.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); flip(); }
+        });
+      });
+
+      var modal = document.getElementById('gameModal');
+      var frame = document.getElementById('gameFrame');
+      var closeBtn = document.getElementById('gameClose');
+      var opener = null;
+      function openGame(button) {
+        opener = button;
+        frame.src = button.getAttribute('data-app');
+        modal.classList.add('open');
+        document.body.classList.add('modal-open');
+        closeBtn.focus();
+        frame.addEventListener('load', function loaded() {
+          frame.removeEventListener('load', loaded);
+          try { frame.contentWindow.focus(); } catch (error) {}
+        });
+      }
+      function closeGame() {
+        modal.classList.remove('open');
+        document.body.classList.remove('modal-open');
+        frame.src = 'about:blank';
+        if (opener) opener.focus();
+      }
+      document.querySelectorAll('.play-card').forEach(function (button) { button.addEventListener('click', function () { openGame(button); }); });
+      closeBtn.addEventListener('click', closeGame);
+      modal.addEventListener('click', function (event) { if (event.target === modal) closeGame(); });
+      document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && modal.classList.contains('open')) closeGame(); });
+    }());
+  </script>
+</body>
+</html>
