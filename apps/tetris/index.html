@@ -85,9 +85,29 @@
     .back-note { color: var(--muted); font-size: 12px; }
     .try-heading { margin-bottom: 22px; }
     .try-heading p { margin: 7px 0 0; color: var(--muted); }
-    .app-frame { padding: 17px; display: flex; justify-content: center; background: #fffaf5; }
-    .phone-wrap { width: 430px; max-width: 100%; padding: 15px; border-radius: 38px; background: #fff; box-shadow: 0 16px 32px rgba(74,59,50,.16), inset 0 0 0 1px #eadfd4; }
-    .phone-wrap iframe { display: block; width: 390px; max-width: 100%; height: 760px; border: 0; border-radius: 26px; background: #b8ecff; }
+    .app-frame { padding: 22px; background: #fffaf5; }
+    .play-card { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 34px; align-items: center; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    .play-shot { position: relative; display: block; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 34px rgba(30,35,60,.28); transform: rotate(-1.5deg); transition: transform .25s ease, box-shadow .25s ease; }
+    .play-shot img { display: block; width: 100%; height: auto; }
+    .play-shot::after { content: "▶"; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(255,209,102,.95); color: #4A3B32; font-size: 28px; line-height: 76px; text-align: center; text-indent: 6px; box-shadow: 0 8px 22px rgba(0,0,0,.35); transition: transform .25s ease; }
+    .play-card:hover .play-shot, .play-card:focus-visible .play-shot { transform: rotate(0deg) translateY(-4px); box-shadow: 0 24px 42px rgba(30,35,60,.34); }
+    .play-card:hover .play-shot::after { transform: scale(1.1); }
+    .play-card:focus-visible { outline: 3px solid var(--coral); outline-offset: 6px; border-radius: 22px; }
+    .play-side { display: block; }
+    .play-kicker { display: block; color: var(--coral-deep); font-size: 13px; }
+    .play-title { display: block; margin-top: 4px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.3; }
+    .play-desc { display: block; margin-top: 12px; color: var(--muted); line-height: 1.9; }
+    .play-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 15px 30px; border-radius: 999px; background: var(--coral); color: #fff; font-size: 18px; box-shadow: 0 6px 0 #c9673f; transition: transform .15s ease, box-shadow .15s ease; }
+    .play-icon { font-size: 14px; }
+    .play-card:hover .play-btn { transform: translateY(2px); box-shadow: 0 4px 0 #c9673f; }
+    .play-note { display: block; margin-top: 14px; color: var(--muted); font-size: 12px; }
+    .game-modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 3vh 3vw; background: rgba(30,26,24,.72); }
+    .game-modal.open { display: flex; }
+    .game-box { position: relative; width: min(1000px, 100%); height: min(820px, 94vh); border-radius: 20px; overflow: hidden; background: #0b1020; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+    .game-box iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .game-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #fff; background: rgba(74,59,50,.85); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+    .game-close:hover, .game-close:focus-visible { background: var(--coral); }
+    body.modal-open { overflow: hidden; }
     .open-app { text-align: center; margin: 15px 0 0; }
     .open-app a { color: var(--coral-deep); text-decoration: none; border-bottom: 1px solid #e3b8a3; }
     .words { margin: 17px 0 0; padding: 15px 18px; background: #fffaf5; border-radius: 15px; color: var(--muted); font-size: 12px; }
@@ -112,9 +132,12 @@
       .worry-card { flex: 0 0 82%; min-height: 175px; scroll-snap-align: center; }
       .worry-inner { min-height: 175px; }
       .worry-face p { font-size: 17px; }
-      .app-frame { padding: 8px; border-radius: 18px; }
-      .phone-wrap { width: 100%; padding: 8px; border-radius: 25px; }
-      .phone-wrap iframe { width: 100%; height: 78vh; min-height: 560px; border-radius: 19px; }
+      .app-frame { padding: 18px 16px 22px; border-radius: 18px; }
+      .play-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .play-shot { max-width: 260px; margin: 0 auto; }
+      .play-side { text-align: center; }
+      .game-modal { padding: 0; }
+      .game-box { width: 100%; height: 100%; border-radius: 0; }
       .cta { display: block; padding: 24px 21px; }
       .cta .button { margin-top: 17px; }
     }
@@ -147,9 +170,19 @@
     </section>
 
     <section class="section" id="try" aria-labelledby="try-title">
-      <div class="section-heading try-heading"><div><div class="caveat">let's try!</div><h2 id="try-title"><span class="marker">まずはお試し！</span></h2></div><p>ここから下は、実際にさわれる見本です。音が出ます</p></div>
-      <div class="app-frame"><div class="phone-wrap"><iframe src="app.html?v=2" title="でんしゃブロック アプリ見本" allow="autoplay"></iframe></div></div>
-      <p class="open-app"><a href="app.html?v=2">大きな画面でひらく →</a></p>
+      <div class="section-heading try-heading"><div><div class="caveat">let's try!</div><h2 id="try-title"><span class="marker">まずはお試し！</span></h2></div><p>ゲームの画面を押すと、その場で遊べます。音が出ます</p></div>
+      <div class="app-frame">
+        <button type="button" class="play-card" data-app="app.html?v=2" aria-haspopup="dialog">
+          <span class="play-shot"><img src="img/play.webp" alt="でんしゃブロックのゲーム画面。電車の車両のブロックが下に積み上がっている" width="600" height="760"></span>
+          <span class="play-side">
+            <span class="play-kicker">でんしゃの車両パズル</span>
+            <span class="play-title">でんしゃブロック</span>
+            <span class="play-desc">落ちてくる電車の車両を、横一列にそろえて消していきます。キーボードでも、画面のボタンでも遊べます。</span>
+            <span class="play-btn"><span class="play-icon" aria-hidden="true">▶</span>あそんでみる</span>
+            <span class="play-note">押すと、この画面の上でゲームが開きます</span>
+          </span>
+        </button>
+      </div>
       <p class="words"><b>遊び方</b>　矢印キーで移動、上キーで回転、スペースで一気に落とせます。スマホでは画面のボタンを押してください。</p>
     </section>
 
@@ -157,6 +190,23 @@
     <footer>でんしゃブロック｜公開用の見本です</footer>
   </main>
   <script>
+  </script>
+  <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-label="でんしゃブロックであそぶ">
+    <div class="game-box">
+      <button type="button" class="game-close" id="gameClose" aria-label="とじる">✕</button>
+      <iframe id="gameFrame" title="でんしゃブロック アプリ見本" allow="autoplay"></iframe>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var modal=document.getElementById('gameModal'), frame=document.getElementById('gameFrame'), closeBtn=document.getElementById('gameClose'), opener=null;
+    function openGame(btn){ opener=btn; frame.src=btn.getAttribute('data-app'); modal.classList.add('open'); document.body.classList.add('modal-open'); closeBtn.focus(); frame.addEventListener('load',function f(){ frame.removeEventListener('load',f); try{frame.contentWindow.focus();}catch(e){} }); }
+    function closeGame(){ modal.classList.remove('open'); document.body.classList.remove('modal-open'); frame.src='about:blank'; if(opener) opener.focus(); }
+    document.querySelectorAll('.play-card').forEach(function(b){ b.addEventListener('click',function(){ openGame(b); }); });
+    closeBtn.addEventListener('click',closeGame);
+    modal.addEventListener('click',function(e){ if(e.target===modal) closeGame(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('open')) closeGame(); });
+  })();
   </script>
 </body>
 </html>
