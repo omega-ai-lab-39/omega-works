@@ -107,7 +107,14 @@ h2 .ja{font-size:13px;font-weight:500;color:var(--sub);letter-spacing:.18em;padd
 .work .shot.none{display:flex;align-items:center;justify-content:center;font-size:36px}
 .work .shot.movie{background:#1F2D4D url(../img/koyagi-chiisana.jpg) center/cover}
 .work .shot.movie video{width:100%;height:100%;display:block;object-fit:contain;background:#1F2D4D}
-@media print{.work .shot.movie video{display:none}}
+@media print{.work .shot.movie video,.work .shot.movie .yt-btn,.work .shot.movie iframe{display:none}}
+.work[hidden]{display:none}
+.work .shot.movie.latest{background:#1F2D4D}
+.yt-play,.yt-frame{display:block;width:100%;height:100%;border:0;padding:0;margin:0;background:transparent;position:relative;cursor:pointer}
+.yt-play img{width:100%;height:100%;object-fit:cover;object-position:center}
+.yt-btn{position:absolute;left:50%;top:50%;width:56px;height:40px;margin:-20px 0 0 -28px;border-radius:10px;background:rgba(31,45,77,.88)}
+.yt-btn::after{content:"";position:absolute;left:23px;top:12px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff}
+.work .yt-title{margin:6px 0 0;font-size:13.5px;line-height:1.7;color:var(--sub)}
 .work h3{margin:0 0 4px;font-size:17px;line-height:1.5}
 .work .meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .tag{font-size:11.5px;border-radius:6px;padding:1px 8px;background:var(--navy-soft);color:var(--navy);font-weight:500}
@@ -495,7 +502,7 @@ h2 .ja{font-size:13px;font-weight:500;color:var(--sub);letter-spacing:.18em;padd
         </div>
       </article>
       <article class="work" data-c="book">
-        <div class="shot movie"><video controls playsinline preload="none" poster="../img/koyagi-chiisana.jpg" src="../video/koyagi-chiisana.mp4?v=2" aria-label="動画「いちばん ちいさな こやぎ」"></video></div>
+        <div class="shot movie"><button type="button" class="yt-play" data-id="kwsLxMp2mbM" aria-label="動画を再生する"><img src="https://i.ytimg.com/vi/kwsLxMp2mbM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="yt-btn" aria-hidden="true"></span></button></div>
         <div>
           <h3>動画「いちばん ちいさな こやぎ」ほか1本</h3>
           <div class="meta"><span class="tag">動画制作</span><span class="tag">AI音声</span></div>
@@ -503,7 +510,16 @@ h2 .ja{font-size:13px;font-weight:500;color:var(--sub);letter-spacing:.18em;padd
             <dt>作ったもの</dt><dd>『オオカミと七ひきの子ヤギ』をもとにした切り絵風アニメ2本。末っ子が「ぷろテイン」でムキムキになるオリジナル版（約3分）と、原作どおりの版（約5分）。</dd>
             <dt>担当</dt><dd>台本・絵・声・字幕・効果音・音楽まで、AIを組み合わせて一人で制作。場面ごとの人数や大きさのずれも見直して仕上げた。</dd>
           </dl>
-          <div class="links"><a href="https://youtu.be/kwsLxMp2mbM" target="_blank" rel="noopener">YouTubeで見る →</a><a href="../works.html#book" target="_blank" rel="noopener">2本とも見る →</a></div>
+          <div class="links"><a href="https://youtu.be/kwsLxMp2mbM" target="_blank" rel="noopener">YouTubeで見る →</a><a href="https://www.youtube.com/@omega_5319" target="_blank" rel="noopener">YouTubeチャンネルを見る →</a></div>
+        </div>
+      </article>
+      <article class="work" data-c="book" data-yt-latest="../data/youtube.json" data-skip="kwsLxMp2mbM" hidden>
+        <div class="shot movie latest"><button type="button" class="yt-play" data-id="" aria-label="動画を再生する"><img src="" alt="" loading="lazy" width="480" height="360"><span class="yt-btn" aria-hidden="true"></span></button></div>
+        <div>
+          <h3>YouTubeの、いちばん新しい動画</h3>
+          <div class="meta"><span class="tag">動画制作</span></div>
+          <p class="yt-title"></p>
+          <div class="links"><a href="https://www.youtube.com/@omega_5319" target="_blank" rel="noopener">YouTubeチャンネルを見る →</a></div>
         </div>
       </article>
       <article class="work" data-c="book">
@@ -549,6 +565,7 @@ document.querySelectorAll('.more-btn').forEach(function(b){
   });
 });
 </script>
-<script src="common.js?v=6"></script>
+<script src="common.js?v=7"></script>
+<script src="../yt.js?v=1"></script>
 </body>
 </html>

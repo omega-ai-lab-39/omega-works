@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 </head>
 <body>
 
@@ -317,13 +317,22 @@
         </div>
       </div>
       <div class="work">
-        <div class="shot movie"><video controls playsinline preload="none" poster="img/koyagi-chiisana.jpg" src="video/koyagi-chiisana.mp4?v=2" aria-label="動画「いちばん ちいさな こやぎ」"></video></div>
+        <div class="shot movie"><button type="button" class="yt-play" data-id="kwsLxMp2mbM" aria-label="動画を再生する"><img src="https://i.ytimg.com/vi/kwsLxMp2mbM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="yt-btn" aria-hidden="true"></span></button></div>
         <div class="body">
           <h3>動画「いちばん ちいさな こやぎ」</h3>
           <ul class="flow"><li><span class="f3">しくみ</span>『オオカミと七ひきの子ヤギ』を、末っ子が「ぷろテイン」でムキムキになるお話に。切り絵風アニメ・約3分</li></ul>
           <p class="movie-note">台本・絵・声・字幕・効果音・音楽まで、AIで制作（声はAI音声）</p>
           <div class="tags"><span class="tag">動画制作</span><span class="tag">オリジナルのお話</span></div>
           <div class="acts"><a class="try" href="https://youtu.be/kwsLxMp2mbM" target="_blank" rel="noopener">YouTubeで見る →</a></div>
+        </div>
+      </div>
+      <div class="work" data-yt-latest="data/youtube.json" data-skip="kwsLxMp2mbM" hidden>
+        <div class="shot movie"><button type="button" class="yt-play" data-id="" aria-label="動画を再生する"><img src="" alt="" loading="lazy" width="480" height="360"><span class="yt-btn" aria-hidden="true"></span></button></div>
+        <div class="body">
+          <h3>YouTubeの、いちばん新しい動画</h3>
+          <p class="yt-title"></p>
+          <div class="tags"><span class="tag">動画制作</span><span class="tag">毎日自動で入れかわります</span></div>
+          <div class="acts"><a class="try" href="https://www.youtube.com/@omega_5319" target="_blank" rel="noopener">YouTubeチャンネルを見る →</a></div>
         </div>
       </div>
       <div class="work">
@@ -379,6 +388,7 @@
   <a href="https://coconala.com/users/2991004" target="_blank" rel="noopener"><span class="ic"><img class="emo" src="img/icons/handshake.png" alt=""></span>ココナラ</a>
   <a href="https://www.instagram.com/omega.5319/" target="_blank" rel="noopener"><svg class="ig-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" class="dot"/></svg>Instagram</a>
 </nav>
-<script src="common.js?v=6"></script>
+<script src="common.js?v=7"></script>
+<script src="yt.js?v=1"></script>
 </body>
 </html>
