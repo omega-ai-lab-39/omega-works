@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ひだまり内科クリニックの検査手順練習アプリ公開用見本">
+<title>検査の手順を、ゲーム感覚で練習｜ひだまり内科クリニック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--coral:#e2805a;--coral-deep:#c9673f;--cream:#f3eee7;--yellow:#f3e27c;--brown:#4a3b32;--white:#fffdf9;--line:#f5dccb;--green:#7ea98b;--shadow:0 14px 35px rgba(116,78,57,.11)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--brown);font-family:"Kiwi Maru",serif;font-weight:400;line-height:1.75}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+a{color:inherit}
+.container{width:min(1120px,calc(100% - 32px));margin:auto}
+.notice{font-size:12px;text-align:center;padding:10px 16px;color:#82695c}
+.hero{background:#fff8f1;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,58px);margin:12px auto 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,1.15fr);gap:35px;align-items:center;overflow:hidden}
+.hero-copy .brand{font-size:15px;color:var(--coral-deep);letter-spacing:.08em;margin:0 0 12px}
+.hero h1{font-size:clamp(28px,3.8vw,48px);line-height:1.3;font-weight:500;letter-spacing:.03em;margin:0 0 18px}
+.hero h1 br{display:block}
+.hero .lead{font-size:18px;margin:0 0 24px}
+.hero-visual{align-self:stretch;display:flex;align-items:center}
+.hero-visual img{width:100%;height:100%;min-height:280px;object-fit:cover;border-radius:22px;background:#f3eee7}
+.button,.go{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;background:var(--brown);color:#fffdf9;text-decoration:none;box-shadow:0 5px 0 rgba(74,59,50,.12);transition:transform .18s,box-shadow .18s}
+.button:hover,.go:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(74,59,50,.14)}
+.button.yellow{background:var(--yellow);color:var(--brown)}
+.eyebrow,.section-kicker{font-family:"Caveat",cursive;font-size:26px;color:var(--coral-deep);line-height:1.1;margin:0 0 6px}
+.section{margin:0 auto 34px}
+.info-card,.worry-card,.demo-wrap{background:var(--white);border-radius:22px;box-shadow:var(--shadow)}
+.info-card{padding:27px 31px;border-left:7px solid var(--coral)}
+.info-card h2{font-size:22px;line-height:1.55;font-weight:500;margin:0 0 9px}
+.info-card p{margin:0}
+.section-title{font-size:25px;font-weight:500;margin:0 0 7px}
+.section-intro{margin:0 0 15px}
+.worries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;perspective:1000px}
+.worry-card{min-height:190px;position:relative;transform-style:preserve-3d;transition:transform .65s;border:1px solid #f2e0d3;cursor:pointer}
+.worry-card.is-flipped{transform:rotateY(180deg)}
+.worry-face{position:absolute;inset:0;padding:22px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.worry-face.back{transform:rotateY(180deg);background:#fff8f1}
+.worry-label{display:inline-block;width:max-content;border-radius:999px;padding:2px 11px;background:#f5dccb;color:var(--coral-deep);font-size:12px}
+.worry-face p{font-size:18px;line-height:1.65;margin:13px 0}
+.worry-face.back p{color:#6b8d74}
+.click{font-family:"Caveat",cursive;font-size:24px;text-align:right;color:var(--coral-deep);line-height:1}
+.scroll-hint{display:none;font-size:12px;color:#806b60;margin:8px 0}
+.demo-heading{text-align:center;margin:12px 0 20px}
+.demo-heading h2{font-size:30px;font-weight:500;margin:0 0 8px}
+.demo-heading p{margin:0}
+.demo-wrap{padding:20px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:#fff8f1;color:var(--brown);border-radius:17px;padding:14px 10px;text-align:left}
+.tab strong{display:block;font-weight:500;font-size:16px}
+.tab small{display:block;font-size:12px;line-height:1.45;margin-top:3px}
+.tab[aria-selected=true]{background:var(--coral);border-color:var(--coral);color:#fffdf9}
+.tab-panel[hidden]{display:none}
+.app-shell{border:1px solid var(--line);border-radius:20px;background:#fffaf5;overflow:hidden}
+.app-top{padding:17px 19px 11px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between}
+.app-top h3{font-size:20px;font-weight:500;margin:0}
+.app-top p{font-size:12px;margin:0;color:#856f62}
+.app-main{padding:16px}
+.app-rail{display:flex;gap:7px;overflow-x:auto;padding:0 0 13px;margin-bottom:2px}
+.app-rail>div{flex:1;min-width:102px;border-radius:999px;background:#f5e7dd;color:#8a7063;text-align:center;padding:5px 8px;font-size:12px;white-space:nowrap}
+.app-rail>div.on{background:var(--coral);color:#fffdf9}.app-rail>div.done{background:#d9eadb;color:#55745d}
+.app-stage{min-width:0}
+.app-stage h1{font-size:clamp(24px,4vw,34px);font-weight:500;line-height:1.35;margin:0 0 7px}
+.app-stage h2{font-size:21px;font-weight:500}
+.app-stage .lead{margin:0 0 16px}
+.app-stage b{font-weight:500}
+.app-stage .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:15px;align-items:start}
+.panel,.ord,.viewer,.dev,.hintbox,.call,.readout,.scale,.rows{background:#fffdf9;border:1px solid var(--line);border-radius:15px}
+.panel,.ord,.viewer,.dev,.hintbox,.call,.readout,.scale{padding:16px}
+.ord h4{font-size:14px;font-weight:500;margin:0 0 8px}.ord pre{font:13px/1.7 "Kiwi Maru",serif;white-space:pre-wrap;margin:0}.sec{color:var(--coral-deep)}
+.f{display:block;margin:0 0 12px}.f>span{display:block;font-size:13px;margin-bottom:4px}.f select{width:100%;padding:10px;border-radius:10px;border:1px solid #e4cfc2;background:#fffdf9;color:var(--brown)}
+.f.good{border-left:4px solid var(--green);padding-left:10px}.f.err{border-left:4px solid var(--coral);padding-left:10px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.actions button:not(.go),.app-stage button:not(.go){border:1px solid var(--line);background:#fff8f1;color:var(--brown);border-radius:999px;padding:10px 16px}.app-stage button:disabled{opacity:.5;cursor:not-allowed}
+.hintbox{margin-top:15px;font-size:14px}.hintbox b{color:var(--coral-deep)}
+.verdict{padding:15px 17px;border-radius:14px;margin-top:15px;border:1px solid var(--line)}.verdict .h{font-size:17px;font-weight:500}.verdict p{margin:3px 0 0;font-size:14px}.verdict.ok{background:#edf6ee;border-color:#cfe4d1}.verdict.warn{background:#fff6dc;border-color:#ead89a}.verdict.bad{background:#fff0ea;border-color:#efc4b1}
+.checks,.choices{display:flex;flex-direction:column;gap:9px}.chk,.choice{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:12px 14px;color:var(--brown)}.chk{display:flex;gap:9px;align-items:flex-start;font-size:14px}.chk input{margin-top:6px;accent-color:var(--coral)}.chk.hit{background:#edf6ee;border-color:#cfe4d1}.chk.miss{background:#fff0ea;border-color:#efc4b1}.tag{display:block;color:#6d876f;font-size:12px;margin-top:2px}.choice{font-size:15px}.choice.hit{background:#edf6ee;border-color:#cfe4d1}.choice.miss{background:#fff0ea;border-color:#efc4b1}
+.viewer{background:#fff8f1;text-align:center}.viewer svg{max-width:100%;height:auto;border-radius:10px}.vtag{font-family:"Caveat",cursive;font-size:20px;color:var(--coral-deep);text-align:left}.switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.swbox{background:#fffdf9;border:1px solid var(--line);border-radius:13px;padding:12px}.swbox h5{font-size:15px;font-weight:500;margin:0}.swbox p{font-size:11px;color:#9a7b6a;margin:0}.pad{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.sw{padding:8px 4px!important;border-radius:9px!important}.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.readout span{font-size:12px;display:block;color:#8a7063}.readout b{font-size:18px;font-weight:500}.near{color:var(--green)}
+.call{text-align:center;font-size:21px;padding:18px;background:#fff8f1}.gauge{height:28px;background:#f2e6de;border-radius:999px;margin:16px 0;position:relative;overflow:hidden}.zone{position:absolute;left:44%;width:26%;height:100%;background:#d9eadb}.ndl{position:absolute;top:0;width:3px;height:100%;background:var(--coral-deep)}
+.big{width:100%;padding:16px!important;border-radius:14px!important}.big b,.big span{display:block}.big span{font-size:12px;color:#907666;margin-top:3px}
+.total{margin:8px 0 4px}.total .n{font-size:58px;color:var(--coral-deep);line-height:1}.total .d{font-size:18px}.rows{overflow:hidden}.row{display:grid;grid-template-columns:minmax(130px,1fr) auto minmax(160px,1.5fr);gap:12px;padding:12px 14px;border-bottom:1px solid #f1e2d9;align-items:center}.row:last-child{border-bottom:0}.row .p{white-space:nowrap}.row .m{font-size:12px;color:#806b60}
+.scope{background:#fff8f1;border:1px solid var(--line);border-radius:15px;padding:12px}.scope svg{max-width:100%;height:auto}.cues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.cue{text-align:left;border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:11px}.cue b,.cue span{display:block}.cue span{font-size:11px;color:#8b7466}.cue.armed{border-color:var(--coral);background:#fff8f1}.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.lo{padding:10px;background:#fff8f1;border:1px solid var(--line);border-radius:10px;text-align:center;font-size:13px}
+.dev{max-width:280px;margin:auto;text-align:center;background:#fff8f1}.dev-h{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#8a7063}.dev-h i{width:9px;height:9px;background:#7eb487;border-radius:50%;display:block}.dev-b{padding:12px}.dev-f{display:flex;justify-content:space-between;color:#a38b7d;font-size:13px}.dev-count{font-size:48px;color:var(--coral-deep);line-height:1.1}.dev-num{font-size:48px;line-height:1.1}.dev-unit{font-size:14px}.dev-cohb{font-size:12px}.dev-bars{display:flex;gap:3px;margin-top:10px}.dev-bars span{height:8px;flex:1;border-radius:99px}.blowbar{height:12px;background:#efdfd3;border-radius:99px;margin-top:10px}.blowbar i{display:block;width:0;height:100%;background:var(--coral);border-radius:99px}
+.scale{display:flex;gap:4px;padding:8px}.scale>div{flex:1;padding:8px 3px;border-radius:8px;text-align:center;font-size:11px;color:var(--brown)}.scale em{display:block;font-style:normal;font-size:10px}.scale .dim{opacity:.35}
+.words{font-size:13px;background:#fff8f1;border-radius:13px;padding:13px 16px;margin:15px 0 0}.words b{color:var(--coral-deep);font-weight:500}.cta{background:var(--brown);color:#fffdf9;border-radius:25px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:35px 0}.cta h2{font-size:22px;font-weight:500;margin:0 0 5px}.cta p{margin:0;color:#f5e9e1}.footer{text-align:center;font-size:12px;color:#866f61;padding:0 0 35px}
+@media (max-width:850px){.hero{grid-template-columns:1fr}.hero-visual img{max-height:360px}.worries{grid-template-columns:repeat(2,minmax(0,1fr))}.app-stage .cols{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}}
+@media (max-width:560px){.container{width:min(100% - 20px,1120px)}.notice{font-size:11px}.hero{border-radius:20px;padding:22px 18px;gap:20px}.hero h1{font-size:30px}.hero .lead{font-size:16px}.hero-visual img{min-height:200px;max-height:260px}.info-card{padding:20px 19px}.info-card h2{font-size:19px}.worries{display:flex;overflow-x:auto;gap:12px;padding-bottom:8px;scroll-snap-type:x mandatory}.worry-card{min-width:82vw;scroll-snap-align:start}.scroll-hint{display:block}.demo-wrap{padding:10px;border-radius:17px}.tabs{gap:6px}.tab{padding:10px 7px;border-radius:13px}.tab strong{font-size:13px}.tab small{font-size:10px}.app-main{padding:10px}.app-top{padding:13px 12px;display:block}.app-top p{margin-top:2px}.app-stage h1{font-size:24px}.app-stage .lead{font-size:14px}.switches,.cues{grid-template-columns:1fr}.vals{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(90px,1fr) auto;gap:6px}.row .m{grid-column:1/-1}.cta{padding:24px 20px}.cta h2{font-size:19px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.worry-card{transition:none}}
+</style>
+<script>function kensaTop(){var e=document.querySelector(".tabs");if(!e)return;var r=e.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.6)e.scrollIntoView({behavior:"smooth",block:"start"});}</script>
+</head>
+<body>
+<style>.omega-back{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0 16px;padding:8px 18px;border-radius:999px;background:#fff;border:1.5px solid #E2805A;color:#C9673F;font:15px/1.2 "Kiwi Maru",sans-serif;text-decoration:none;position:relative;z-index:30}.omega-back:hover{background:#E2805A;color:#fff}</style>
+<a class="omega-back" href="../../works.html" onclick="if(document.referrer&&document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false;}">← 一覧にもどる</a>
+
+<main class="container">
+  <p class="notice">※架空のクリニックの見本です。データはこの端末にだけ保存されます</p>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="brand">ひだまり内科クリニック</p>
+      <h1>検査の手順を、<br>ゲーム感覚で練習</h1>
+      <p class="lead">覚えにくいところだけ、くり返し。</p>
+      <a class="button" href="#try">練習してみる</a>
+    </div>
+    <div class="hero-visual"><img src="img/hero.webp?v=2" alt="明るい検査室で、新人の看護師がタブレットを持ち、先輩の看護師が見守っているイラスト"></div>
+  </section>
+  <section class="section">
+    <div class="info-card">
+      <p class="section-kicker">この練習アプリの見かた</p>
+      <h2>レントゲン・呼吸の検査（スパイロ）・ピコの3つを、実際の流れどおりに練習できます</h2>
+      <p>手順だけでなく、患者さんへの声かけや結果の伝え方まで。たまにしか担当しない検査も、すきま時間に思い出せます。</p>
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="section-title">こんなお困りごと、ありませんか？</h2>
+    <p class="section-intro">カードを押すと解決策が出ます</p>
+    <div class="worries">
+      <article class="worry-card"><div class="worry-face"><span class="worry-label">お困りごと</span><p>たまにしか担当しない検査は、手順を忘れてしまう</p><span class="click">Click!</span></div><div class="worry-face back"><span class="worry-label">解決</span><p>実際の流れどおりに、画面で何度でも練習できます</p><span class="click">もう一度押すともどる</span></div></article>
+      <article class="worry-card"><div class="worry-face"><span class="worry-label">お困りごと</span><p>新人さんに、毎回同じことを教える時間がない</p><span class="click">Click!</span></div><div class="worry-face back"><span class="worry-label">解決</span><p>基本の流れはアプリで。先輩は大事なところだけ見ればOK</p><span class="click">もう一度押すともどる</span></div></article>
+      <article class="worry-card"><div class="worry-face"><span class="worry-label">お困りごと</span><p>マニュアルを読んでも、声かけのタイミングが分からない</p><span class="click">Click!</span></div><div class="worry-face back"><span class="worry-label">解決</span><p>「いま、何と声をかける？」を選びながら進みます</p><span class="click">もう一度押すともどる</span></div></article>
+      <article class="worry-card"><div class="worry-face"><span class="worry-label">お困りごと</span><p>覚えることが多すぎて、どこが大事なのか分からない</p><span class="click">Click!</span></div><div class="worry-face back"><span class="worry-label">解決</span><p>一度聞けば分かることは省いて、覚えにくいところだけを練習</p><span class="click">もう一度押すともどる</span></div></article>
+      <article class="worry-card"><div class="worry-face"><span class="worry-label">お困りごと</span><p>患者さんの前で練習するわけにはいかない</p><span class="click">Click!</span></div><div class="worry-face back"><span class="worry-label">解決</span><p>画面の中なら、まちがえても大丈夫。何度でもやり直せます</p><span class="click">もう一度押すともどる</span></div></article>
+      <article class="worry-card"><div class="worry-face"><span class="worry-label">お困りごと</span><p>検査の結果を、患者さんにどう伝えればいいか迷う</p><span class="click">Click!</span></div><div class="worry-face back"><span class="worry-label">解決</span><p>数字の見方と、伝え方の例まで一緒に練習できます</p><span class="click">もう一度押すともどる</span></div></article>
+    </div>
+    <p class="scroll-hint">横にすべらせると、次のカードが見られます →</p>
+  </section>
+  <section id="try" class="section">
+    <div class="demo-heading">
+      <p class="eyebrow">let's try!</p>
+      <h2>まずはお試し！</h2>
+      <p>ここから下は、実際にさわれる見本です。タブを切りかえて、3つの検査を練習してみてください</p>
+    </div>
+    <div class="demo-wrap">
+      <div class="tabs" role="tablist" aria-label="検査を選ぶ">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="tab-xray" data-tab="xray"><strong>レントゲン</strong><small>胸の撮影の流れ</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tab-spiro" data-tab="spiro"><strong>呼吸の検査（スパイロ）</strong><small>息のはき方を練習</small></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tab-pico" data-tab="pico"><strong>ピコ（禁煙外来）</strong><small>呼気一酸化炭素を測定</small></button>
+      </div>
+      <div class="tab-panel" id="tab-xray" role="tabpanel">
+        <div class="app-shell">
+          <div class="app-top"><div><h3>胸部レントゲンの練習</h3><p>検査の流れ・声かけ・画像確認</p></div><div class="scorepill" id="xray-pill">得点 --</div></div>
+          <div class="app-main"><div class="app-rail" id="xray-rail"></div><div id="xray-stage" class="app-stage"></div></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-spiro" role="tabpanel" hidden>
+        <div class="app-shell">
+          <div class="app-top"><div><h3>呼吸の検査（スパイロ）の練習</h3><p>準備・声かけ・測定・判定</p></div><div class="scorepill" id="spiro-pill">得点 --</div></div>
+          <div class="app-main"><div class="app-rail" id="spiro-rail"></div><div id="spiro-stage" class="app-stage"></div></div>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-pico" role="tabpanel" hidden>
+        <div class="app-shell">
+          <div class="app-top"><div><h3>ピコ（禁煙外来）の練習</h3><p>準備・測定・結果の伝え方</p></div><div class="scorepill" id="pico-pill">得点 --</div></div>
+          <div class="app-main"><div class="app-rail" id="pico-rail"></div><div id="pico-stage" class="app-stage"></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="words"><b>ことば</b>　モダリティ＝検査に使う機械の種類（レントゲン・CTなど）　／　スパイロ＝息をはく力や量を測る、呼吸の検査　／　ピコ＝はいた息の一酸化炭素を測る機械（たばこの影響が分かる）　／　禁煙外来＝たばこをやめたい人のための外来　／　レントゲン＝体の中を撮影する検査</p>
+  </section>
+  <section class="cta">
+    <div><h2>この練習アプリを、クリニックの検査に合わせてお作りします</h2><p>手順書や動画から、練習用の画面に。</p></div>
+    <a class="button yellow" href="../../contact.html?from=kensa">相談する →</a>
+  </section>
+  <footer class="footer">ひだまり内科クリニック（架空）｜公開用の見本です</footer>
+</main>
+<script>
+(function(){
+"use strict";
+
+var RAIL = ["オーダー","準備","位置合わせ","撮影","画像確認"];
+var step = 0, results = [], timers = [];
+var stage = document.getElementById("xray-stage");
+var ST = { tubeY:0, field:1, cues:0, insp:0 };
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function clearTimers(){ timers.forEach(clearInterval); timers=[]; }
+function record(t,p,max,lv,m){ results.push({t:t,p:p,max:max,lv:lv,m:m}); }
+function verdict(lv,h,b){
+  return '<div class="verdict '+lv+'"><div class="h">'+esc(h)+'</div><p>'+esc(b)+'</p></div>';
+}
+function drawRail(){
+  document.getElementById("xray-rail").innerHTML = RAIL.map(function(t,i){
+    var cls = step===i ? "on" : (step>i ? "done" : "");
+    return '<div class="'+cls+'">'+(i+1)+' '+esc(t)+'</div>';
+  }).join("");
+  var g = results.reduce(function(a,r){return a+r.p;},0);
+  var m = results.reduce(function(a,r){return a+r.max;},0);
+  document.getElementById("xray-pill").textContent = m ? "得点 "+g+" / "+m : "得点 --";
+}
+function next(){ clearTimers(); step++; render(); kensaTop(); }
+
+/* ================= 1. オーダー ================= */
+function renderOrder(){
+  stage.innerHTML =
+    '<p class="eyebrow">Step 1 / オーダーの読み取り</p>'
+  + '<h1>カルテの検査欄を読む</h1>'
+  + '<p class="lead">42歳 女性。3週間続く咳で受診。検査欄から、何の装置でどこを撮るのかを読み取ってください。</p>'
+  + '<div class="cols"><div class="ord"><h4>【R 8. 9.19】09:20　医師太郎　（初診）内科</h4><pre>'
+  + '<span class="sec">#咳嗽</span>\n'
+  + 'Ｓ：3週間前から咳が続く。夜間に強い。喫煙 20本×20年。\n'
+  + 'Ｏ：SpO2 97%　体温 36.5　身長 158.0cm　体重 62.4kg\n'
+  + '<span class="sec">---------- 検査 ----------</span>\n'
+  + '　　胸部\n'
+  + '　　単純撮影（診断）\n'
+  + '　　単純撮影（デジタル撮影）\n'
+  + '　　電子画像管理加算（単純撮影）　　１回\n'
+  + '<span class="sec">---------- 診察 ----------</span>\n'
+  + '　　初診料\n'
+  + 'Ａ：遷延性咳嗽\n'
+  + 'Ｐ：まず胸部Ｘ線。所見によりＣＴを追加。'
+  + '</pre></div>'
+  + '<div class="panel"><form id="xray-of" novalidate>'
+  +   '<label class="f" for="o-mod"><span>モダリティ</span><select id="xray-o-mod">'
+  +     '<option value="">選択してください</option><option>レントゲン（単純撮影）</option>'
+  +     '<option>CT</option><option>MRI</option></select></label>'
+  +   '<label class="f" for="o-reg"><span>撮影部位</span><select id="xray-o-reg">'
+  +     '<option value="">選択してください</option><option>頭部</option><option>副鼻腔</option>'
+  +     '<option>頸部</option><option>胸部</option><option>腹部</option></select></label>'
+  +   '<div class="actions"><button class="go" type="submit" id="xray-osub">この内容で進む</button></div>'
+  + '</form></div></div>'
+  + '<div class="hintbox"><b>「単純撮影」はレントゲン</b>、<b>「コンピューター断層撮影」はCT</b>。CTのオーダーなら「電子画像管理加算（コンピューター断層撮影）」と書かれます。</div>'
+  + '<div id="xray-out"></div>';
+
+  var scored = false;
+  document.getElementById("xray-of").addEventListener("submit", function(e){
+    e.preventDefault();
+    var F = [["o-mod","レントゲン（単純撮影）","モダリティ"],["o-reg","胸部","撮影部位"]];
+    var wrong = [];
+    F.forEach(function(f){
+      var el = document.getElementById("xray-" + f[0]);
+      var ok = el.value === f[1];
+      el.parentElement.className = "f " + (ok?"good":"err");
+      if(!ok) wrong.push(f[2]);
+    });
+    if(scored){ if(!wrong.length) next(); return; }
+    scored = true;
+    document.getElementById("xray-out").innerHTML = wrong.length
+      ? verdict("bad","読み取りが違います","違っているもの: "+wrong.join("・")+"。正しくは 胸部レントゲン（単純撮影）です。")
+      : verdict("ok","読み取りは正しいです","「単純撮影（診断）」＋「胸部」＝ 胸部レントゲン。CTのオーダーではありません。");
+    record("オーダーの読み取り", wrong.length?4:15, 15, wrong.length?"bad":"ok",
+      wrong.length ? "初回で誤り: "+wrong.join("・") : "一度で正解。");
+    document.getElementById("xray-osub").textContent = "直して次へ";
+    drawRail();
+  });
+}
+
+/* ================= 2. 準備 ================= */
+function renderPrep(){
+  stage.innerHTML =
+    '<p class="eyebrow">Step 2 / 撮影条件</p>'
+  + '<h1>胸部単純の条件を決める</h1>'
+  + '<p class="lead">歩いて来られた方です。標準の条件を選んでください。</p>'
+  + '<div class="panel"><form id="xray-pf" novalidate>'
+  +   '<label class="f" for="p-pos"><span>体位・方向</span><select id="xray-p-pos">'
+  +     '<option value="">選択してください</option><option>立位 正面（背面→前面／P-A）</option>'
+  +     '<option>立位 正面（前面→背面／A-P）</option><option>臥位 正面（ポータブル）</option>'
+  +     '<option>立位 側面</option></select></label>'
+  +   '<label class="f" for="p-sid"><span>撮影距離（SID）</span><select id="xray-p-sid">'
+  +     '<option value="">選択してください</option><option>100 cm</option><option>150 cm</option>'
+  +     '<option>180 cm</option></select></label>'
+  +   '<label class="f" for="p-siz"><span>受像面（FPD）のサイズ</span><select id="xray-p-siz">'
+  +     '<option value="">選択してください</option><option>半切（35×43cm）</option>'
+  +     '<option>四つ切（25×30cm）</option><option>六つ切（20×25cm）</option></select></label>'
+  +   '<div class="actions"><button class="go" type="submit" id="xray-psub">この条件で進む</button></div>'
+  + '</form></div>'
+  + '<div id="xray-out"></div>';
+
+  var scored = false;
+  document.getElementById("xray-pf").addEventListener("submit", function(e){
+    e.preventDefault();
+    var F = [["p-pos","立位 正面（背面→前面／P-A）","体位"],["p-sid","180 cm","撮影距離"],
+             ["p-siz","半切（35×43cm）","FPDサイズ"]];
+    var wrong = [];
+    F.forEach(function(f){
+      var el = document.getElementById("xray-" + f[0]);
+      var ok = el.value === f[1];
+      el.parentElement.className = "f " + (ok?"good":"err");
+      if(!ok) wrong.push(f[2]);
+    });
+    if(scored){ if(!wrong.length) next(); return; }
+    scored = true;
+    document.getElementById("xray-out").innerHTML = wrong.length
+      ? verdict("bad","条件が違います","違っているもの: "+wrong.join("・")
+          +"。立位P-A・SID 180cm・半切が胸部単純の標準です。")
+      : verdict("ok","標準の条件です",
+          "胸から受像面に当てるP-Aで撮ると、心臓が受像面に近くなり、拡大が少なくなります。"
+          +"SIDを180cmと長くとるのも同じ理由です。");
+    record("撮影条件", wrong.length?Math.max(2,15-wrong.length*5):15, 15,
+      wrong.length?"bad":"ok", wrong.length?"誤り: "+wrong.join("・"):"標準条件を選べました。");
+    document.getElementById("xray-psub").textContent = "直して次へ";
+    drawRail();
+  });
+}
+
+/* ================= 3. 位置合わせ ================= */
+var CUES = [
+  {t:"胸を受像面にしっかり密着させる", need:true, why:"離れると拡大し、ぼけます。"},
+  {t:"顎を上げて、受像面の上に乗せる", need:true, why:"顎が下がると下顎骨が肺尖に重なります。"},
+  {t:"手の甲を腰に当て、肘を前に出す", need:true, why:"肩甲骨を肺野の外へ逃がすための姿勢です。"},
+  {t:"両肩を下げて前に出す", need:true, why:"鎖骨が肺尖にかぶるのを防ぎます。"},
+  {t:"両手を頭の上に挙げてもらう", need:false, why:"CTの体位です。立位胸部では肩甲骨が肺野に残ります。"},
+  {t:"鼻にノーズクリップをつける", need:false, why:"スパイロの道具です。"}
+];
+function figure(fieldScale, tubeY){
+  var fw = 96*fieldScale, fh = 120*fieldScale;
+  return '<rect x="0" y="0" width="260" height="380" fill="#fffdf9"/>'
+  + '<g stroke="#152230" stroke-width=".5">'
+  + [40,80,120,160,200,240].map(function(x){return '<line x1="'+x+'" y1="0" x2="'+x+'" y2="380"/>';}).join("")
+  + [40,80,120,160,200,240,280,320,360].map(function(y){return '<line x1="0" y1="'+y+'" x2="260" y2="'+y+'"/>';}).join("")
+  + '</g>'
+  /* 受像面（FPD）スタンド */
+  + '<rect x="58" y="42" width="120" height="200" rx="4" fill="#fff8f1" stroke="#d5b5a0" stroke-width="1.2"/>'
+  + '<rect x="112" y="242" width="12" height="118" fill="#f5dccb" stroke="#d5b5a0" stroke-width="1"/>'
+  /* 患者（背面から見た立位） */
+  + '<g>'
+  + '<path d="M96,110 L84,150 L82,196" stroke="#d8b7a2" stroke-width="13" fill="none" stroke-linecap="round"/>'
+  + '<path d="M144,110 L156,150 L158,196" stroke="#d8b7a2" stroke-width="13" fill="none" stroke-linecap="round"/>'
+  + '<path d="M104,236 L100,300 L98,352" stroke="#d8b7a2" stroke-width="15" fill="none" stroke-linecap="round"/>'
+  + '<path d="M136,236 L140,300 L142,352" stroke="#d8b7a2" stroke-width="15" fill="none" stroke-linecap="round"/>'
+  + '<path d="M98,104 C92,124 90,158 92,186 L92,232 C92,244 148,244 148,232 L148,186 C150,158 148,124 142,104 Z" '
+  +   'fill="#f1d2c2" stroke="#c9673f" stroke-width="1.2"/>'
+  + '<rect x="112" y="86" width="16" height="22" rx="5" fill="#f1d2c2" stroke="#c9673f" stroke-width="1.2"/>'
+  + '<ellipse cx="120" cy="70" rx="19" ry="23" fill="#f1d2c2" stroke="#c9673f" stroke-width="1.2"/>'
+  /* 肩甲骨の目安 */
+  + '<path d="M100,124 L106,158" stroke="#ad856e" stroke-width="1" stroke-dasharray="3 3"/>'
+  + '<path d="M140,124 L134,158" stroke="#ad856e" stroke-width="1" stroke-dasharray="3 3"/>'
+  + '</g>'
+  /* 照射野 */
+  + '<rect x="'+(120-fw/2).toFixed(1)+'" y="'+(tubeY-fh/2).toFixed(1)+'" width="'+fw.toFixed(1)
+  +   '" height="'+fh.toFixed(1)+'" fill="rgba(72,200,230,.07)" stroke="#e2805a" stroke-width="1.2"/>'
+  /* 管球 */
+  + '<g>'
+  + '<rect x="196" y="'+(tubeY-17)+'" width="46" height="34" rx="5" fill="#1B2A36" stroke="#c9673f" stroke-width="1.2"/>'
+  + '<rect x="186" y="'+(tubeY-8)+'" width="12" height="16" rx="2" fill="#24384A" stroke="#c9673f" stroke-width="1"/>'
+  + '<line x1="0" y1="'+tubeY+'" x2="260" y2="'+tubeY+'" stroke="#c9673f" stroke-width="1.1"/>'
+  + '<line x1="120" y1="0" x2="120" y2="380" stroke="#c9673f" stroke-width="1" opacity=".5"/>'
+  + '</g>';
+}
+function renderPos(){
+  var TY = 152, tubeY = TY + (Math.random()<0.5?-1:1)*(26+Math.random()*34);
+  var field = 1.34, locked = false;
+
+  stage.innerHTML =
+    '<p class="eyebrow">Step 3 / 位置合わせ</p>'
+  + '<h1>管球の高さと照射野を合わせる</h1>'
+  + '<p class="lead">中心は<b>第4〜5胸椎（肩甲骨の下角）</b>のあたり。照射野は肺尖から肋骨横隔膜角までが入る、いちばん小さい範囲に絞ります。</p>'
+  + '<div class="cols" style="grid-template-columns:minmax(0,290px) minmax(0,1fr)">'
+  + '<div class="viewer"><div class="vtag">正面 / P-A</div>'
+  +   '<svg id="xray-sv" viewBox="0 0 260 380" aria-label="立位正面の位置合わせ">'+figure(field,tubeY)+'</svg></div>'
+  + '<div>'
+  +   '<div class="switches" style="grid-template-columns:1fr;margin-top:0">'
+  +     '<div class="swbox"><h5>管球の高さ</h5><p>管球の高さ</p>'
+  +       '<div class="pad"><button class="sw" data-a="u"><b>&#8679;</b>上げる</button>'
+  +       '<button class="sw" data-a="d"><b>&#8681;</b>下げる</button></div></div>'
+  +     '<div class="swbox"><h5>照射野（コリメータ）</h5><p>照射野</p>'
+  +       '<div class="pad"><button class="sw" data-a="n"><b>&#8594;&#8592;</b>絞る</button>'
+  +       '<button class="sw" data-a="w"><b>&#8592;&#8594;</b>広げる</button></div></div>'
+  +   '</div>'
+  +   '<div class="readout">'
+  +     '<div><span>中心のずれ</span><b id="xray-r1">0 mm</b></div>'
+  +     '<div><span>照射野</span><b id="xray-r2">—</b></div>'
+  +   '</div>'
+  + '</div></div>'
+  + '<h2 style="margin-top:26px">体位の声かけ</h2>'
+  + '<p class="lead">立位胸部で必要な声かけを、過不足なく選んでください。</p>'
+  + '<div class="checks">'
+  + CUES.map(function(c,i){
+      return '<label class="chk" id="xray-q'+i+'"><input type="checkbox"><span>'+esc(c.t)+'<span class="tag"></span></span></label>';
+    }).join("")
+  + '</div>'
+  + '<div class="actions"><button class="go" id="xray-lock">この位置で決定</button></div>'
+  + '<div id="xray-out"></div>';
+
+  var sv = document.getElementById("xray-sv");
+  function paint(){
+    sv.innerHTML = figure(field, tubeY);
+    var d = (tubeY-TY)*2;
+    var e1 = document.getElementById("xray-r1");
+    e1.textContent = (d>0?"+":"")+d.toFixed(0)+" mm";
+    e1.className = Math.abs(d)<=24 ? "near" : "";
+    var e2 = document.getElementById("xray-r2");
+    e2.textContent = field<=1.02 ? "狭すぎ" : (field<=1.22 ? "適正" : (field<=1.5 ? "やや広い" : "広すぎ"));
+    e2.className = (field>1.02 && field<=1.22) ? "near" : "";
+  }
+  Array.prototype.forEach.call(stage.querySelectorAll(".sw"), function(b){
+    var a = b.getAttribute("data-a"), iv=null;
+    function tick(){
+      if(locked) return;
+      if(a==="u") tubeY = clamp(tubeY-0.8, 70, 250);
+      else if(a==="d") tubeY = clamp(tubeY+0.8, 70, 250);
+      else if(a==="n") field = clamp(field-0.006, 0.82, 1.7);
+      else field = clamp(field+0.006, 0.82, 1.7);
+      paint();
+    }
+    function start(ev){ ev.preventDefault(); if(locked) return; b.classList.add("down"); tick();
+      clearInterval(iv); iv=setInterval(tick,38); timers.push(iv); }
+    function stop(){ b.classList.remove("down"); clearInterval(iv); }
+    b.addEventListener("pointerdown",start);
+    b.addEventListener("pointerup",stop);
+    b.addEventListener("pointerleave",stop);
+    b.addEventListener("pointercancel",stop);
+  });
+  paint();
+
+  document.getElementById("xray-lock").onclick = function(){
+    locked = true;
+    var miss=0, over=0;
+    CUES.forEach(function(c,i){
+      var el = document.getElementById("xray-q"+i), b = el.querySelector("input");
+      var on = b.checked; b.disabled = true;
+      var tag = el.querySelector(".tag");
+      if(on===c.need){ el.className="chk hit"; tag.textContent=(c.need?"必要 ○":"不要 ○")+"　"+c.why; }
+      else if(c.need){ el.className="chk miss"; miss++; tag.textContent="抜けています　"+c.why; }
+      else{ el.className="chk miss"; over++; tag.textContent="立位胸部では不要　"+c.why; }
+    });
+    var d = Math.abs(tubeY-TY);
+    var hp = d<=12 ? 14 : (d<=24 ? 8 : 2);
+    var fp = (field>1.02 && field<=1.22) ? 11 : ((field>0.94 && field<=1.42) ? 6 : 1);
+    var cp = Math.max(0, 10 - miss*3 - over*2);
+    var p = hp+fp+cp;
+    ST.tubeY = tubeY-TY; ST.field = field; ST.cues = miss;
+
+    var bad = [];
+    if(d>12) bad.push(tubeY>TY ? "中心が低く、肺尖が切れます" : "中心が高く、肋骨横隔膜角が切れます");
+    if(field>1.22) bad.push("照射野が広く、余計な被ばくになります");
+    if(field<=1.02) bad.push("照射野が狭く、肺野が入りきりません");
+    if(miss) bad.push("体位の声かけが"+miss+"件抜けています");
+    var lv = p>=30 ? "ok" : (p>=20 ? "warn" : "bad");
+    document.getElementById("xray-out").innerHTML = bad.length
+      ? verdict(lv, lv==="warn"?"ややずれています":"やり直しになる範囲", bad.join("。")+"。")
+      : verdict("ok","位置合わせ良好","中心・照射野・体位がそろいました。");
+    record("位置合わせ",p,35,lv,
+      "中心 "+((tubeY-TY)*2).toFixed(0)+"mm ／ 照射野 "+document.getElementById("xray-r2").textContent
+      +" ／ 声かけの抜け "+miss+"件・余分 "+over+"件。");
+    this.textContent="撮影へ"; this.onclick=next; drawRail();
+  };
+}
+
+/* ================= 4. 撮影 ================= */
+var SAY = [
+  {t:"「大きく息を吸って、そのまま止めてください」", ok:true,
+   why:"胸部は深吸気位で撮ります。吸えていないと肺が広がらず、心臓も大きく写ります。"},
+  {t:"「軽く息を吸って、止めてください」", ok:false, why:"腹部の撮影の声かけです。"},
+  {t:"「そのまま動かないでください」", ok:false, why:"呼吸で肺が動くので、息止めが要ります。"}
+];
+function renderShot(){
+  stage.innerHTML =
+    '<p class="eyebrow">Step 4 / 撮影</p>'
+  + '<h1>声をかけて、止まったところで曝射する</h1>'
+  + '<p class="lead">まず声かけを選びます。</p>'
+  + '<div class="choices">'
+  + SAY.map(function(s,i){ return '<button class="choice" id="xray-s'+i+'">'+esc(s.t)+'</button>'; }).join("")
+  + '</div><div id="xray-out"></div>';
+
+  SAY.forEach(function(s,i){
+    document.getElementById("xray-s"+i).onclick = function(){
+      SAY.forEach(function(ss,j){
+        var b = document.getElementById("xray-s"+j); b.disabled = true;
+        if(ss.ok) b.className="choice hit"; else if(j===i) b.className="choice miss";
+      });
+      var sp = s.ok ? 5 : 1;
+      document.getElementById("xray-out").innerHTML =
+        verdict(s.ok?"ok":"bad", s.ok?"その声かけです":"この部位の声かけではありません", s.why)
+        + '<div class="actions"><button class="go" id="xray-go2">アナウンスして曝射する</button></div>';
+      document.getElementById("xray-go2").onclick = function(){ timing(sp); };
+    };
+  });
+
+  function timing(sp){
+    stage.innerHTML =
+      '<p class="eyebrow">Step 4 / 曝射</p>'
+    + '<h1>胸が止まったところで押す</h1>'
+    + '<div class="panel"><div class="call" id="xray-call">「大きく息を吸って……」</div>'
+    + '<div class="gauge"><div class="zone"></div><div class="ndl" id="xray-ndl"></div></div>'
+    + '<div class="readout" style="margin-top:0"><div><span>吸気</span></div>'
+    + '<div><span>保持</span></div><div><span>呼気再開</span></div></div></div>'
+    + '<div class="actions"><button class="go" id="xray-run">アナウンス開始</button>'
+    + '<button id="xray-shoot" disabled>曝射</button></div><div id="xray-out"></div>';
+
+    var t0=null, done=false, DUR=5000, iv=null;
+    var call=document.getElementById("xray-call"), ndl=document.getElementById("xray-ndl");
+    var shoot=document.getElementById("xray-shoot"), run=document.getElementById("xray-run");
+
+    function judge(pct){
+      if(done) return; done=true;
+      clearInterval(iv);
+      shoot.disabled=true; run.disabled=true;
+      var ok = (pct>=0.44 && pct<=0.70);
+      ST.insp = ok ? 1 : (pct<0.44 ? -1 : 0);
+      var p = sp + (ok?10:3);
+      call.textContent = ok ? "良好" : (pct<0.44 ? "早すぎます" : "遅すぎます");
+      document.getElementById("xray-out").innerHTML =
+        verdict(ok?"ok":"warn", call.textContent,
+          ok ? "深吸気位で止まったところで曝射できました。"
+             : (pct<0.44 ? "まだ吸っている途中です。吸気不足の写真になります。"
+                         : "息が漏れ始めています。動いてぶれるか、吸気不足になります。"))
+        + '<div class="actions"><button class="go" id="xray-fin">写真を見る</button></div>';
+      record("撮影", p, 15, ok?"ok":"warn",
+        (sp===5?"声かけ ○":"声かけ ×")+"／曝射タイミング "+call.textContent);
+      document.getElementById("xray-fin").onclick = next;
+      drawRail();
+    }
+    run.onclick = function(){
+      run.disabled = true; shoot.disabled = false; t0 = Date.now();
+      iv = setInterval(function(){
+        var pct = Math.min(1,(Date.now()-t0)/DUR);
+        ndl.style.left = (pct*100)+"%";
+        call.textContent = pct<0.38 ? "「大きく息を吸って……」"
+          : pct<0.44 ? "「もっと吸って」"
+          : pct<0.70 ? "「はい、止めて」"
+          : pct<0.88 ? "（胸が動き始めています）" : "「楽にしてください」";
+        if(pct>=1) judge(1);
+      }, 40);
+      timers.push(iv);
+    };
+    shoot.onclick = function(){ judge(Math.min(1,(Date.now()-t0)/DUR)); };
+  }
+}
+
+/* ================= 5. 画像確認 ================= */
+function xrayImage(){
+  var high = ST.tubeY < -12, low = ST.tubeY > 12;
+  var wide = ST.field > 1.22, narrow = ST.field <= 1.02;
+  var poorInsp = ST.insp !== 1;
+  var scap = ST.cues > 0;
+  var dia = poorInsp ? 210 : 248;          /* 横隔膜の高さ */
+  return '<rect x="0" y="0" width="300" height="330" fill="#0B0B0B"/>'
+  + (wide ? '<rect x="6" y="6" width="288" height="318" fill="#161616"/>' : '')
+  /* 胸郭 */
+  + '<path d="M60,'+(low?70:46)+' C40,120 42,200 62,'+dia+' L238,'+dia
+  +   ' C258,200 260,120 240,'+(low?70:46)+' Z" fill="#DCDCDC" opacity=".16"/>'
+  /* 肺野 */
+  + '<path d="M78,'+(low?86:62)+' C62,120 64,196 84,'+(dia-6)+' L138,'+(dia-6)+' L138,'+(low?86:62)+' Z" fill="#101010"/>'
+  + '<path d="M222,'+(low?86:62)+' C238,120 236,196 216,'+(dia-6)+' L162,'+(dia-6)+' L162,'+(low?86:62)+' Z" fill="#101010"/>'
+  /* 縦隔・心陰影 */
+  + '<path d="M138,70 L138,'+dia+' L176,'+dia+' C196,220 190,150 162,110 L162,70 Z" fill="#E4E4E4" opacity=".5"/>'
+  /* 肋骨 */
+  + [0,1,2,3,4,5,6,7,8].map(function(i){
+      var y = (low?96:72) + i*((dia-(low?110:86))/8);
+      return '<path d="M72,'+y+' Q120,'+(y+16)+' 138,'+(y+6)+'" stroke="#EDEDED" stroke-width="1.6" fill="none" opacity=".45"/>'
+           + '<path d="M228,'+y+' Q180,'+(y+16)+' 162,'+(y+6)+'" stroke="#EDEDED" stroke-width="1.6" fill="none" opacity=".45"/>';
+    }).join("")
+  /* 横隔膜 */
+  + '<path d="M62,'+dia+' Q100,'+(dia-20)+' 138,'+dia+'" stroke="#F2F2F2" stroke-width="2.4" fill="none" opacity=".75"/>'
+  + '<path d="M162,'+dia+' Q200,'+(dia-16)+' 238,'+dia+'" stroke="#F2F2F2" stroke-width="2.4" fill="none" opacity=".75"/>'
+  /* 肩甲骨 */
+  + (scap ? '<path d="M86,86 Q104,130 96,168" stroke="#F0F0F0" stroke-width="3" fill="none" opacity=".55"/>'
+          + '<path d="M214,86 Q196,130 204,168" stroke="#F0F0F0" stroke-width="3" fill="none" opacity=".55"/>' : "")
+  /* 切れ */
+  + (high ? '<rect x="0" y="'+(dia-6)+'" width="300" height="'+(330-dia+6)+'" fill="#0B0B0B"/>' : "")
+  + (low  ? '<rect x="0" y="0" width="300" height="56" fill="#0B0B0B"/>' : "")
+  + (narrow ? '<rect x="0" y="0" width="52" height="330" fill="#0B0B0B"/>'
+            + '<rect x="248" y="0" width="52" height="330" fill="#0B0B0B"/>' : "")
+  + '<text x="278" y="26" font-size="15" fill="#CFCFCF" font-family="monospace">L</text>';
+}
+function renderCheck(){
+  var faults = [];
+  if(ST.tubeY > 12) faults.push("apex");
+  if(ST.tubeY < -12) faults.push("cpa");
+  if(ST.field > 1.22) faults.push("wide");
+  if(ST.field <= 1.02) faults.push("narrow");
+  if(ST.insp !== 1) faults.push("insp");
+  if(ST.cues > 0) faults.push("scap");
+
+  var OPT = [
+    {k:"ok",     t:"問題なし。このまま送信する"},
+    {k:"apex",   t:"肺尖が切れている（中心が低い）"},
+    {k:"cpa",    t:"肋骨横隔膜角が切れている（中心が高い）"},
+    {k:"wide",   t:"照射野が広すぎる（余計な被ばく）"},
+    {k:"narrow", t:"照射野が狭く、肺野が入りきっていない"},
+    {k:"insp",   t:"吸気が足りない（横隔膜が高く、肺野が狭い）"},
+    {k:"scap",   t:"肩甲骨が肺野に重なっている"}
+  ];
+  stage.innerHTML =
+    '<p class="eyebrow">Step 5 / 画像確認</p>'
+  + '<h1>撮れた写真を見てから送る</h1>'
+  + '<p class="lead">送信する前に、自分の撮った写真を見ます。当てはまるものをすべて選んでください。</p>'
+  + '<div class="cols" style="grid-template-columns:minmax(0,330px) minmax(0,1fr)">'
+  + '<div class="viewer"><div class="vtag">CHEST P-A</div>'
+  +   '<svg viewBox="0 0 300 330" aria-label="撮影された胸部単純写真">'+xrayImage()+'</svg></div>'
+  + '<div class="checks">'
+  + OPT.map(function(o,i){
+      return '<label class="chk" id="xray-f'+i+'"><input type="checkbox"><span>'+esc(o.t)+'<span class="tag"></span></span></label>';
+    }).join("")
+  + '</div></div>'
+  + '<div class="hintbox">読影に耐える胸部写真の目安：<b>肺尖から肋骨横隔膜角まで入っている／鎖骨の上に肺尖が見える／背側の肋骨が10本前後見える／肩甲骨が肺野にかかっていない</b>。</div>'
+  + '<div class="actions"><button class="go" id="xray-jg">確認を終える</button></div>'
+  + '<div id="xray-out"></div>';
+
+  document.getElementById("xray-jg").onclick = function(){
+    var miss=0, over=0;
+    OPT.forEach(function(o,i){
+      var el = document.getElementById("xray-f"+i), b = el.querySelector("input");
+      var on = b.checked; b.disabled = true;
+      var need = (o.k==="ok") ? (faults.length===0) : (faults.indexOf(o.k)>=0);
+      var tag = el.querySelector(".tag");
+      if(on===need){ el.className="chk hit"; tag.textContent = need?"そのとおり ○":"当てはまりません ○"; }
+      else if(need){ el.className="chk miss"; miss++; tag.textContent="見落としです"; }
+      else{ el.className="chk miss"; over++; tag.textContent="この写真には出ていません"; }
+    });
+    var p = Math.max(0, 20 - miss*6 - over*3);
+    document.getElementById("xray-out").innerHTML = (!miss&&!over)
+      ? verdict("ok","そのとおりです", faults.length
+          ? "問題点を全部見つけられました。ここで気づけば、患者さんが帰る前に撮り直せます。"
+          : "問題のない写真です。そのまま送信できます。")
+      : verdict(miss?"bad":"warn", miss?"見落としがあります":"余計な指摘があります",
+          "見落とし "+miss+"件／余計 "+over+"件。読影する医師が困るのは、切れている写真と吸気不足の写真です。");
+    record("画像確認",p,20,(!miss&&!over)?"ok":(miss?"bad":"warn"),
+      faults.length ? "この写真の問題点は "+faults.length+"件。見落とし"+miss+"件・余計"+over+"件。"
+                    : "問題のない写真でした。判断の誤り"+(miss+over)+"件。");
+    this.textContent="結果を見る"; this.onclick=next; drawRail();
+  };
+}
+
+/* ================= 6. 結果 ================= */
+function render結果(){
+  var g = results.reduce(function(a,r){return a+r.p;},0);
+  var m = results.reduce(function(a,r){return a+r.max;},0);
+  var head = g>=90 ? "ひとりで撮れます" : g>=70 ? "あと少し" : "先輩ともう一周しましょう";
+  stage.innerHTML =
+    '<p class="eyebrow">結果 / 胸部レントゲン</p>'
+  + '<div class="total"><span class="n">'+g+'</span><span class="d">/ '+m+' 点</span></div>'
+  + '<h2>'+esc(head)+'</h2>'
+  + '<div class="rows">'
+  + results.map(function(r){
+      return '<div class="row"><span class="t">'+esc(r.t)+'</span>'
+           + '<span class="p"><b>'+r.p+'</b> / '+r.max+'</span>'
+           + '<span class="m">'+esc(r.m)+'</span></div>';
+    }).join("")
+  + '</div>'
+  + '<div class="actions"><button class="go" id="xray-again">もう一度</button></div>';
+  document.getElementById("xray-again").onclick = function(){
+    results=[]; ST={tubeY:0,field:1,cues:0,insp:0}; step=0; render(); kensaTop();
+  };
+}
+
+function render(){
+  drawRail();
+  [renderOrder,renderPrep,renderPos,renderShot,renderCheck,render結果][step]();
+}
+render();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+
+var RAIL = ["準備","説明","測定","判定"];
+var step = 0, results = [], timers = [];
+var stage = document.getElementById("spiro-stage");
+var RES = {fvc:0, fev1:0, pef:0, q:[0,0,0]};
+var PRED = {fvc:3.15, fev1:2.65};
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function clearTimers(){ timers.forEach(clearInterval); timers=[]; }
+function record(t,p,max,lv,m){ results.push({t:t,p:p,max:max,lv:lv,m:m}); }
+function verdict(lv,h,b){
+  return '<div class="verdict '+lv+'"><div class="h">'+esc(h)+'</div><p>'+esc(b)+'</p></div>';
+}
+function drawRail(){
+  document.getElementById("spiro-rail").innerHTML = RAIL.map(function(t,i){
+    var cls = step===i ? "on" : (step>i ? "done" : "");
+    return '<div class="'+cls+'">'+(i+1)+' '+esc(t)+'</div>';
+  }).join("");
+  var g = results.reduce(function(a,r){return a+r.p;},0);
+  var m = results.reduce(function(a,r){return a+r.max;},0);
+  document.getElementById("spiro-pill").textContent = m ? "得点 "+g+" / "+m : "得点 --";
+}
+function next(){ clearTimers(); step++; render(); kensaTop(); }
+
+/* ================= 1. 準備 ================= */
+var PREP = [
+  {t:"ノーズクリップで鼻をつまむ", need:true,
+   why:"鼻から漏れると量が過小になります。スパイロでは必須です。"},
+  {t:"マウスピース（フィルタ）を新しいものに交換する", need:true,
+   why:"使い捨てです。息を吸い込む向きにも使うので、必ず交換します。"},
+  {t:"身長・年齢・性別を入力する", need:true,
+   why:"予測値の計算に使います。入れないと％予測が出ず、判定できません。"},
+  {t:"姿勢を決める（原則は座位・背すじを伸ばす）", need:true,
+   why:"前かがみだと吐き切れません。立位で行う施設もあるので、毎回同じ条件で。"},
+  {t:"Ｄピースを新品に交換する", need:false,
+   why:"ピコ（呼気CO）の部品です。スパイロには使いません。"},
+  {t:"朝から絶食できているか確認する", need:false,
+   why:"スパイロに絶食の指示はありません。直前の大食は避ける程度です。"}
+];
+function renderPrep(){
+  stage.innerHTML =
+    '<p class="eyebrow">Step 1 / 準備</p>'
+  + '<h1>呼吸機能検査の準備をする</h1>'
+  + '<p class="lead">42歳 女性。3週間続く咳で受診し、胸部CTのあとに呼吸機能検査が追加されました。喫煙 20本×20年。</p>'
+  + '<div class="checks">'
+  + PREP.map(function(c,i){
+      return '<label class="chk" id="spiro-p'+i+'"><input type="checkbox"><span>'+esc(c.t)+'<span class="tag"></span></span></label>';
+    }).join("")
+  + '</div>'
+  + '<div class="actions"><button class="go" id="spiro-jg">準備を終える</button></div>'
+  + '<div id="spiro-out"></div>';
+
+  document.getElementById("spiro-jg").onclick = function(){
+    var miss=0, over=0;
+    PREP.forEach(function(c,i){
+      var el = document.getElementById("spiro-p"+i), b = el.querySelector("input");
+      var on = b.checked; b.disabled = true;
+      var tag = el.querySelector(".tag");
+      if(on===c.need){ el.className="chk hit"; tag.textContent=(c.need?"必要 ○":"不要 ○")+"　"+c.why; }
+      else if(c.need){ el.className="chk miss"; miss++; tag.textContent="抜けています　"+c.why; }
+      else{ el.className="chk miss"; over++; tag.textContent="この検査では不要　"+c.why; }
+    });
+    var p = Math.max(0, 20 - miss*5 - over*3);
+    document.getElementById("spiro-out").innerHTML = (!miss&&!over)
+      ? verdict("ok","過不足なし","必要な4項目を選べています。")
+      : verdict(miss?"bad":"warn", miss?"準備が抜けています":"余分な準備があります","抜け "+miss+"件／余分 "+over+"件。");
+    record("準備",p,20,(!miss&&!over)?"ok":(miss?"bad":"warn"),"抜け"+miss+"件・余分"+over+"件。");
+    this.textContent="次へ"; this.onclick=next; drawRail();
+  };
+}
+
+/* ================= 2. 説明 ================= */
+var SAY = [
+  {t:"「マウスピースは軽く歯でくわえて、唇で隙間なく閉じてください。合図をしたら、吸えるだけ吸って、思いきり一気に吐き出します」", ok:true,
+   why:"くわえ方と、これから何をするかを先に伝えます。努力呼出は説明なしには出ません。"},
+  {t:"「苦しくなったら、いつでも途中でやめて大丈夫ですよ」", ok:false,
+   why:"配慮としては正しいのですが、これだけ伝えると途中で止めてしまい、FVCが測れません。「最後まで吐き切る」ことを先に伝え、無理なときの合図を決めておきます。"},
+  {t:"「息を吐くときは、ゆっくり長く吐いてください」", ok:false,
+   why:"努力性肺活量はゆっくりでは測れません。最初の一瞬に力を出し切るのが肝心です。"}
+];
+function renderSay(){
+  stage.innerHTML =
+    '<p class="eyebrow">Step 2 / 説明</p>'
+  + '<h1>やる前に、一度で伝える</h1>'
+  + '<p class="lead">くわえてから説明すると息が続きません。マウスピースを渡す前の一言を選んでください。</p>'
+  + '<div class="choices">'
+  + SAY.map(function(s,i){ return '<button class="choice" id="spiro-s'+i+'">'+esc(s.t)+'</button>'; }).join("")
+  + '</div><div id="spiro-out"></div>';
+
+  SAY.forEach(function(s,i){
+    document.getElementById("spiro-s"+i).onclick = function(){
+      SAY.forEach(function(ss,j){
+        var b = document.getElementById("spiro-s"+j); b.disabled = true;
+        if(ss.ok) b.className = "choice hit";
+        else if(j===i) b.className = "choice miss";
+      });
+      var p = s.ok ? 20 : 7;
+      document.getElementById("spiro-out").innerHTML =
+        verdict(s.ok?"ok":"bad", s.ok?"その説明でよいです":"これだけでは足りません", s.why)
+        + '<div class="actions"><button class="go" id="spiro-fin">測定へ</button></div>';
+      record("説明",p,20,s.ok?"ok":"bad",s.why);
+      document.getElementById("spiro-fin").onclick = next;
+      drawRail();
+    };
+  });
+}
+
+/* ================= 3. 測定 ================= */
+function renderMeasure(){
+  stage.innerHTML =
+    '<p class="eyebrow">Step 3 / 測定</p>'
+  + '<h1>声をかけるタイミングで決まります</h1>'
+  + '<p class="lead">安静呼吸の波を見ながら、3つの声かけを順番に出します。うまく出せた分だけ、曲線が立ちます。</p>'
+  + '<div class="scope"><div class="vtag">VOLUME / TIME</div>'
+  +   '<svg id="spiro-sc" viewBox="0 0 440 190" aria-label="呼吸曲線">'
+  +     '<rect x="0" y="0" width="440" height="190" fill="#fffdf9"/>'
+  +     '<g id="spiro-grid"></g>'
+  +     '<line id="spiro-base" x1="0" y1="150" x2="440" y2="150" stroke="#d5b5a0" stroke-width="1" stroke-dasharray="4 4"/>'
+  +     '<polyline id="spiro-trace" fill="none" stroke="#e2805a" stroke-width="2" points=""/>'
+  +     '<circle id="spiro-dot" cx="0" cy="150" r="3.5" fill="#c9673f"/>'
+  +   '</svg></div>'
+  + '<div class="call" id="spiro-call">「はい、いつもどおりに呼吸してください」</div>'
+  + '<div class="cues">'
+  +   '<button class="cue" id="spiro-c0"><b>「大きく吸って！」</b><span>1 — 息を吐ききった所で</span></button>'
+  +   '<button class="cue" id="spiro-c1"><b>「一気に吐いて！」</b><span>2 — 吸いきった所で</span></button>'
+  +   '<button class="cue" id="spiro-c2"><b>「まだまだ！出して！」</b><span>3 — 吐き始めてすぐ</span></button>'
+  + '</div>'
+  + '<div class="hintbox">スパイロは<b>患者さんの努力がそのまま数値になる</b>検査です。技師や看護師の声の大きさとタイミングで、同じ人でも結果が変わります。</div>'
+  + '<div id="spiro-out"></div>';
+
+  var g = "";
+  for(var x=40;x<440;x+=40) g += '<line x1="'+x+'" y1="0" x2="'+x+'" y2="190" stroke="#152230" stroke-width=".5"/>';
+  for(var y=30;y<190;y+=30) g += '<line x1="0" y1="'+y+'" x2="440" y2="'+y+'" stroke="#152230" stroke-width=".5"/>';
+  document.getElementById("spiro-grid").innerHTML = g;
+
+  var t0 = Date.now(), pts = [], phase = "rest", done = [false,false,false];
+  var tIn = 0, tBlow = 0, q = [0,0,0], vol = 0.5, ended = false;
+  var call = document.getElementById("spiro-call");
+  var trace = document.getElementById("spiro-trace"), dot = document.getElementById("spiro-dot");
+
+  /* 容量(L) → y座標。0L=150, 4.2L=20 */
+  function vy(v){ return 150 - v*(130/4.2); }
+
+  var iv = setInterval(function(){
+    var t = (Date.now()-t0)/1000;
+    if(phase==="rest"){
+      vol = 0.55 + 0.3*Math.sin(t*Math.PI/2);            /* 周期4秒 */
+    }else if(phase==="inhale"){
+      var k = Math.min(1,(t-tIn)/2.1);
+      vol = restV + (3.55-restV)*Math.sin(k*Math.PI/2);
+      if(k>=1 && t-tIn>3.2 && !ended) finish(t);          /* 吸ったまま止まりすぎ */
+    }else if(phase==="blow"){
+      var b = t-tBlow;
+      var speed = 1.1 + 2.2*q[2];
+      vol = Math.max(peakV - RES.fvc, peakV - RES.fvc*(1-Math.exp(-b*speed)));
+      if(b>4 && !ended) finish(t);
+    }
+    pts.push([t,vol]);
+    /* 直近9秒を表示 */
+    var t1 = Math.max(9,t), t0w = t1-9;
+    var s = "";
+    for(var i=0;i<pts.length;i++){
+      if(pts[i][0] < t0w) continue;
+      s += ((pts[i][0]-t0w)/9*440).toFixed(1)+","+vy(pts[i][1]).toFixed(1)+" ";
+    }
+    trace.setAttribute("points", s.trim());
+    dot.setAttribute("cx", ((t-t0w)/9*440).toFixed(1));
+    dot.setAttribute("cy", vy(vol).toFixed(1));
+  }, 40);
+  timers.push(iv);
+
+  var restV = 0.55, peakV = 3.55;
+
+  function cue(i){
+    if(done[i] || ended) return;
+    var t = (Date.now()-t0)/1000;
+    var el = document.getElementById("spiro-c"+i);
+    done[i] = true;
+
+    if(i===0){
+      if(phase!=="rest"){ el.className="cue miss"; q[0]=0; return; }
+      /* 安静呼気位 = sin が最小 → t*π/2 が 3π/2 付近 */
+      var ph = (t*Math.PI/2) % (2*Math.PI);
+      var d = Math.abs(ph - 3*Math.PI/2);
+      d = Math.min(d, 2*Math.PI-d);
+      q[0] = Math.max(0, 1 - d/1.2);
+      restV = vol; tIn = t; phase = "inhale";
+      el.className = "cue " + (q[0]>0.6?"hit":"miss");
+      call.textContent = "「吸って吸って吸って！」";
+      document.getElementById("spiro-c1").className = "cue armed";
+    }else if(i===1){
+      if(phase!=="inhale"){ el.className="cue miss"; q[1]=0; return; }
+      var k = (t-tIn)/2.1;
+      q[1] = Math.max(0, 1 - Math.abs(k-1)/0.55);
+      peakV = vol; tBlow = t; phase = "blow";
+      /* この時点で FVC が決まる */
+      RES.fvc = 3.20*(0.72+0.28*q[1]);
+      el.className = "cue " + (q[1]>0.6?"hit":"miss");
+      call.textContent = "「はい、一気に！　もっと！」";
+      document.getElementById("spiro-c2").className = "cue armed";
+    }else{
+      if(phase!=="blow"){ el.className="cue miss"; q[2]=0; return; }
+      var b = t-tBlow;
+      q[2] = (b>=0.2 && b<=1.3) ? Math.max(0, 1-Math.abs(b-0.7)/0.75) : 0;
+      el.className = "cue " + (q[2]>0.6?"hit":"miss");
+      call.textContent = "「まだまだまだ！　最後まで！」";
+    }
+  }
+  document.getElementById("spiro-c0").onclick = function(){ cue(0); };
+  document.getElementById("spiro-c1").onclick = function(){ cue(1); };
+  document.getElementById("spiro-c2").onclick = function(){ cue(2); };
+  document.getElementById("spiro-c0").className = "cue armed";
+
+  function finish(){
+    if(ended) return;
+    ended = true;
+    clearInterval(iv);
+    if(!RES.fvc) RES.fvc = 3.20*0.72;
+    RES.fev1 = RES.fvc * (0.60 + 0.12*q[2] + 0.04*q[1]);
+    RES.pef  = 6.4 * (0.42 + 0.35*q[1] + 0.23*q[2]);
+    RES.q = q.slice();
+    call.textContent = "「はい、楽にしてください」";
+
+    var p = Math.round(10*q[0] + 15*q[1] + 15*q[2]);
+    var bad = [];
+    if(q[0]<=0.6) bad.push("吸わせる合図が、息を吐ききる前でした");
+    if(q[1]<=0.6) bad.push("吐かせる合図が、吸いきる前か、吸ったまま止めさせすぎでした");
+    if(q[2]<=0.6) bad.push("吐き始めの追い込みがありませんでした");
+    var lv = p>=32 ? "ok" : (p>=20 ? "warn" : "bad");
+
+    document.getElementById("spiro-out").innerHTML =
+      '<div class="vals">'
+      + '<div><span>FVC</span><b'+(RES.fvc/PRED.fvc<0.8?' class="lo"':'')+'>'+RES.fvc.toFixed(2)+' L</b></div>'
+      + '<div><span>FEV1</span><b'+(RES.fev1/PRED.fev1<0.8?' class="lo"':'')+'>'+RES.fev1.toFixed(2)+' L</b></div>'
+      + '<div><span>FEV1%</span><b'+((RES.fev1/RES.fvc)<0.7?' class="lo"':'')+'>'+(RES.fev1/RES.fvc*100).toFixed(0)+' %</b></div>'
+      + '<div><span>PEF</span><b>'+RES.pef.toFixed(1)+' L/s</b></div>'
+      + '<div><span>%FVC（予測比）</span><b'+(RES.fvc/PRED.fvc<0.8?' class="lo"':'')+'>'+(RES.fvc/PRED.fvc*100).toFixed(0)+' %</b></div>'
+      + '</div>'
+      + (bad.length ? verdict(lv,"声かけが届いていません",bad.join("。")+"。")
+                    : verdict("ok","よい努力呼出が出ました","3つの合図がそろい、鋭く立ち上がった曲線になりました。"))
+      + '<div class="actions"><button class="go" id="spiro-fin">結果を見る</button></div>';
+    record("測定の声かけ",p,40,lv,
+      "吸気の合図 "+Math.round(q[0]*100)+"％・呼出の合図 "+Math.round(q[1]*100)+"％・追い込み "+Math.round(q[2]*100)+"％。");
+    document.getElementById("spiro-fin").onclick = next;
+    drawRail();
+  }
+}
+
+/* ================= 4. 判定 ================= */
+function renderJudge(){
+  var good = (RES.q[0]>0.6 && RES.q[1]>0.6 && RES.q[2]>0.6);
+  var ratio = RES.fev1/RES.fvc;
+  var OPT = [
+    {t:"努力が足りていないので、少し休んでもう一度測る", ok:!good,
+     why:"曲線の立ち上がりが鈍いときは、まず測り直しです。値を読む前に「その値が本物か」を見ます。"},
+    {t:"測定は良好。FEV1% が 70% 未満なので、閉塞性換気障害の疑いとして医師に渡す", ok:good && ratio<0.7,
+     why:"きちんと出し切れた曲線で FEV1% 70% 未満なら、閉塞性の所見として扱います。判断は医師が行います。"},
+    {t:"測定は良好で、数値も基準内。そのまま終了する", ok:good && ratio>=0.7,
+     why:"努力も数値も問題なければ、そのまま記録して終了です。"}
+  ];
+  stage.innerHTML =
+    '<p class="eyebrow">Step 3 / 判定</p>'
+  + '<h1>この検査、そのまま出していいですか</h1>'
+  + '<p class="lead">FVC '+RES.fvc.toFixed(2)+' L ／ FEV1 '+RES.fev1.toFixed(2)+' L ／ FEV1% '
+  + (ratio*100).toFixed(0)+' % ／ PEF '+RES.pef.toFixed(1)+' L/s</p>'
+  + '<div class="choices">'
+  + OPT.map(function(o,i){ return '<button class="choice" id="spiro-o'+i+'">'+esc(o.t)+'</button>'; }).join("")
+  + '</div><div id="spiro-out"></div>';
+
+  OPT.forEach(function(o,i){
+    document.getElementById("spiro-o"+i).onclick = function(){
+      OPT.forEach(function(oo,j){
+        var b = document.getElementById("spiro-o"+j); b.disabled = true;
+        if(oo.ok) b.className = "choice hit";
+        else if(j===i) b.className = "choice miss";
+      });
+      var p = o.ok ? 20 : 6;
+      document.getElementById("spiro-out").innerHTML =
+        verdict(o.ok?"ok":"bad", o.ok?"その判断でよいです":"この判断は危ういです",
+          o.why + (good?"":"　今回の曲線は努力不足なので、数値から病気の話をしてはいけません。"))
+        + '<div class="actions"><button class="go" id="spiro-fin">結果を見る</button></div>';
+      record("判定",p,20,o.ok?"ok":"bad",o.why);
+      document.getElementById("spiro-fin").onclick = next;
+      drawRail();
+    };
+  });
+}
+
+/* ================= 5. 結果 ================= */
+function render結果(){
+  var g = results.reduce(function(a,r){return a+r.p;},0);
+  var m = results.reduce(function(a,r){return a+r.max;},0);
+  var head = g>=90 ? "ひとりで通せます" : g>=70 ? "あと少し" : "先輩ともう一周しましょう";
+  stage.innerHTML =
+    '<p class="eyebrow">結果</p>'
+  + '<div class="total"><span class="n">'+g+'</span><span class="d">/ '+m+' 点</span></div>'
+  + '<h2>'+esc(head)+'</h2>'
+  + '<div class="rows">'
+  + results.map(function(r){
+      return '<div class="row"><span class="t">'+esc(r.t)+'</span>'
+           + '<span class="p"><b>'+r.p+'</b> / '+r.max+'</span>'
+           + '<span class="m">'+esc(r.m)+'</span></div>';
+    }).join("")
+  + '</div>'
+  + '<div class="hintbox">実際は同じ測定を<b>3回</b>行い、いちばんよい値と再現性で採用を決めます。ここでは1回分だけを練習しています。</div>'
+  + '<div class="actions"><button class="go" id="spiro-again">もう一度</button></div>';
+  document.getElementById("spiro-again").onclick = function(){
+    results=[]; RES={fvc:0,fev1:0,pef:0,q:[0,0,0]}; step=0; render(); kensaTop();
+  };
+}
+
+function render(){
+  drawRail();
+  [renderPrep,renderSay,renderMeasure,renderJudge,render結果][step]();
+}
+render();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+
+var RAIL = ["準備","測定","判定"];
+var step = 0, results = [], timers = [];
+var stage = document.getElementById("pico-stage");
+var M = { held:0, blow:0, ppm:0 };
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function clearTimers(){ timers.forEach(clearInterval); timers=[]; }
+function record(t,p,max,lv,m){ results.push({t:t,p:p,max:max,lv:lv,m:m}); }
+function verdict(lv,h,b){
+  return '<div class="verdict '+lv+'"><div class="h">'+esc(h)+'</div><p>'+esc(b)+'</p></div>';
+}
+function drawRail(){
+  document.getElementById("pico-rail").innerHTML = RAIL.map(function(t,i){
+    var cls = step===i ? "on" : (step>i ? "done" : "");
+    return '<div class="'+cls+'">'+(i+1)+' '+esc(t)+'</div>';
+  }).join("");
+  var g = results.reduce(function(a,r){return a+r.p;},0);
+  var m = results.reduce(function(a,r){return a+r.max;},0);
+  document.getElementById("pico-pill").textContent = m ? "得点 "+g+" / "+m : "得点 --";
+}
+function next(){ clearTimers(); step++; render(); kensaTop(); }
+
+/* ---------- 機器の絵 ---------- */
+function person(mode){
+  var arrow = mode==="in"  ? '<path d="M104,52 L78,52 M84,46 L78,52 L84,58" stroke="#c9673f" stroke-width="3" fill="none" stroke-linecap="round"/>'
+            : mode==="out" ? '<path d="M96,52 L124,52 M118,46 L124,52 L118,58" stroke="#c9673f" stroke-width="3" fill="none" stroke-linecap="round"/>'
+            : '';
+  var tube = mode==="out"
+    ? '<rect x="74" y="46" width="22" height="9" rx="4" fill="#fff" stroke="#8f6b57" stroke-width="2"/>'
+      + '<rect x="94" y="44" width="9" height="13" rx="2" fill="#f5dccb" stroke="#8f6b57" stroke-width="2"/>'
+    : '';
+  return '<svg viewBox="0 0 150 120" width="150" height="120" aria-hidden="true">'
+  + '<ellipse cx="62" cy="106" rx="40" ry="10" fill="#f5dccb"/>'
+  + '<path d="M40,104 Q42,72 62,70 Q82,72 84,104 Z" fill="#fff8f1"/>'
+  + '<circle cx="62" cy="48" r="23" fill="#f5dccb" stroke="#8f6b57" stroke-width="2"/>'
+  + '<path d="M40,40 Q62,20 84,40 Q78,30 62,27 Q46,30 40,40 Z" fill="#8f6b57"/>'
+  + '<circle cx="54" cy="47" r="2.4" fill="#4a3b32"/><circle cx="70" cy="47" r="2.4" fill="#4a3b32"/>'
+  + (mode==="hold"
+      ? '<path d="M55,58 L69,58" stroke="#4a3b32" stroke-width="2.4" stroke-linecap="round"/>'
+      : '<ellipse cx="62" cy="58" rx="6" ry="'+(mode==="out"?5:4)+'" fill="#4a3b32"/>')
+  + tube + arrow
+  + (mode==="hold" ? '<g transform="translate(108,74)">'
+      + '<circle cx="14" cy="14" r="13" fill="#fff" stroke="#8f6b57" stroke-width="2"/>'
+      + '<path d="M14,6 L14,14 L20,17" stroke="#8f6b57" stroke-width="2" fill="none" stroke-linecap="round"/>'
+      + '<rect x="11" y="-2" width="6" height="4" rx="1" fill="#8f6b57"/></g>' : "")
+  + '</svg>';
+}
+function device(inner, cap){
+  return '<div class="dev"><div class="dev-h"><span>呼気一酸化炭素計</span><i></i></div>'
+  + '<div class="dev-b">'+inner+(cap?'<div class="dev-cap">'+esc(cap)+'</div>':'')+'</div>'
+  + '<div class="dev-f"><span>&#9835;</span><span>&#8962;</span></div></div>';
+}
+
+/* ---------- レベル判定 ---------- */
+var LEVELS = [
+  {max:6,  t:"非喫煙者レベル", c:"#75b88b"},
+  {max:10, t:"軽度",           c:"#b6c96a"},
+  {max:20, t:"中等度",         c:"#f3c95d"},
+  {max:30, t:"高度",           c:"#e58a57"},
+  {max:999,t:"非常に高い",     c:"#d97867"}
+];
+function levelOf(ppm){
+  for(var i=0;i<LEVELS.length;i++) if(ppm<=LEVELS[i].max) return i;
+  return 4;
+}
+function scaleHTML(active){
+  return '<div class="scale">' + LEVELS.map(function(l,i){
+    var lo = i===0 ? 0 : LEVELS[i-1].max+1;
+    var hi = i===4 ? "31−" : l.max;
+    return '<div class="'+(i===active?"":"dim")+'" style="background:'+l.c+'">'
+      + esc(l.t)+'<em>'+lo+(i===4?" ppm−":"–"+hi+" ppm")+'</em></div>';
+  }).join("") + '</div>';
+}
+
+/* ================= 1. 準備 ================= */
+var PREP = [
+  {t:"Ｄピース（マウスピース）を新しいものに交換する", need:true,
+   why:"使い捨てです。前の患者さんのものを使い回さないこと。"},
+  {t:"電源を入れ、表示がゼロで安定するのを待つ", need:true,
+   why:"室内の空気でゼロ点を取ります。安定前に測ると値がずれます。"},
+  {t:"最後にタバコを吸ったのが何時間前かを聞く", need:true,
+   why:"COの半減期は数時間。直前に吸っていれば高く、朝一番なら低く出ます。値の解釈に要ります。"},
+  {t:"測定の流れ（吸う→15秒止める→ゆっくり吹く）を先に説明する", need:true,
+   why:"やりながら説明すると息が続きません。先に一度説明します。"},
+  {t:"ノーズクリップを鼻につける", need:false,
+   why:"スパイロメトリーの道具です。ピコには使いません。"},
+  {t:"朝から絶食できているか確認する", need:false,
+   why:"呼気COの測定に絶食は関係ありません。"}
+];
+function renderPrep(){
+  stage.innerHTML =
+    '<p class="eyebrow">Step 1 / 準備</p>'
+  + '<h1>ピコで呼気一酸化炭素を測ります</h1>'
+  + '<p class="lead">禁煙外来の再診。前回から2週間、本人は「ほとんど吸っていない」と話しています。測る前にやることを、過不足なく選んでください。</p>'
+  + '<div class="cols">'
+  + '<div>'+device(person("hold"),"測定の準備")+'</div>'
+  + '<div class="checks">'
+  + PREP.map(function(c,i){
+      return '<label class="chk" id="pico-p'+i+'"><input type="checkbox"><span>'+esc(c.t)+'<span class="tag"></span></span></label>';
+    }).join("")
+  + '</div></div>'
+  + '<div class="actions"><button class="go" id="pico-jg">準備を終える</button></div>'
+  + '<div id="pico-out"></div>';
+
+  document.getElementById("pico-jg").onclick = function(){
+    var miss=0, over=0;
+    PREP.forEach(function(c,i){
+      var el = document.getElementById("pico-p"+i), b = el.querySelector("input");
+      var on = b.checked; b.disabled = true;
+      var tag = el.querySelector(".tag");
+      if(on===c.need){ el.className="chk hit"; tag.textContent=(c.need?"必要 ○":"不要 ○")+"　"+c.why; }
+      else if(c.need){ el.className="chk miss"; miss++; tag.textContent="抜けています　"+c.why; }
+      else{ el.className="chk miss"; over++; tag.textContent="ピコでは不要　"+c.why; }
+    });
+    var p = Math.max(0, 25 - miss*6 - over*3);
+    document.getElementById("pico-out").innerHTML = (!miss&&!over)
+      ? verdict("ok","過不足なし","必要な4項目を選べています。")
+      : verdict(miss?"bad":"warn", miss?"確認が抜けています":"余分な準備があります",
+          "抜け "+miss+"件／余分 "+over+"件。");
+    record("準備",p,25,(!miss&&!over)?"ok":(miss?"bad":"warn"),"抜け"+miss+"件・余分"+over+"件。");
+    this.textContent="測定へ"; this.onclick=next; drawRail();
+  };
+}
+
+/* ================= 2. 測定 ================= */
+function renderMeasure(){
+  stage.innerHTML =
+    '<p class="eyebrow">Step 2 / 測定</p>'
+  + '<h1>画面の指示どおりに声をかける</h1>'
+  + '<p class="lead">機器の表示が変わります。順番に、患者さんへの声かけボタンを押してください。</p>'
+  + '<div class="cols">'
+  + '<div id="pico-dev">'+device(person("hold"),"準備ができたら開始")+'</div>'
+  + '<div id="pico-ops">'
+  +   '<button class="big go" id="pico-o1"><b>「大きく息を吸ってください」</b><span>1 — 息を吸う</span></button>'
+  +   '<div class="actions" style="margin:10px 0 0"></div>'
+  + '</div></div>'
+  + '<div class="hintbox">息を止める<b>15秒</b>は、肺の奥の空気と血液中の一酸化炭素が入れ替わるのに要る時間です。短いと実際より低く出ます。</div>'
+  + '<div id="pico-out"></div>';
+
+  var dev = document.getElementById("pico-dev"), ops = document.getElementById("pico-ops");
+
+  document.getElementById("pico-o1").onclick = function(){
+    dev.innerHTML = device(person("in"),"大きく息を吸います");
+    ops.innerHTML = '<button class="big go" id="pico-o2"><b>「そのまま15秒、息を止めてください」</b>'
+      + '<span>2 — 息を止める</span></button>';
+    document.getElementById("pico-o2").onclick = holdPhase;
+  };
+
+  function holdPhase(){
+    var left = 15, t0 = Date.now();
+    dev.innerHTML = device('<div class="dev-count" id="pico-cd">15</div>'+person("hold"),"15秒間息を止めます");
+    ops.innerHTML = '<button class="big" id="pico-o3"><b>「ゆっくり息を吹いてください」</b>'
+      + '<span>3 — 吹く</span></button>';
+    var iv = setInterval(function(){
+      left = Math.max(0, 15 - Math.floor((Date.now()-t0)/1000));
+      var el = document.getElementById("pico-cd");
+      if(el) el.textContent = left;
+      if(left<=0){ clearInterval(iv); if(el) el.style.color = "#2E9E5B"; }
+    }, 200);
+    timers.push(iv);
+    document.getElementById("pico-o3").onclick = function(){
+      M.held = Math.min(15,(Date.now()-t0)/1000);
+      clearInterval(iv);
+      blowPhase();
+    };
+  }
+
+  function blowPhase(){
+    var pressed = false, t1 = 0, iv = null;
+    dev.innerHTML = device(person("out")+'<div class="blowbar"><i id="pico-bb"></i></div>',"ゆっくりと息を吹きます");
+    ops.innerHTML = '<button class="big" id="pico-o4"><b>吹いてもらう（押している間）</b>'
+      + '<span>3 — 息を出し切るまで</span></button>'
+      + '<div class="actions"><button class="go" id="pico-o5">吹き終わった — 結果を見る</button></div>';
+    var btn = document.getElementById("pico-o4");
+    function start(e){
+      e.preventDefault();
+      if(pressed) return;
+      pressed = true; t1 = Date.now();
+      iv = setInterval(function(){
+        var k = Math.min(1,(Date.now()-t1)/4000);
+        var b = document.getElementById("pico-bb");
+        if(b) b.style.width = (k*100)+"%";
+        M.blow = (Date.now()-t1)/1000;
+      }, 50);
+      timers.push(iv);
+    }
+    function stop(){ pressed = false; clearInterval(iv); }
+    btn.addEventListener("pointerdown",start);
+    btn.addEventListener("pointerup",stop);
+    btn.addEventListener("pointerleave",stop);
+    btn.addEventListener("pointercancel",stop);
+    document.getElementById("pico-o5").onclick = result;
+  }
+
+  function result(){
+    clearTimers();
+    /* 真値19ppm。息止め不足と吹き不足で過小評価になる */
+    var hold = Math.min(1, M.held/15);
+    var blow = Math.min(1, M.blow/3);
+    var ppm = Math.round(19 * (0.35 + 0.45*hold + 0.20*blow));
+    M.ppm = ppm;
+    var lv = levelOf(ppm), L = LEVELS[lv];
+    var cohb = (ppm*0.19).toFixed(2);
+    document.getElementById("pico-dev").innerHTML = device(
+      '<div class="dev-num" style="color:'+L.c+'">'+ppm+'</div>'
+      + '<div class="dev-unit">ppm CO</div>'
+      + '<div class="dev-cohb">'+cohb+' %COHb</div>'
+      + '<div class="dev-bars">'+LEVELS.map(function(l,i){
+          return '<span style="background:'+(i<=lv?l.c:"#eadfd6")+'"></span>';
+        }).join("")+'</div>', L.t);
+    document.getElementById("pico-ops").innerHTML = "";
+
+    var p = 50, notes = [];
+    if(M.held < 13){ p -= 20; notes.push("息止めが "+M.held.toFixed(0)+"秒（15秒に足りない）"); }
+    if(M.blow < 2.5){ p -= 15; notes.push("吹く時間が "+M.blow.toFixed(1)+"秒（出し切れていない）"); }
+    var lvv = p>=48 ? "ok" : (p>=30 ? "warn" : "bad");
+    document.getElementById("pico-out").innerHTML =
+      (notes.length
+        ? verdict(lvv,"正しく測れていません",
+            notes.join("／")+"。この条件だと実際より低い値が出ます。実際は 19 ppm 前後の人でした。")
+        : verdict("ok","きちんと測れました","15秒の息止めと、息を出し切る呼出ができています。"))
+      + '<div class="actions"><button class="go" id="pico-fin">判定へ</button></div>';
+    record("測定",Math.max(0,p),50,lvv,
+      "息止め "+M.held.toFixed(0)+"秒／呼出 "+M.blow.toFixed(1)+"秒／結果 "+ppm+" ppm"
+      +(notes.length?"（"+notes.join("、")+"）":"（手順どおり）"));
+    document.getElementById("pico-fin").onclick = next;
+    drawRail();
+  }
+}
+
+/* ================= 3. 判定と説明 ================= */
+var SAY = [
+  {t:"「今の値は"+"◯◯"+" ppm です。一酸化炭素は禁煙すると半日から1日でほとんど抜けます。次回また測って、一緒に確かめましょう」", ok:true,
+   why:"値そのものを伝え、下がる見込みと次の行動をセットで話すのが基本です。"},
+  {t:"「この値だと、このままでは肺がんになりますよ」", ok:false,
+   why:"呼気CO値から病気の予告はできません。おどす言い方は通院そのものを止めさせます。"},
+  {t:"「吸っていないと言っていましたが、数字は嘘をつきませんよ」", ok:false,
+   why:"責める言い方は禁煙外来では逆効果です。値は責めるためでなく、一緒に見る材料として使います。"}
+];
+function renderJudge(){
+  var lv = levelOf(M.ppm), L = LEVELS[lv];
+  stage.innerHTML =
+    '<p class="eyebrow">Step 3 / 判定と説明</p>'
+  + '<h1>出た値をどう伝えるか</h1>'
+  + '<p class="lead">測定値は <b>'+M.ppm+' ppm CO</b>（'+esc(L.t)+'）でした。</p>'
+  + scaleHTML(lv)
+  + '<div class="hintbox">前回から2週間、本人は「ほとんど吸っていない」と話していました。値はその話と合っているか、まず自分の中で確かめます。</div>'
+  + '<h2 style="margin-top:24px">患者さんへの伝え方を選ぶ</h2>'
+  + '<div class="choices" style="margin-top:10px">'
+  + SAY.map(function(s,i){
+      return '<button class="choice" id="pico-s'+i+'">'+esc(s.t.replace("◯◯",String(M.ppm)))+'</button>';
+    }).join("")
+  + '</div><div id="pico-out"></div>';
+
+  SAY.forEach(function(s,i){
+    document.getElementById("pico-s"+i).onclick = function(){
+      SAY.forEach(function(ss,j){
+        var b = document.getElementById("pico-s"+j);
+        b.disabled = true;
+        if(ss.ok) b.className = "choice hit";
+        else if(j===i) b.className = "choice miss";
+      });
+      var p = s.ok ? 25 : 8;
+      document.getElementById("pico-out").innerHTML =
+        verdict(s.ok?"ok":"bad", s.ok?"その伝え方でよいです":"この言い方は避けます", s.why)
+        + '<div class="actions"><button class="go" id="pico-fin">結果を見る</button></div>';
+      record("判定と説明",p,25,s.ok?"ok":"bad",s.why);
+      document.getElementById("pico-fin").onclick = next;
+      drawRail();
+    };
+  });
+}
+
+/* ================= 4. 結果 ================= */
+function render結果(){
+  var g = results.reduce(function(a,r){return a+r.p;},0);
+  var m = results.reduce(function(a,r){return a+r.max;},0);
+  var head = g>=90 ? "ひとりで測れます" : g>=70 ? "あと少し" : "先輩ともう一周しましょう";
+  stage.innerHTML =
+    '<p class="eyebrow">結果</p>'
+  + '<div class="total"><span class="n">'+g+'</span><span class="d">/ '+m+' 点</span></div>'
+  + '<h2>'+esc(head)+'</h2>'
+  + '<div class="rows">'
+  + results.map(function(r){
+      return '<div class="row"><span class="t">'+esc(r.t)+'</span>'
+           + '<span class="p"><b>'+r.p+'</b> / '+r.max+'</span>'
+           + '<span class="m">'+esc(r.m)+'</span></div>';
+    }).join("")
+  + '</div>'
+  + '<div class="actions"><button class="go" id="pico-again">もう一度</button></div>';
+  document.getElementById("pico-again").onclick = function(){
+    results=[]; M={held:0,blow:0,ppm:0}; step=0; render(); kensaTop();
+  };
+}
+
+function render(){
+  drawRail();
+  [renderPrep,renderMeasure,renderJudge,render結果][step]();
+}
+render();
+})();
+</script>
+<script>
+(function(){
+  var tabs=document.querySelectorAll(".tab");
+  var panels=document.querySelectorAll(".tab-panel");
+  function selectTab(key,writeHash){
+    var active=key==="spiro"||key==="pico"?key:"xray";
+    tabs.forEach(function(tab){
+      var on=tab.dataset.tab===active;
+      tab.setAttribute("aria-selected",String(on));
+      tab.tabIndex=on?0:-1;
+    });
+    panels.forEach(function(panel){ panel.hidden=panel.id!=="tab-"+active; });
+    if(writeHash) history.replaceState(null,"","#"+active);
+  }
+  tabs.forEach(function(tab){ tab.addEventListener("click",function(){selectTab(tab.dataset.tab,true);}); });
+  window.addEventListener("hashchange",function(){selectTab(location.hash.slice(1),false);});
+  selectTab(location.hash.slice(1),false);
+  document.querySelectorAll(".worry-card").forEach(function(card){card.addEventListener("click",function(){card.classList.toggle("is-flipped");});});
+})();
+</script>
+<style>body.app-only{padding:10px 0 30px} body.app-only .app-hidden{display:block!important}</style>
+<script>(function(){var el=document.querySelector(".demo-wrap");if(!el)return;document.body.classList.add('app-only');var n=el;while(n&&n!==document.body){var p=n.parentElement;Array.prototype.forEach.call(p.children,function(s){if(s===n)return;if(/^(SCRIPT|STYLE|TEMPLATE|DIALOG|LINK)$/.test(s.tagName))return;if(getComputedStyle(s).position==='fixed')return;s.style.display='none';});p.style.paddingTop='0';p.style.marginTop='0';n=p;}window.scrollTo(0,0);})();</script>
+</body>
+</html>

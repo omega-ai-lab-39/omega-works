@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="みどりの丘デイケアの、リハビリの評価と提出を管理する公開用の見本です。">
+  <title>リハビリの評価と提出の管理表｜みどりの丘デイケア（架空）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Kiwi+Maru:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coral: #E2805A;
+      --coral-deep: #C9673F;
+      --cream: #F3EEE7;
+      --yellow: #F3E27C;
+      --brown: #4A3B32;
+      --muted: #806f63;
+      --white: #fffdf9;
+      --line: #eadfd4;
+      --sage: #a9c9a8;
+      --sky: #a9cfe0;
+      --red-soft: #f5c3b6;
+      --shadow: 0 16px 40px rgba(92, 66, 50, .10), 0 3px 8px rgba(92, 66, 50, .06);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--cream);
+      font-family: "Kiwi Maru", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.7;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(226,128,90,.38); outline-offset: 2px; }
+    .page { max-width: 1260px; margin: 0 auto; padding: 20px 22px 80px; }
+    .notice { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: .04em; margin: 0 0 10px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(390px, 1.08fr);
+      gap: 26px;
+      align-items: center;
+      padding: clamp(24px, 4vw, 52px);
+      border-radius: 32px;
+      background: #FFF8F1;
+      border: 2px solid #F5DCCB;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; background: rgba(226,128,90,.16); left: -90px; top: -110px; }
+    .hero::after { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: rgba(243,226,124,.45); right: 36%; bottom: -110px; }
+    .hero-copy, .hero-visual { position: relative; z-index: 1; }
+    .brand-mark { font-family: Caveat, cursive; color: #9A4A28; font-size: 20px; margin-bottom: 16px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-weight: 500; }
+    h1 { color: #3B2E26; font-size: clamp(27px, 4vw, 48px); line-height: 1.34; letter-spacing: .02em; margin-bottom: 13px; }
+    .lead { font-size: clamp(16px, 2vw, 20px); margin-bottom: 23px; }
+    .hero .primary { background: var(--brown); color: #fff; font-size: 15px; letter-spacing: .06em; padding: 14px 26px; box-shadow: 0 6px 0 rgba(74,59,50,.18); }
+    .hero .primary:hover { background: #382c26; transform: translateY(-1px); }
+    .button { border: 0; border-radius: 999px; padding: 10px 18px; transition: .2s ease; }
+    .button:hover { transform: translateY(-1px); }
+    .button.yellow { background: var(--yellow); color: var(--brown); box-shadow: 0 4px 0 rgba(182,155,48,.16); }
+    .button.secondary { background: #fff; color: var(--coral-deep); border: 1px solid #edcdbb; }
+    .button.small { font-size: 12px; padding: 7px 12px; }
+    .hero-visual { min-height: 300px; border-radius: 24px; overflow: hidden; background: #f9eedf; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
+    .hero-visual img { display: block; width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+
+    .section { margin-top: 54px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+    .section-heading h2 { margin: 0; font-size: clamp(23px, 3vw, 34px); line-height: 1.35; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .marker { background: linear-gradient(transparent 56%, var(--yellow) 56%); padding: 0 .08em; }
+    .caveat { font-family: Caveat, cursive; color: var(--coral-deep); font-size: 26px; line-height: 1; margin-bottom: 5px; }
+
+    .intro-card, .card, .app-shell, .cta { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .intro-card { padding: 24px 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, .8fr); gap: 26px; align-items: center; }
+    .intro-card h2 { font-size: 20px; margin: 0 0 8px; }
+    .intro-card p { margin: 0; color: var(--muted); }
+    .mini-key { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+    .mini-key div { background: #fff8f1; border-radius: 14px; padding: 12px 13px; color: var(--muted); font-size: 12px; }
+    .mini-key b { display: block; color: var(--brown); font-size: 17px; font-weight: 500; }
+
+    .worries-intro { color: var(--muted); margin-bottom: 16px; }
+    .worry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .worry-card { min-height: 185px; perspective: 1000px; cursor: pointer; }
+    .worry-inner { height: 100%; min-height: 185px; position: relative; transform-style: preserve-3d; transition: transform .55s ease; }
+    .worry-card.is-flipped .worry-inner { transform: rotateY(180deg); }
+    .worry-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 20px; border: 1px solid var(--line); box-shadow: 0 9px 20px rgba(92,66,50,.07); display: flex; flex-direction: column; justify-content: space-between; }
+    .worry-face.front { background: #fffaf5; }
+    .worry-face.back { background: #fff1e8; transform: rotateY(180deg); border-color: #f1cdb8; }
+    .worry-num { color: var(--coral-deep); font-size: 12px; }
+    .worry-face p { margin: 11px 0 0; font-size: 15px; line-height: 1.65; }
+    .click { text-align: right; color: var(--coral-deep); font-family: Caveat, cursive; font-size: 20px; }
+    .back-note { color: var(--muted); font-size: 11px; }
+
+    .app-section { margin-top: 64px; }
+    .app-section .section-heading { margin-bottom: 22px; }
+    .app-layout { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(260px, .8fr); gap: 20px; align-items: start; }
+    .app-shell { padding: 20px; min-width: 0; }
+    .stats { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 9px; margin-bottom: 16px; }
+    .stat-card { text-align: left; background: #fff9f3; border: 1px solid #f0dfd2; color: var(--brown); border-radius: 16px; padding: 12px 10px; min-height: 82px; transition: .2s ease; }
+    .stat-card:hover, .stat-card.active { border-color: var(--coral); box-shadow: 0 5px 14px rgba(201,103,63,.13); transform: translateY(-2px); }
+    .stat-card .stat-label { display: block; font-size: 11px; color: var(--muted); line-height: 1.35; }
+    .stat-card strong { display: block; font-size: 25px; font-weight: 500; line-height: 1.2; margin-top: 5px; }
+    .stat-card.overdue strong { color: var(--coral-deep); }
+    .stat-card.due strong { color: #d87542; }
+    .stat-card.pending strong { color: #7aa47a; }
+    .stat-card.paused strong { color: #938a82; }
+    .app-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; padding: 14px; border-radius: 17px; background: #fbf7f1; margin-bottom: 13px; }
+    .field { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 11px; min-width: 130px; }
+    .field.grow { flex: 1 1 170px; }
+    .field input, .field select, .edit-panel input, .edit-panel select { border: 1px solid #e4d6ca; background: #fff; color: var(--brown); border-radius: 10px; padding: 8px 9px; min-height: 38px; }
+    .reset-demo { margin-left: auto; border: 0; background: transparent; color: var(--muted); text-decoration: underline; font-size: 11px; padding: 5px; }
+    .reset-demo:hover { color: var(--coral-deep); }
+    .table-note { color: var(--muted); font-size: 11px; margin: 8px 0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+    .records { width: 100%; min-width: 600px; border-collapse: separate; border-spacing: 0; font-size: 12px; }
+    .records th, .records td { border-right: 1px solid #f0e6dd; border-bottom: 1px solid #f0e6dd; vertical-align: top; }
+    .records th { background: #fbf5ee; color: var(--muted); font-weight: 400; padding: 10px 11px; text-align: left; white-space: nowrap; }
+    .records td { padding: 10px 11px; background: #fffdf9; }
+    .records tr:last-child td { border-bottom: 0; }
+    .records th:last-child, .records td:last-child { border-right: 0; }
+    .records .person-col { width: 145px; min-width: 145px; position: sticky; left: 0; z-index: 3; background: #fff8f1; }
+    .records thead .person-col { z-index: 4; background: #f8ece0; }
+    .person-name { font-size: 14px; color: var(--brown); margin-bottom: 4px; }
+    .person-meta { color: var(--muted); font-size: 11px; }
+    .paused-label { display: inline-block; background: #ede8e2; color: #837a72; border-radius: 999px; padding: 2px 7px; font-size: 10px; margin-top: 5px; }
+    .task-cell { min-width: 200px; }
+    .task-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .task-month { color: var(--brown); font-size: 12px; }
+    .task-title { color: var(--brown); font-size: 12px; margin-bottom: 5px; }
+    .task-sub { color: var(--muted); font-size: 10px; margin-bottom: 7px; }
+    .status { display: inline-block; border-radius: 999px; padding: 3px 8px; font-size: 10px; margin-right: 5px; white-space: nowrap; }
+    .status.overdue { background: var(--red-soft); color: #a54d3a; }
+    .status.due { background: #f8dcc0; color: #a85930; }
+    .status.next { background: #dcecf2; color: #4d8192; }
+    .status.submitted { background: #dcebdc; color: #547b55; }
+    .status.done { background: #f4edc0; color: #8a7628; }
+    .status.paused, .status.planned, .status.none { background: #eee9e4; color: #887e76; }
+    .task-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 8px; }
+    .task-actions button, .row-actions button { border: 1px solid #ead8ca; background: #fff; border-radius: 999px; color: var(--coral-deep); padding: 5px 8px; font-size: 10px; }
+    .task-actions button:hover, .row-actions button:hover { background: #fff1e8; }
+    .task-actions button.submitted-toggle.is-submitted { color: #547b55; border-color: #b9d6b9; background: #eff7ed; }
+    .task-actions button:disabled { color: #aaa19a; border-color: #e9e3dd; background: #f7f5f2; cursor: not-allowed; }
+    .row-actions { display: flex; gap: 5px; margin-top: 8px; }
+    .empty { text-align: center; padding: 34px !important; color: var(--muted); }
+    .add-row { display: flex; justify-content: center; margin-top: 15px; }
+    .add-btn { background: var(--coral); color: white; border: 0; border-radius: 999px; padding: 11px 20px; box-shadow: 0 4px 0 rgba(201,103,63,.18); }
+    .add-btn:hover { background: var(--coral-deep); transform: translateY(-1px); }
+    .message { min-height: 22px; color: var(--coral-deep); font-size: 12px; margin: 9px 0 0; }
+
+    .side-stack { display: grid; gap: 16px; }
+    .side-stack .card { padding: 22px; }
+    .eyebrow { color: var(--coral-deep); font-size: 12px; letter-spacing: .06em; margin-bottom: 8px; }
+    .side-stack h2 { font-size: 20px; line-height: 1.5; margin-bottom: 10px; }
+    .side-stack p { color: var(--muted); font-size: 13px; margin-bottom: 15px; }
+    .side-list { display: grid; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .side-list li { background: #fff8f1; border-radius: 12px; padding: 10px 12px; font-size: 12px; }
+    .side-list b { font-weight: 500; color: var(--brown); }
+    .words { margin: 18px 0 4px; padding: 15px 18px; background: #fffaf5; border-radius: 15px; color: var(--muted); font-size: 11px; }
+    .words b { color: var(--coral-deep); font-weight: 500; }
+    .caution { color: var(--muted); font-size: 10px; margin: 7px 2px 0; }
+
+    .edit-panel { display: none; margin-top: 15px; background: #fffaf5; border: 1px solid #f0d6c4; border-radius: 17px; padding: 16px; }
+    .edit-panel.is-open { display: block; }
+    .edit-panel h3 { font-size: 17px; margin: 0 0 12px; }
+    .edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .edit-grid .wide { grid-column: 1 / -1; }
+    .check-field { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; padding-top: 23px; }
+    .check-field input { min-height: auto; accent-color: var(--coral); }
+    .edit-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 13px; }
+    .confirm-box { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #fff1e8; color: #9d4f38; font-size: 11px; }
+    .confirm-box button { border: 0; background: transparent; color: #9d4f38; text-decoration: underline; margin-left: 8px; font-size: 11px; }
+
+    .cta { margin-top: 54px; padding: 28px 32px; background: var(--brown); color: #fffaf5; border-color: var(--brown); display: flex; justify-content: space-between; align-items: center; gap: 22px; }
+    .cta h2 { margin: 0 0 7px; font-size: clamp(19px, 2.6vw, 28px); }
+    .cta p { margin: 0; color: #eadfd4; }
+    footer { text-align: center; color: var(--muted); font-size: 11px; margin-top: 25px; }
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .hero-visual { min-height: 250px; }
+      .hero-visual img { min-height: 250px; }
+      .worry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .app-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .page { padding: 13px 12px 55px; }
+      .hero { padding: 25px 21px; border-radius: 24px; gap: 17px; }
+      .hero-visual, .hero-visual img { min-height: 210px; }
+      .section { margin-top: 40px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 8px; }
+      .intro-card { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+      .worry-grid { grid-template-columns: minmax(0, 1fr); }
+      .worry-card, .worry-inner { min-height: 154px; }
+      .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .stats .stat-card:last-child { grid-column: span 2; }
+      .app-shell { padding: 13px; }
+      .app-tools { align-items: stretch; }
+      .field, .field.grow { min-width: 100%; }
+      .reset-demo { margin-left: 0; }
+      .cta { display: block; padding: 24px 21px; }
+      .cta .button { margin-top: 17px; }
+      .edit-grid { grid-template-columns: minmax(0, 1fr); }
+      .edit-grid .wide { grid-column: auto; }
+      .check-field { padding-top: 4px; }
+    }
+    /* v2: 文字を大きく・スクロールを少なく */
+    .app-layout { grid-template-columns: minmax(0, 1fr); }
+    .worry-face p { font-size: 18px; line-height: 1.6; }
+    .worry-num { font-size: 13px; }
+    .click { font-size: 24px; }
+    .back-note { font-size: 12px; }
+    .table-note { font-size: 12px; line-height: 2; }
+    .table-note .status { margin: 0 4px 0 0; }
+    .table-note b { font-weight: 500; color: var(--brown); }
+    .records td { padding: 9px 12px; vertical-align: middle; }
+    .person-name { margin-bottom: 0; white-space: nowrap; }
+    .person-meta { margin-left: 4px; }
+    .paused-label { margin-top: 0; }
+    .row-actions { margin-top: 5px; }
+    .records .person-col { width: 190px; min-width: 190px; }
+    .task-line { gap: 6px 8px; }
+    .task-month { font-size: 13px; white-space: nowrap; }
+    .task-actions { display: inline-flex; margin-top: 0; }
+    .task-actions button, .row-actions button { font-size: 11px; }
+    .worry-hint-sp { display: none; }
+    .person-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .person-row .row-actions { margin-top: 0; flex: none; }
+    .records .person-col { width: 290px; min-width: 290px; }
+    @media (max-width: 620px) {
+      .worry-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px 2px 12px; margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+      .worry-card { flex: 0 0 82%; scroll-snap-align: center; }
+      .worry-card, .worry-inner { min-height: 175px; }
+      .worry-face p { font-size: 17px; }
+      .worry-hint-sp { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+      .stats { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+      .stats .stat-card:last-child { grid-column: auto; }
+      .stat-card { min-height: 0; padding: 9px 8px; }
+      .stat-card strong { font-size: 21px; margin-top: 2px; }
+      .app-tools { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; padding: 11px; }
+      .field, .field.grow { min-width: 0; }
+      .field.grow { grid-column: 1 / -1; }
+      .reset-demo { grid-column: 1 / -1; justify-self: end; }
+      .records .person-col { width: 128px; min-width: 128px; }
+      .person-row { display: block; }
+      .person-row .row-actions { margin-top: 5px; }
+      .person-name { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+<style>.omega-back{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0 16px;padding:8px 18px;border-radius:999px;background:#fff;border:1.5px solid #E2805A;color:#C9673F;font:15px/1.2 "Kiwi Maru",sans-serif;text-decoration:none;position:relative;z-index:30}.omega-back:hover{background:#E2805A;color:#fff}</style>
+<a class="omega-back" href="../../works.html" onclick="if(document.referrer&&document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false;}">← 一覧にもどる</a>
+
+  <main class="page">
+    <p class="notice">※架空の施設の見本です。データはこの端末にだけ保存されます</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="brand-mark">みどりの丘デイケア</div>
+        <h1 id="hero-title">リハビリの評価と<br>提出の管理表</h1>
+        <p class="lead">評価の月も、提出もれも、ひと目で。</p>
+        <button class="button primary" id="heroFilter">今月やる人を見てみる</button>
+      </div>
+      <div class="hero-visual"><img src="img/hero.webp?v=2" alt="デイケアの部屋で、職員がタブレットを見せながらおじいさんと話しているイラスト"></div>
+    </section>
+
+    <section class="section" aria-labelledby="about-title">
+      <div class="intro-card">
+        <div>
+          <h2 id="about-title">利用者さん1人につき1行で、2つの評価の予定と提出を管理する表です</h2>
+          <p>3か月ごとの「リハビリ計画の見直し」と、要介護の方の6か月ごとの「生活動作の測定」。どちらも評価したら国のシステム（LIFE）へ提出します。</p>
+        </div>
+        <div class="mini-key" aria-label="評価の周期">
+          <div><b>3か月ごと</b>計画の見直し</div>
+          <div><b>6か月ごと</b>生活動作の測定</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="worries-title">
+      <div class="section-heading">
+        <div><div class="caveat">もやもやを、ひとつずつ</div><h2 id="worries-title">こんなお困りごと、<span class="marker">ありませんか？</span></h2></div>
+        <p class="worries-intro">カードを押すと解決策が出ます。<span class="worry-hint-sp">横にすべらせると、次のカードが見られます →</span></p>
+      </div>
+      <div class="worry-grid">
+        <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-num">01</div><p>利用者さんが約200人。今月だれの評価をする月なのか、すぐに分からない</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-num">解決策</div><p>今月やる人・期限がすぎた人を、色でひと目でお知らせします</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
+        <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-num">02</div><p>記録を書く時間すら足りないのに、提出の確認まで手が回らない</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-num">解決策</div><p>上の数字のカードを押すだけで「今月やる人」だけにしぼりこめます</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
+        <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-num">03</div><p>12月にお休みした人の評価を1月にずらしたら、そのまま忘れていた</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-num">解決策</div><p>「休止中」にしておけば、もどった月から予定を数え直せます</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
+        <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-num">04</div><p>3か月ごとと6か月ごと、2つの周期が人ごとにバラバラで頭がこんがらがる</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-num">解決策</div><p>1人1行に2つの予定を並べて、次の月を自動で計算します</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
+        <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-num">05</div><p>要支援から要介護に変わったのに、測るものが増えたことに気づかなかった</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-num">解決策</div><p>区分を変えると、必要な項目が自動で切りかわります</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
+        <article class="worry-card"><div class="worry-inner"><div class="worry-face front"><div><div class="worry-num">06</div><p>国（LIFE）に出したかどうか、あとで分からなくなる</p></div><div class="click">Click!</div></div><div class="worry-face back"><div><div class="worry-num">解決策</div><p>「提出済み」をワンタップで記録。提出待ちの件数も上に出ます</p></div><div class="back-note">もう一度押すともどる</div></div></div></article>
+      </div>
+    </section>
+
+    <section class="section app-section" id="demo" aria-labelledby="try-title">
+      <div class="section-heading">
+        <div><div class="caveat">let's try!</div><h2 id="try-title"><span class="marker">まずはお試し！</span></h2></div>
+        <p>ここから下は、実際にさわれる見本です。上の数字のカードを押したり、「今月やった」「未提出」を押してみてください</p>
+      </div>
+      <div class="app-layout">
+        <div class="app-shell">
+          <div class="stats" id="stats"></div>
+          <div class="app-tools" aria-label="絞り込み">
+            <label class="field">対象月<input type="month" id="monthFilter"></label>
+            <label class="field">項目<select id="itemFilter"><option value="all">両方</option><option value="plan">リハビリ計画の見直し</option><option value="measure">生活動作の測定</option></select></label>
+            <label class="field">状態<select id="statusFilter"><option value="all">すべて</option><option value="overdue">期限すぎ</option><option value="due">今月やる</option><option value="next">来月以降</option><option value="pending">提出待ち</option><option value="submitted">提出済み</option><option value="paused">休止中</option></select></label>
+            <label class="field">並べかえ<select id="sortFilter"><option value="name">お名前順</option><option value="schedule">予定月が近い順</option><option value="status">状態順</option></select></label>
+            <label class="field grow">名前で探す<input type="search" id="nameFilter" placeholder="例：青山"></label>
+            <button class="reset-demo" id="resetDemo">最初の見本にもどす</button>
+          </div>
+          <div class="table-note"><span class="status overdue">期限すぎ</span>先月までにやる予定　<span class="status due">今月やる</span>今月が予定月　<b>提出待ち</b>＝今月やる・期限すぎのうち、国への提出（LIFE）がまだのもの</div>
+          <div class="table-wrap"><table class="records" id="records"><thead><tr><th class="person-col">利用者さん</th><th>リハビリ計画の見直し<br><small>3か月ごと</small></th><th>生活動作の測定<br><small>6か月ごと・要介護の方のみ</small></th></tr></thead><tbody></tbody></table></div>
+          <div class="message" id="message" aria-live="polite"></div>
+          <div class="add-row"><button class="add-btn" id="addUser">＋ 利用者さんを追加</button></div>
+          <div class="edit-panel" id="editPanel" aria-live="polite">
+            <h3 id="editTitle">利用者さんを追加</h3>
+            <div class="edit-grid">
+              <label class="field wide">お名前<input id="editName" maxlength="30" placeholder="例：小川 はな"></label>
+              <label class="field">介護の区分<select id="editLevel"><option>要支援1</option><option>要支援2</option><option>要介護1</option><option>要介護2</option><option>要介護3</option><option>要介護4</option><option>要介護5</option></select></label>
+              <label class="field">計画の見直し予定月<input type="month" id="editPlanMonth"></label>
+              <label class="field">生活動作の測定予定月<input type="month" id="editMeasureMonth"></label>
+              <label class="check-field"><input type="checkbox" id="editPaused"> 休止中として扱う</label>
+            </div>
+            <div class="edit-actions"><button class="button secondary small" id="cancelEdit">もどる</button><button class="button yellow small" id="saveEdit">保存する</button></div>
+          </div>
+        </div>
+      </div>
+      <p class="words"><b>ことば</b>　LIFE＝国の介護データの提出システム　／　要支援・要介護＝介護の必要さの区分（要介護のほうが手助けが多い）　／　生活動作の評価＝食事や移動などを100点満点で評価（バーサルインデックス）</p>
+      <p class="caution">※もれを防ぐための台帳の見本です。実際の算定や期限は、保険者・最新の通知でご確認ください。</p>
+    </section>
+
+    <section class="cta"><div><h2>この管理表を、施設に合わせてお作りします</h2><p>ご利用者さんの人数が多くても、もれなく。</p></div><a class="button yellow" href="../../contact.html?from=rehab">相談する →</a></section>
+    <footer>みどりの丘デイケア（架空）｜公開用の見本です</footer>
+  </main>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "omegaRehabDemo";
+      const $ = (selector) => document.querySelector(selector);
+      const pad = (value) => String(value).padStart(2, "0");
+      const toMonth = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}`;
+      const monthDate = (month) => { const [year, value] = month.split("-").map(Number); return new Date(year, value - 1, 1); };
+      const addMonths = (month, amount) => { const date = monthDate(month); date.setMonth(date.getMonth() + amount); return toMonth(date); };
+      const todayMonth = toMonth(new Date());
+      const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;"}[char]));
+      const uid = () => `user-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+      let state = loadState();
+      let editingId = null;
+      let deleteId = null;
+
+      function makeUser(name, level, planOffset, measureOffset, options = {}) {
+        const planMonth = addMonths(todayMonth, planOffset);
+        const measureMonth = level.startsWith("要支援") ? "" : addMonths(todayMonth, measureOffset ?? planOffset);
+        return { id: uid(), name, level, paused: !!options.paused, planMonth, measureMonth, planDone: !!options.planDone, measureDone: !!options.measureDone, planSubmitted: !!options.planSubmitted, measureSubmitted: !!options.measureSubmitted };
+      }
+      function seedUsers() {
+        return [
+          makeUser("青山 正夫", "要介護2", -1, 1),
+          makeUser("井上 トミ", "要介護3", 0, 0),
+          makeUser("岡田 茂", "要介護1", 0, -1),
+          makeUser("川口 フミ子", "要介護4", 1, 0),
+          makeUser("北村 清", "要支援2", 1),
+          makeUser("桑原 ハル", "要介護2", 2, 1),
+          makeUser("坂口 勇", "要介護3", 0, 0, { paused: true }),
+          makeUser("杉本 キヨ", "要支援1", 0),
+          makeUser("竹内 実", "要介護1", -1, 1),
+          makeUser("中野 シズ", "要介護5", 0, 0),
+          makeUser("浜田 武", "要支援2", 1),
+          makeUser("森田 ヨシ子", "要介護2", 0, 1, { planDone: true, planSubmitted: true, measureDone: true, measureSubmitted: true })
+        ];
+      }
+      function initialState() { return { users: seedUsers(), filters: { month: todayMonth, item: "all", status: "all", name: "", sort: "name" } }; }
+      function loadState() { try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (saved?.users) return saved; } catch (error) {} return initialState(); }
+      function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      function isMeasureTarget(user) { return user.level.startsWith("要介護"); }
+      function taskFor(user, type) { return type === "plan" ? { month: user.planMonth, done: user.planDone, submitted: user.planSubmitted, cadence: 3 } : { month: user.measureMonth, done: user.measureDone, submitted: user.measureSubmitted, cadence: 6 }; }
+      function statusOf(user, type, filterMonth = state.filters.month || todayMonth) {
+        if (type === "measure" && !isMeasureTarget(user)) return "none";
+        if (user.paused) return "paused";
+        const task = taskFor(user, type);
+        if (!task.month) return "none";
+        if (task.submitted) return "submitted";
+        if (task.done) return "done";
+        if (task.month < filterMonth) return "overdue";
+        if (task.month === filterMonth) return "due";
+        return "next";
+      }
+      const statusLabels = { overdue: "期限すぎ", due: "今月やる", next: "来月以降", submitted: "提出済み", done: "評価済み・提出待ち", paused: "休止中", none: "対象外" };
+      function statusClass(status) { return status === "next" ? "next" : status; }
+      function displayMonth(month) { if (!month) return "対象外"; const [year, value] = month.split("-"); return `${year}年${Number(value)}月`; }
+      function taskMatches(user, type) {
+        const filterMonth = state.filters.month || todayMonth;
+        const status = statusOf(user, type, filterMonth);
+        if (state.filters.item !== "all" && state.filters.item !== type) return false;
+        if (state.filters.status === "paused" && !user.paused) return false;
+        if (state.filters.status === "pending" && !["done", "due", "overdue"].includes(status)) return false;
+        if (state.filters.status === "submitted" && status !== "submitted") return false;
+        if (["overdue", "due", "next"].includes(state.filters.status) && status !== state.filters.status) return false;
+        if (state.filters.status === "all" && status === "none") return false;
+        if (state.filters.status !== "all" && state.filters.status !== "paused" && status === "none") return false;
+        return state.filters.status === "all" || status !== "paused" || state.filters.status === "paused";
+      }
+      function visibleUsers() {
+        const name = state.filters.name.trim().toLowerCase();
+        const users = state.users.filter((user) => {
+          if (name && !user.name.toLowerCase().includes(name)) return false;
+          if (state.filters.status === "paused") return user.paused;
+          const types = state.filters.item === "all" ? ["plan", "measure"] : [state.filters.item];
+          return types.some((type) => taskMatches(user, type));
+        });
+        const rank = { overdue: 0, due: 1, done: 2, next: 3, submitted: 4, paused: 5, none: 6 };
+        return users.sort((a, b) => {
+          if (state.filters.sort === "schedule") return (a.planMonth || "9999-99").localeCompare(b.planMonth || "9999-99") || a.name.localeCompare(b.name, "ja");
+          if (state.filters.sort === "status") return rank[statusOf(a, "plan")] - rank[statusOf(b, "plan")] || a.name.localeCompare(b.name, "ja");
+          return a.name.localeCompare(b.name, "ja");
+        });
+      }
+      function countUsers(predicate) { return state.users.filter(predicate).length; }
+      function renderStats() {
+        const current = state.filters.month || todayMonth;
+        const due = countUsers((user) => !user.paused && ["plan", "measure"].some((type) => statusOf(user, type, current) === "due"));
+        const overdue = countUsers((user) => !user.paused && ["plan", "measure"].some((type) => statusOf(user, type, current) === "overdue"));
+        const pending = countUsers((user) => !user.paused && ["plan", "measure"].some((type) => ["done", "due", "overdue"].includes(statusOf(user, type, current))));
+        const paused = countUsers((user) => user.paused);
+        const cards = [
+          ["registered", "登録している人", state.users.length, ""],
+          ["due", "今月やる", due, "due"],
+          ["overdue", "期限すぎ", overdue, "overdue"],
+          ["pending", "提出待ち", pending, "pending"],
+          ["paused", "休止中", paused, "paused"]
+        ];
+        $("#stats").innerHTML = cards.map(([key, label, value, className]) => `<button class="stat-card ${className} ${state.filters.status === key || (key === "registered" && state.filters.status === "all" && state.filters.item === "all") ? "active" : ""}" data-stat="${key}"><span class="stat-label">${label}</span><strong>${value}</strong></button>`).join("");
+      }
+      function renderTask(user, type) {
+        const task = taskFor(user, type);
+        const status = statusOf(user, type);
+        const title = type === "plan" ? "リハビリ計画の見直し" : "生活動作の測定";
+        if (status === "none") return `<span class="status none">対象外</span>`;
+        const doneButtonLabel = task.done ? "次の予定へ" : "今月やった";
+        return `<div class="task-line"><span class="task-month">${displayMonth(task.month)}</span><span class="status ${statusClass(status)}">${statusLabels[status]}</span><span class="task-actions"><button class="submitted-toggle ${task.submitted ? "is-submitted" : ""}" data-action="submit" data-id="${user.id}" data-type="${type}">${task.submitted ? "提出済み" : "未提出"}</button><button data-action="advance" data-id="${user.id}" data-type="${type}" ${user.paused ? "disabled" : ""}>${doneButtonLabel}</button></span></div>`;
+      }
+      function renderRows() {
+        const users = visibleUsers();
+        $("#records tbody").innerHTML = users.length ? users.map((user) => `<tr><td class="person-col"><div class="person-row"><div class="person-name">${esc(user.name)} <span class="person-meta">${esc(user.level)}</span>${user.paused ? ' <span class="paused-label">休止中</span>' : ""}</div><div class="row-actions"><button data-action="edit" data-id="${user.id}">編集</button><button data-action="delete" data-id="${user.id}">削除</button></div></div>${deleteId === user.id ? `<div class="confirm-box">本当に消す？<button data-action="delete-yes" data-id="${user.id}">はい</button><button data-action="delete-no" data-id="${user.id}">いいえ</button></div>` : ""}</td><td class="task-cell">${renderTask(user, "plan")}</td><td class="task-cell">${renderTask(user, "measure")}</td></tr>`).join("") : '<tr><td colspan="3" class="empty">条件に合う利用者さんはいません。絞り込みを変えてみてください。</td></tr>';
+      }
+      function syncFilters() { $("#monthFilter").value = state.filters.month; $("#itemFilter").value = state.filters.item; $("#statusFilter").value = state.filters.status; $("#nameFilter").value = state.filters.name; $("#sortFilter").value = state.filters.sort || "name"; }
+      function render() { syncFilters(); renderStats(); renderRows(); saveState(); }
+      function setMessage(text) { $("#message").textContent = text; window.clearTimeout(setMessage.timer); setMessage.timer = window.setTimeout(() => { $("#message").textContent = ""; }, 3200); }
+      function updateFilter(key, value) { state.filters[key] = value; deleteId = null; render(); }
+      function advanceTask(user, type) {
+        const task = taskFor(user, type); if (!task.month || user.paused) return;
+        let next = addMonths(task.month, task.cadence); const current = state.filters.month || todayMonth;
+        while (next <= current) next = addMonths(next, task.cadence);
+        if (type === "plan") Object.assign(user, { planMonth: next, planDone: false, planSubmitted: false });
+        else Object.assign(user, { measureMonth: next, measureDone: false, measureSubmitted: false });
+        setMessage(`${type === "plan" ? "リハビリ計画の見直し" : "生活動作の測定"}を記録し、次の予定月へ進めました。`); render();
+      }
+      function toggleSubmitted(user, type) {
+        if (type === "plan") user.planSubmitted = !user.planSubmitted;
+        else user.measureSubmitted = !user.measureSubmitted;
+        setMessage(user[type === "plan" ? "planSubmitted" : "measureSubmitted"] ? "提出済みとして記録しました。" : "未提出にもどしました。"); render();
+      }
+      function openEditor(user = null) {
+        editingId = user?.id || null; $("#editTitle").textContent = user ? "利用者さんを編集" : "利用者さんを追加";
+        $("#editName").value = user?.name || ""; $("#editLevel").value = user?.level || "要介護1"; $("#editPlanMonth").value = user?.planMonth || todayMonth; $("#editMeasureMonth").value = user?.measureMonth || addMonths(todayMonth, 1); $("#editPaused").checked = !!user?.paused; $("#editPanel").classList.add("is-open"); $("#editName").focus();
+      }
+      function closeEditor() { editingId = null; $("#editPanel").classList.remove("is-open"); }
+      function saveEditor() {
+        const name = $("#editName").value.trim(); if (!name) { setMessage("お名前を入力してください。"); return; }
+        const level = $("#editLevel").value; const target = editingId ? state.users.find((user) => user.id === editingId) : { id: uid(), planDone: false, measureDone: false, planSubmitted: false, measureSubmitted: false };
+        Object.assign(target, { name, level, planMonth: $("#editPlanMonth").value || todayMonth, measureMonth: level.startsWith("要支援") ? "" : ($("#editMeasureMonth").value || addMonths(todayMonth, 1)), paused: $("#editPaused").checked });
+        const wasEditing = !!editingId; if (!editingId) state.users.push(target); closeEditor(); setMessage(wasEditing ? "利用者さんの内容を更新しました。" : "利用者さんを追加しました。"); render();
+      }
+      function chooseStat(key) {
+        if (key === "registered") { state.filters.status = "all"; state.filters.item = "all"; }
+        else if (key === "paused") state.filters.status = "paused";
+        else if (key === "pending") state.filters.status = "pending";
+        else state.filters.status = key;
+        deleteId = null; render(); $("#records").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      document.querySelectorAll(".worry-card").forEach((card) => card.addEventListener("click", () => card.classList.toggle("is-flipped")));
+      $("#heroFilter").addEventListener("click", () => { state.filters.status = "due"; state.filters.month = todayMonth; render(); $("#demo").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      $("#stats").addEventListener("click", (event) => { const card = event.target.closest("[data-stat]"); if (card) chooseStat(card.dataset.stat); });
+      $("#monthFilter").addEventListener("change", (event) => updateFilter("month", event.target.value || todayMonth));
+      $("#itemFilter").addEventListener("change", (event) => updateFilter("item", event.target.value));
+      $("#statusFilter").addEventListener("change", (event) => updateFilter("status", event.target.value));
+      $("#nameFilter").addEventListener("input", (event) => updateFilter("name", event.target.value));
+      $("#sortFilter").addEventListener("change", (event) => updateFilter("sort", event.target.value));
+      $("#resetDemo").addEventListener("click", () => { state = initialState(); deleteId = null; closeEditor(); setMessage("最初の見本にもどしました。"); render(); });
+      $("#addUser").addEventListener("click", () => openEditor());
+      $("#cancelEdit").addEventListener("click", closeEditor);
+      $("#saveEdit").addEventListener("click", saveEditor);
+      $("#records").addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-action]"); if (!button) return;
+        const user = state.users.find((item) => item.id === button.dataset.id); const action = button.dataset.action;
+        if (action === "advance" && user) { if (button.dataset.type === "plan") user.planDone = true; else user.measureDone = true; advanceTask(user, button.dataset.type); }
+        if (action === "submit" && user) toggleSubmitted(user, button.dataset.type);
+        if (action === "edit" && user) openEditor(user);
+        if (action === "delete") { deleteId = button.dataset.id; renderRows(); }
+        if (action === "delete-no") { deleteId = null; renderRows(); }
+        if (action === "delete-yes") { state.users = state.users.filter((item) => item.id !== button.dataset.id); deleteId = null; setMessage("利用者さんを削除しました。"); render(); }
+      });
+      render();
+    })();
+  </script>
+<style>body.app-only{padding:10px 0 30px} body.app-only .app-hidden{display:block!important}</style>
+<script>(function(){var el=document.querySelector(".app-layout");if(!el)return;document.body.classList.add('app-only');var n=el;while(n&&n!==document.body){var p=n.parentElement;Array.prototype.forEach.call(p.children,function(s){if(s===n)return;if(/^(SCRIPT|STYLE|TEMPLATE|DIALOG|LINK)$/.test(s.tagName))return;if(getComputedStyle(s).position==='fixed')return;s.style.display='none';});p.style.paddingTop='0';p.style.marginTop='0';n=p;}window.scrollTo(0,0);})();</script>
+</body>
+</html>

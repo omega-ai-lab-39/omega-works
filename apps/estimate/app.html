@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="条件を選ぶだけで、その場で概算の見積もりが出る見本アプリです。">
+  <title>見積もりシミュレーター｜お店の見積もり見本</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Kiwi+Maru:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coral: #E2805A;
+      --coral-deep: #C9673F;
+      --cream: #F3EEE7;
+      --yellow: #F3E27C;
+      --brown: #4A3B32;
+      --muted: #806f63;
+      --white: #fffdf9;
+      --line: #eadfd4;
+      --shadow: 0 16px 40px rgba(92, 66, 50, .10), 0 3px 8px rgba(92, 66, 50, .06);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--cream);
+      font-family: "Kiwi Maru", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.7;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(226,128,90,.38);
+      outline-offset: 2px;
+    }
+    .page { max-width: 1260px; margin: 0 auto; padding: 20px 22px 80px; }
+    .notice { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: .04em; margin: 0 0 10px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(390px, 1.1fr);
+      gap: 26px;
+      align-items: center;
+      padding: clamp(24px, 4vw, 52px);
+      border-radius: 32px;
+      background: #FFF8F1;
+      border: 2px solid #F5DCCB;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -130px;
+      top: -140px;
+      border-radius: 50%;
+      background: rgba(243, 226, 124, .22);
+    }
+    .hero-copy, .hero-visual { position: relative; z-index: 1; }
+    .eyebrow, .try-eyebrow { color: var(--coral-deep); font-size: 13px; letter-spacing: .08em; margin: 0 0 8px; }
+    .hero h1 { margin: 0; font-size: clamp(24px, 3vw, 38px); white-space: nowrap; line-height: 1.3; font-weight: 400; letter-spacing: .03em; }
+    .hero-lead { margin: 16px 0 24px; color: var(--muted); font-size: 16px; }
+    .hero-button, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 0; border-radius: 999px; padding: 12px 24px;
+      background: var(--brown); color: var(--white); text-decoration: none;
+      box-shadow: 0 8px 16px rgba(74,59,50,.14);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .hero-button:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 12px 20px rgba(74,59,50,.18); }
+    .hero-visual { min-width: 0; }
+    .hero-visual img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; border-radius: 24px; mix-blend-mode: multiply; }
+    .section-card {
+      margin-top: 24px; padding: 24px 28px; background: var(--white);
+      border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .section-card h2 { margin: 0 0 7px; font-size: 20px; line-height: 1.5; font-weight: 400; }
+    .section-card p { margin: 0; color: var(--muted); }
+    .section-title { margin: 52px 0 16px; text-align: center; font-size: 24px; font-weight: 400; }
+    .section-intro { margin: -8px 0 22px; text-align: center; color: var(--muted); }
+    .worry-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .worry-card { min-width: 0; height: 190px; perspective: 1000px; cursor: pointer; }
+    .worry-inner { position: relative; height: 100%; transition: transform .55s ease; transform-style: preserve-3d; }
+    .worry-card.is-flipped .worry-inner { transform: rotateY(180deg); }
+    .worry-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      display: flex; flex-direction: column; padding: 22px; border-radius: var(--radius);
+      border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden;
+    }
+    .worry-front { background: #F5DCCB; }
+    .worry-back { background: #E7F0E2; transform: rotateY(180deg); }
+    .worry-tag { align-self: flex-start; display: inline-flex; padding: 3px 10px; border-radius: 999px; background: rgba(255,253,249,.72); color: var(--coral-deep); font-size: 11px; }
+    .worry-back .worry-tag { color: #597455; }
+    .worry-text { margin: 16px 0 0; font-size: 18px; line-height: 1.65; }
+    .worry-hint { margin-top: auto; align-self: flex-end; font: 24px/1 "Caveat", cursive; color: var(--coral-deep); }
+    .worry-back .worry-hint { font-family: inherit; font-size: 12px; color: #597455; }
+    .slide-note { display: none; margin: 12px 0 0; text-align: center; color: var(--muted); font-size: 12px; }
+    .try-heading { margin: 68px 0 22px; text-align: center; }
+    .try-heading .try-eyebrow { font: 27px/1 "Caveat", cursive; margin: 0 0 8px; }
+    .try-heading h2 { display: inline; position: relative; z-index: 0; margin: 0; font-size: 30px; font-weight: 400; }
+    .try-heading h2::after { content: ""; position: absolute; z-index: -1; left: -8px; right: -8px; bottom: 2px; height: 12px; background: var(--yellow); transform: rotate(-1.5deg); border-radius: 3px; }
+    .try-heading p { margin: 14px 0 0; color: var(--muted); }
+    .app-shell { background: rgba(255,253,249,.55); border-radius: 28px; padding: 16px; }
+    .words { margin: 20px 4px 0; color: var(--muted); font-size: 12px; }
+    .words b { color: var(--brown); font-weight: 500; }
+    .cta-band {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      margin-top: 42px; padding: 30px 34px; border-radius: 26px;
+      background: var(--brown); color: var(--white); box-shadow: var(--shadow);
+    }
+    .cta-band h2 { margin: 0 0 4px; font-size: 21px; font-weight: 400; }
+    .cta-band p { margin: 0; color: rgba(255,253,249,.78); }
+    .button.yellow { background: var(--yellow); color: var(--brown); white-space: nowrap; }
+    footer { margin-top: 24px; text-align: center; color: var(--muted); font-size: 11px; }
+
+    /* さわれる見本の共通見た目 */
+    .app {
+      --bg: #FFFDF9; --surface: #fffdf9; --ink: var(--brown); --muted: #806f63; --line: #eadfd4; --chip: #F3EEE7;
+      --acc-clean: #5c987f; --acc-paint: #657fac; --acc-photo: #b3728b;
+      --accent: var(--acc-clean); --on-accent: #fffdf9; --minus: #b45b4c;
+      --font-body: "Kiwi Maru", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      --font-num: "Kiwi Maru", "Yu Gothic", Meiryo, sans-serif;
+      max-width: 1120px; margin: 0 auto; padding: 20px 2px 36px;
+      color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.7;
+    }
+    .app[data-biz="clean"] { --accent: var(--acc-clean); }
+    .app[data-biz="paint"] { --accent: var(--acc-paint); }
+    .app[data-biz="photo"] { --accent: var(--acc-photo); }
+    .app [hidden] { display: none !important; }
+    .app .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+    .app button, .app input, .app select, .app textarea { font: inherit; color: inherit; }
+    .app :focus-visible { outline: 3px solid rgba(226,128,90,.38); outline-offset: 2px; }
+    .app .sample { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+    .app .sample b { background: var(--brown); color: var(--white); font-weight: 400; font-size: 12px; padding: 2px 8px; border-radius: 999px; letter-spacing: .06em; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+    .tabs button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 13px; }
+    .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .shop { padding: 28px 0 22px; }
+    .shop .kind { font-size: 13px; color: var(--accent); letter-spacing: .08em; }
+    .shop h1 { font-size: clamp(24px, 4.4vw, 34px); line-height: 1.3; margin: 4px 0 6px; font-weight: 400; }
+    .shop p { margin: 0; color: var(--muted); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 28px; align-items: start; }
+    .fields { display: flex; flex-direction: column; gap: 12px; }
+    .field { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin: 0; min-width: 0; box-shadow: 0 6px 14px rgba(92,66,50,.035); }
+    .field legend, .field .lab { font-weight: 400; padding: 0; float: left; width: 100%; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .field legend + * { clear: both; }
+    .unitprice { font-weight: 400; font-size: 13px; color: var(--muted); }
+    .hint { font-size: 13px; color: var(--muted); margin: 10px 0 0; clear: both; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt { position: relative; }
+    .opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .opt > span { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; background: var(--surface); line-height: 1.45; min-height: 44px; justify-content: center; }
+    .opt small { font-size: 12px; color: var(--muted); }
+    .opt input:checked + span { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); box-shadow: inset 0 0 0 1px var(--accent); }
+    .opt input:checked + span small { color: var(--ink); }
+    .opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .opt.check > span { padding-right: 30px; }
+    .opt.check input:checked + span::after { content: "✓"; position: absolute; top: 7px; right: 10px; color: var(--accent); }
+    .stepper { display: flex; align-items: center; gap: 10px; clear: both; }
+    .stepper button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); font-size: 20px; cursor: pointer; line-height: 1; }
+    .stepper button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .stepper button:disabled { opacity: .35; cursor: default; }
+    .stepper output { min-width: 2.2em; text-align: center; font-size: 22px; }
+    .range { display: flex; align-items: center; gap: 14px; clear: both; }
+    .range input { flex: 1; min-width: 0; accent-color: var(--accent); }
+    .range output { font-size: 20px; min-width: 4.5em; text-align: right; }
+    .doc { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; position: sticky; top: 16px; box-shadow: var(--shadow); }
+    .doc-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+    .doc-head h2 { margin: 0; font-size: 19px; letter-spacing: .18em; font-weight: 400; }
+    .doc-head .from { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+    .meta { margin: 0; display: grid; grid-template-columns: auto auto; gap: 0 8px; font-size: 12px; color: var(--muted); text-align: right; }
+    .meta dd { margin: 0; }
+    .total { padding: 16px 0 12px; border-bottom: 1px solid var(--line); }
+    .total .lbl { font-size: 13px; color: var(--muted); }
+    .total .amt { font-size: clamp(26px, 5vw, 32px); font-weight: 400; line-height: 1.25; color: var(--accent); overflow-wrap: anywhere; }
+    .total .tax { font-size: 12px; color: var(--muted); }
+    .calc { font-size: 12px; color: var(--muted); background: var(--chip); border-radius: 10px; padding: 6px 10px; margin: 12px 0 0; }
+    table.lines { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    .lines td { padding: 8px 0; border-bottom: 1px dashed var(--line); vertical-align: top; }
+    .lines td:last-child { text-align: right; white-space: nowrap; padding-left: 12px; }
+    .lines small { display: block; font-size: 12px; color: var(--muted); }
+    .lines .minus { color: var(--minus); }
+    .lines .empty td { color: var(--muted); text-align: left; }
+    .note { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
+    .cta { display: block; width: 100%; margin-top: 16px; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 12px; font-weight: 400; cursor: pointer; min-height: 48px; }
+    .cta:hover { filter: brightness(1.05); }
+    .ask { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .ask label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+    .ask input, .ask textarea { border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; background: var(--cream); font: inherit; color: inherit; }
+    .ask textarea { min-height: 64px; resize: vertical; }
+    .sent { margin-top: 14px; }
+    .sent p { font-size: 13px; margin: 0 0 8px; }
+    .sent pre { white-space: pre-wrap; font-family: var(--font-body); font-size: 13px; background: var(--chip); border-radius: 10px; padding: 12px; margin: 0; max-height: 260px; overflow: auto; }
+    .ghost { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 12px; cursor: pointer; font-size: 13px; margin-top: 8px; }
+    .owner { margin-top: 20px; background: var(--surface); border: 1px dashed var(--line); border-radius: 16px; padding: 4px 18px; }
+    .owner summary { cursor: pointer; padding: 12px 0; font-weight: 400; }
+    .owner summary small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+    .prices { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px 18px; padding-bottom: 16px; }
+    .prices label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    .prices .in { display: flex; align-items: center; gap: 4px; white-space: nowrap; color: var(--muted); font-size: 12px; }
+    .prices input { width: 88px; text-align: right; border: 1px solid var(--line); border-radius: 8px; padding: 5px 7px; background: var(--cream); font-family: var(--font-num); }
+    .prices-foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding-bottom: 16px; font-size: 13px; color: var(--muted); }
+    .prices-foot .ghost { margin: 0; }
+    .mbar { display: none; }
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .doc { position: static; }
+      .app { padding-bottom: 96px; }
+      .mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
+      .mbar[hidden] { display: none; }
+      .mbar .lbl { font-size: 12px; color: var(--muted); display: block; }
+      .mbar .amt { font-size: 19px; color: var(--accent); font-weight: 400; }
+      .mbar button { background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 10px 14px; font-weight: 400; cursor: pointer; white-space: nowrap; }
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .hero-visual img { max-height: 300px; }
+      .worry-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 10px; scrollbar-width: thin; }
+      .worry-card { flex: 0 0 82%; scroll-snap-align: start; }
+      .slide-note { display: block; }
+      .section-card { padding: 22px; }
+      .cta-band { align-items: flex-start; flex-direction: column; padding: 26px 24px; }
+      .button.yellow { align-self: stretch; }
+    }
+    @media (max-width: 430px) {
+      .page { padding: 14px 14px 64px; }
+      .hero { padding: 24px 20px; border-radius: 24px; }
+      .hero h1 { font-size: 25px; white-space: normal; }
+      .hero-lead { font-size: 14px; }
+      .app-shell { padding: 8px; }
+      .app { padding-top: 14px; }
+      .app .sample { gap: 8px; }
+      .tabs { width: 100%; margin-left: 0; }
+      .tabs button { flex: 1; min-width: 0; padding-inline: 8px; }
+      .worry-text { font-size: 17px; }
+      .doc { padding: 18px 16px; }
+      .doc-head { gap: 8px; }
+      .doc-head h2 { font-size: 17px; }
+      .meta { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-button, .button { transition: none; }
+      .worry-inner { transition: none; }
+    }
+  </style>
+</head>
+<body>
+<style>.omega-back{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0 16px;padding:8px 18px;border-radius:999px;background:#fff;border:1.5px solid #E2805A;color:#C9673F;font:15px/1.2 "Kiwi Maru",sans-serif;text-decoration:none;position:relative;z-index:30}.omega-back:hover{background:#E2805A;color:#fff}</style>
+<a class="omega-back" href="../../works.html" onclick="if(document.referrer&&document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false;}">← 一覧にもどる</a>
+
+  <main class="page">
+    <p class="notice">※架空のお店の見本です。データは保存されません</p>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">お店の見積もり見本</p>
+        <h1 id="hero-title">「だいたいいくら？」に<br>その場でお返事</h1>
+        <p class="hero-lead">条件を選ぶだけで、概算がすぐ出ます。</p>
+        <a class="hero-button" href="#try">見積もってみる <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-visual">
+        <img src="img/hero.webp?v=2" alt="店員さんがお客さんにタブレットの見積もり画面を見せているイラスト">
+      </div>
+    </section>
+
+    <section class="section-card" aria-labelledby="about-title">
+      <h2 id="about-title">業種を選んで、条件をえらぶと、お見積りがその場で出ます</h2>
+      <p>おそうじ・外壁の塗りかえ・出張撮影の3つの見本。お店の方は料金表を書きかえて、すぐに試せます。</p>
+    </section>
+
+    <section aria-labelledby="worry-title">
+      <h2 class="section-title" id="worry-title">こんなお困りごと、ありませんか？</h2>
+      <p class="section-intro">カードを押すと解決策が出ます</p>
+      <div class="worry-track">
+        <article class="worry-card" tabindex="0"><div class="worry-inner">
+          <div class="worry-face worry-front"><span class="worry-tag">お困りごと</span><p class="worry-text">電話で「だいたいいくら？」と聞かれて、その場で答えられない</p><span class="worry-hint">Click!</span></div>
+          <div class="worry-face worry-back"><span class="worry-tag">解決</span><p class="worry-text">条件を選ぶだけで、その場で概算が出ます</p><span class="worry-hint">もう一度押すともどる</span></div>
+        </div></article>
+        <article class="worry-card" tabindex="0"><div class="worry-inner">
+          <div class="worry-face worry-front"><span class="worry-tag">お困りごと</span><p class="worry-text">毎回電卓で計算していて、返事が遅くなる</p><span class="worry-hint">Click!</span></div>
+          <div class="worry-face worry-back"><span class="worry-tag">解決</span><p class="worry-text">計算はアプリにおまかせ。返事がすぐできます</p><span class="worry-hint">もう一度押すともどる</span></div>
+        </div></article>
+        <article class="worry-card" tabindex="0"><div class="worry-inner">
+          <div class="worry-face worry-front"><span class="worry-tag">お困りごと</span><p class="worry-text">人によって見積もりの金額がちがってしまう</p><span class="worry-hint">Click!</span></div>
+          <div class="worry-face worry-back"><span class="worry-tag">解決</span><p class="worry-text">同じ料金表で計算するので、だれが出しても同じ金額に</p><span class="worry-hint">もう一度押すともどる</span></div>
+        </div></article>
+        <article class="worry-card" tabindex="0"><div class="worry-inner">
+          <div class="worry-face worry-front"><span class="worry-tag">お困りごと</span><p class="worry-text">料金を変えたいのに、チラシやホームページを直すのが大変</p><span class="worry-hint">Click!</span></div>
+          <div class="worry-face worry-back"><span class="worry-tag">解決</span><p class="worry-text">料金表を書きかえるだけで、見積もりにすぐ反映</p><span class="worry-hint">もう一度押すともどる</span></div>
+        </div></article>
+        <article class="worry-card" tabindex="0"><div class="worry-inner">
+          <div class="worry-face worry-front"><span class="worry-tag">お困りごと</span><p class="worry-text">お客さまが「高いのか安いのか」分からず不安そう</p><span class="worry-hint">Click!</span></div>
+          <div class="worry-face worry-back"><span class="worry-tag">解決</span><p class="worry-text">何にいくらかかるか、内わけを見せられます</p><span class="worry-hint">もう一度押すともどる</span></div>
+        </div></article>
+        <article class="worry-card" tabindex="0"><div class="worry-inner">
+          <div class="worry-face worry-front"><span class="worry-tag">お困りごと</span><p class="worry-text">問い合わせは来るけれど、なかなかご依頼につながらない</p><span class="worry-hint">Click!</span></div>
+          <div class="worry-face worry-back"><span class="worry-tag">解決</span><p class="worry-text">金額が先に分かるので、安心して相談してもらえます</p><span class="worry-hint">もう一度押すともどる</span></div>
+        </div></article>
+      </div>
+      <p class="slide-note">横にすべらせると、次のカードが見られます →</p>
+    </section>
+
+    <section id="try" class="try-heading" aria-labelledby="try-title">
+      <p class="try-eyebrow">let's try!</p>
+      <h2 id="try-title">まずはお試し！</h2>
+      <p>ここから下は、実際にさわれる見本です。業種を切りかえて、条件を選んでみてください。</p>
+    </section>
+
+    <div class="app-shell" aria-label="見積もりシミュレーター">
+      <div class="app" id="app" data-biz="clean">
+        <div class="sample">
+          <span><b>見積もり見本</b>　業種を切り替えると、同じ仕組みで別のお店用になります。</span>
+          <div class="tabs" role="tablist" aria-label="業種" id="tabs"></div>
+        </div>
+
+        <header class="shop">
+          <div class="kind" id="kind"></div>
+          <h1 id="shopName"></h1>
+          <p id="shopTag"></p>
+        </header>
+
+        <div class="layout">
+          <section aria-label="条件を選ぶ">
+            <form class="fields" id="fields" onsubmit="return false"></form>
+            <details class="owner" id="owner">
+              <summary>お店の方へ：料金表を変えてみる<small>金額を書きかえると、見積もりにすぐ反映されます</small></summary>
+              <div class="prices" id="prices"></div>
+              <div class="prices-foot"><button type="button" class="ghost" id="resetPrices">はじめの料金に戻す</button><span>実際のお店用では、料金は表計算（Googleの表など）から読み込む形にもできます。</span></div>
+            </details>
+          </section>
+
+          <aside class="doc" id="doc" aria-label="お見積り">
+            <div class="doc-head">
+              <div><h2>御見積書</h2><p class="from" id="docFrom"></p></div>
+              <dl class="meta">
+                <dt>番号</dt><dd class="num" id="docNo"></dd>
+                <dt>見積日</dt><dd id="docDate"></dd>
+                <dt>有効期限</dt><dd id="docLimit"></dd>
+              </dl>
+            </div>
+            <div class="total">
+              <div class="lbl" id="totalLbl">合計（税込）</div>
+              <div class="amt num" id="totalAmt" aria-live="polite"></div>
+              <div class="tax" id="totalTax"></div>
+            </div>
+            <p class="calc" id="calc" hidden></p>
+            <table class="lines"><tbody id="lines"></tbody></table>
+            <p class="note" id="note"></p>
+            <button type="button" class="cta" id="askBtn">この内容で相談する</button>
+
+            <form class="ask" id="ask" hidden>
+              <label>お名前<input id="askName" required autocomplete="off" placeholder="例：花子さん"></label>
+              <label>ご連絡先（電話またはメール）<input id="askContact" required autocomplete="off" placeholder="例：090-0000-0000"></label>
+              <label>ご希望の日<input id="askDate" type="date"></label>
+              <label>ひとこと（任意）<textarea id="askMemo" placeholder="駐車場があります、など"></textarea></label>
+              <button type="submit" class="cta" style="margin-top:4px">送信内容を確認する</button>
+            </form>
+            <div class="sent" id="sent" hidden>
+              <p>見本なので、実際には送られません。お店用に作るときは、連絡が届く形にできます。</p>
+              <pre id="sentText"></pre>
+              <button type="button" class="ghost" id="copyBtn">文面をコピー</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <div class="mbar" id="mbar">
+        <div><span class="lbl" id="mLbl">合計（税込）</span><span class="amt num" id="mAmt"></span></div>
+        <button type="button" id="mBtn">内訳を見る</button>
+      </div>
+    </div>
+    <p class="words"><b>ことば</b>　概算＝おおよその金額　／　お見積り＝作業の前にお伝えする金額のめやす</p>
+
+    <section class="cta-band">
+      <div><h2>この見積もりを、あなたのお店の料金表でお作りします</h2><p>ホームページに置いて、24時間お答え。</p></div>
+      <a class="button yellow" href="../../contact.html?from=estimate">相談する <span aria-hidden="true">→</span></a>
+    </section>
+    <footer>お店の見積もり見本（架空のお店）｜公開用の見本です</footer>
+  </main>
+
+  <script>
+
+const yen = n => Math.round(n).toLocaleString('ja-JP');
+
+const BIZ = {
+  clean: {
+    code: 'CL', label: 'ハウスクリーニング', name: 'そらいろハウスクリーニング', tag: 'エアコンと水まわりのおそうじ。さくら市とその周辺に伺います。',
+    prices: { aircon: 11000, aircon_auto: 8800, kitchen: 16500, hood: 14300, bath: 15400, toilet: 8800, washroom: 7700,
+      bath_coat: 3300, ac_coat: 1650, area_out: 1100, area_far: 2200, weekend: 2200, set_off: 10 },
+    priceLabels: { aircon: ['エアコン（壁掛け）', '円/台'], aircon_auto: ['お掃除機能付きの追加', '円/台'], kitchen: ['キッチン'], hood: ['レンジフード'],
+      bath: ['浴室'], toilet: ['トイレ'], washroom: ['洗面所'], bath_coat: ['浴室の防カビコート'], ac_coat: ['エアコンの抗菌コート', '円/台'],
+      area_out: ['出張費（となりの市町）'], area_far: ['出張費（それより遠い）'], weekend: ['土日祝の追加'], set_off: ['セット割（3か所以上）', '%'] },
+    fields: [
+      { type: 'count', id: 'aircon', label: 'エアコン（壁掛け）', unit: '台', min: 0, max: 6, def: 2, pk: 'aircon', per: '台' },
+      { type: 'count', id: 'auto', label: 'そのうち お掃除機能付き', unit: '台', min: 0, maxFrom: 'aircon', def: 1, pk: 'aircon_auto', per: '台',
+        hint: '分解に手間がかかるため、1台ごとに追加になります。' },
+      { type: 'checks', id: 'spots', label: '水まわり', def: ['bath'], options: [
+        { v: 'kitchen', l: 'キッチン', pk: 'kitchen' }, { v: 'hood', l: 'レンジフード', pk: 'hood' }, { v: 'bath', l: '浴室', pk: 'bath' },
+        { v: 'toilet', l: 'トイレ', pk: 'toilet' }, { v: 'washroom', l: '洗面所', pk: 'washroom' }],
+        hint: 'エアコンと合わせて3か所以上で、作業代がセット割になります。' },
+      { type: 'checks', id: 'opt', label: 'オプション', def: [], options: [
+        { v: 'bath_coat', l: '浴室の防カビコート', pk: 'bath_coat' }, { v: 'ac_coat', l: 'エアコンの抗菌コート', pk: 'ac_coat', per: '台' }] },
+      { type: 'choice', id: 'area', label: 'お住まいの地域', def: 'in', options: [
+        { v: 'in', l: 'さくら市内', sub: '出張費なし' }, { v: 'out', l: 'となりの市町', pk: 'area_out' }, { v: 'far', l: 'それより遠い', pk: 'area_far' }] },
+      { type: 'choice', id: 'day', label: 'ご希望の曜日', def: 'wd', options: [{ v: 'wd', l: '平日' }, { v: 'we', l: '土日祝', pk: 'weekend' }] }
+    ],
+    compute(s, p) {
+      const L = [], ac = s.aircon, au = Math.min(s.auto, ac);
+      if (ac) L.push({ label: 'エアコン（壁掛け）', sub: `${ac}台 × ¥${yen(p.aircon)}`, amount: ac * p.aircon });
+      if (au) L.push({ label: 'お掃除機能付きの追加', sub: `${au}台 × ¥${yen(p.aircon_auto)}`, amount: au * p.aircon_auto });
+      const names = { kitchen: 'キッチン', hood: 'レンジフード', bath: '浴室', toilet: 'トイレ', washroom: '洗面所' };
+      s.spots.forEach(v => L.push({ label: names[v], amount: p[v] }));
+      const work = L.reduce((a, l) => a + l.amount, 0), places = ac + s.spots.length;
+      if (places >= 3 && p.set_off > 0)
+        L.push({ label: 'セット割', sub: `${places}か所 → 作業代から${p.set_off}%引き`, amount: -Math.round(work * p.set_off / 100) });
+      if (s.opt.includes('bath_coat')) L.push({ label: '浴室の防カビコート', amount: p.bath_coat });
+      if (s.opt.includes('ac_coat') && ac) L.push({ label: 'エアコンの抗菌コート', sub: `${ac}台 × ¥${yen(p.ac_coat)}`, amount: ac * p.ac_coat });
+      if (s.area === 'out') L.push({ label: '出張費', sub: 'となりの市町', amount: p.area_out });
+      if (s.area === 'far') L.push({ label: '出張費', sub: 'さくら市から遠い地域', amount: p.area_far });
+      if (s.day === 'we') L.push({ label: '土日祝の追加', amount: p.weekend });
+      return { lines: L, note: '汚れがとても強い場合は、作業の前にご相談のうえ追加になることがあります。' };
+    }
+  },
+
+  paint: {
+    code: 'PT', label: '外壁塗装', name: 'みどり台塗装店', tag: '戸建ての外壁と屋根の塗りかえ。現地調査とお見積りは無料です。',
+    prices: { silicon: 2600, fluorine: 3800, inorganic: 4800, scaffold: 850, wash: 250, roof: 3200, seal: 1100 },
+    priceLabels: { silicon: ['シリコン塗料', '円/㎡'], fluorine: ['フッ素塗料', '円/㎡'], inorganic: ['無機塗料', '円/㎡'], scaffold: ['足場', '円/㎡'],
+      wash: ['高圧洗浄', '円/㎡'], roof: ['屋根の塗装', '円/㎡'], seal: ['目地の打ち替え', '円/m'] },
+    fields: [
+      { type: 'range', id: 'tsubo', label: '延床面積', unit: '坪', min: 20, max: 60, step: 1, def: 32,
+        hint: '2階建ての戸建ては30〜35坪くらいが多いです（1坪＝約3.3㎡）。' },
+      { type: 'choice', id: 'floors', label: '階数', def: '2', options: [
+        { v: '1', l: '平屋' }, { v: '2', l: '2階建て' }, { v: '3', l: '3階建て', sub: '足場代が上がります' }] },
+      { type: 'choice', id: 'grade', label: '塗料のグレード', def: 'silicon', options: [
+        { v: 'silicon', l: 'シリコン', sub: 'もち 10〜13年', pk: 'silicon', per: '㎡', base: true },
+        { v: 'fluorine', l: 'フッ素', sub: 'もち 15〜18年', pk: 'fluorine', per: '㎡', base: true },
+        { v: 'inorganic', l: '無機', sub: 'もち 18〜22年', pk: 'inorganic', per: '㎡', base: true }] },
+      { type: 'checks', id: 'extra', label: 'いっしょに頼む', def: ['roof'], options: [
+        { v: 'roof', l: '屋根の塗装', pk: 'roof', per: '㎡', base: true }, { v: 'seal', l: '目地（シーリング）の打ち替え', pk: 'seal', per: 'm', base: true }],
+        hint: '足場は一度で済むので、屋根もいっしょに塗ると割安になります。' }
+    ],
+    compute(s, p) {
+      const L = [], m2 = s.tsubo * 3.3, wall = Math.round(m2 * 1.2), fl = +s.floors;
+      const gname = { silicon: 'シリコン', fluorine: 'フッ素', inorganic: '無機' }[s.grade];
+      const k = fl === 3 ? 1.3 : 1;
+      L.push({ label: '足場', sub: `${wall}㎡ × ¥${yen(p.scaffold)}${k > 1 ? ' × 1.3（3階建て）' : ''}`, amount: wall * p.scaffold * k });
+      L.push({ label: '高圧洗浄', sub: `${wall}㎡ × ¥${yen(p.wash)}`, amount: wall * p.wash });
+      L.push({ label: `外壁塗装（${gname}・3回塗り）`, sub: `${wall}㎡ × ¥${yen(p[s.grade])}`, amount: wall * p[s.grade] });
+      if (s.extra.includes('roof')) {
+        const roof = Math.round(m2 / fl * 1.1);
+        L.push({ label: '屋根の塗装', sub: `約${roof}㎡ × ¥${yen(p.roof)}`, amount: roof * p.roof });
+      }
+      if (s.extra.includes('seal')) {
+        const len = Math.round(wall * 1.3);
+        L.push({ label: '目地の打ち替え', sub: `約${len}m × ¥${yen(p.seal)}`, amount: len * p.seal });
+      }
+      return { lines: L, margin: 0.1, round: 10000,
+        calc: `延床 ${s.tsubo}坪 × 3.3 × 1.2 ＝ 外壁 約${wall}㎡ として計算しています`,
+        note: '建物の形や傷み具合で前後します。正確な金額は、無料の現地調査のあとでお出しします。' };
+    }
+  },
+
+  photo: {
+    code: 'PH', label: '出張撮影', name: 'こもれび写真室', tag: '七五三や家族の記念日に、ご自宅や神社まで撮りに伺います。',
+    prices: { h1: 22000, h2: 33000, h3: 44000, newborn: 5500, person: 2200, all_data: 5500, album: 11000, km: 55, weekend: 3300 },
+    priceLabels: { h1: ['撮影 1時間'], h2: ['撮影 2時間'], h3: ['撮影 3時間'], newborn: ['ニューボーンの小道具'], person: ['5人目からの追加', '円/人'],
+      all_data: ['全データ'], album: ['アルバム（20ページ）'], km: ['出張費（15kmをこえた分）', '円/km'], weekend: ['土日祝の追加'] },
+    fields: [
+      { type: 'choice', id: 'scene', label: '撮影の内容', def: '753', options: [
+        { v: '753', l: '七五三' }, { v: 'family', l: '家族の記念日' }, { v: 'newborn', l: 'ニューボーン', pk: 'newborn', sub: '小道具つき' }] },
+      { type: 'choice', id: 'hours', label: '撮影時間', def: '1', options: [
+        { v: '1', l: '1時間', pk: 'h1', base: true }, { v: '2', l: '2時間', pk: 'h2', base: true }, { v: '3', l: '3時間', pk: 'h3', base: true }] },
+      { type: 'count', id: 'people', label: '写る人数', unit: '人', min: 1, max: 12, def: 4,
+        hint: '4人までは基本料金に含まれます。' },
+      { type: 'choice', id: 'data', label: 'お渡しする写真', def: '50', options: [
+        { v: '50', l: 'えらんだ50枚', sub: '基本料金に含む' }, { v: 'all', l: '全データ（約200枚）', pk: 'all_data' }] },
+      { type: 'checks', id: 'goods', label: '形に残す', def: [], options: [{ v: 'album', l: 'アルバム（20ページ）', pk: 'album' }] },
+      { type: 'range', id: 'km', label: '撮影場所までの距離', unit: 'km', min: 0, max: 60, step: 5, def: 20,
+        hint: '15kmまでは出張費なし。こえた分は1kmごとにかかります。' },
+      { type: 'choice', id: 'day', label: '撮影日', def: 'we', options: [{ v: 'wd', l: '平日' }, { v: 'we', l: '土日祝', pk: 'weekend' }] }
+    ],
+    compute(s, p) {
+      const L = [], sceneName = { '753': '七五三', family: '家族の記念日', newborn: 'ニューボーン' }[s.scene];
+      L.push({ label: `撮影（${sceneName}）`, sub: `${s.hours}時間`, amount: p['h' + s.hours] });
+      if (s.scene === 'newborn') L.push({ label: 'ニューボーンの小道具', amount: p.newborn });
+      if (s.people > 4) L.push({ label: '人数の追加', sub: `${s.people - 4}人 × ¥${yen(p.person)}`, amount: (s.people - 4) * p.person });
+      if (s.data === 'all') L.push({ label: '全データ', sub: '約200枚', amount: p.all_data });
+      if (s.goods.includes('album')) L.push({ label: 'アルバム（20ページ）', amount: p.album });
+      if (s.km > 15) L.push({ label: '出張費', sub: `${s.km - 15}km × ¥${yen(p.km)}`, amount: (s.km - 15) * p.km });
+      if (s.day === 'we') L.push({ label: '土日祝の追加', amount: p.weekend });
+      return { lines: L, note: '雨の日は、無料で日にちを変えられます。衣装や着付けは含まれません。' };
+    }
+  }
+};
+
+const ORDER = ['clean', 'paint', 'photo'];
+const state = {}, prices = {};
+ORDER.forEach(k => {
+  state[k] = {};
+  BIZ[k].fields.forEach(f => state[k][f.id] = Array.isArray(f.def) ? [...f.def] : f.def);
+  prices[k] = { ...BIZ[k].prices };
+});
+let cur = ORDER.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'clean';
+let lastResult = null;
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function priceTag(o) {
+  if (!o.pk) return o.sub ? `<small>${esc(o.sub)}</small>` : '';
+  const pr = `${o.base ? '' : '＋'}¥${yen(prices[cur][o.pk])}${o.per ? '/' + o.per : ''}`;
+  return `<small>${o.sub ? esc(o.sub) + '　' : ''}<span class="num">${pr}</span></small>`;
+}
+
+function maxOf(f) { return f.maxFrom ? state[cur][f.maxFrom] : f.max; }
+
+function renderTabs() {
+  $('tabs').innerHTML = ORDER.map(k =>
+    `<button type="button" role="tab" aria-selected="${k === cur}" data-biz="${k}">${BIZ[k].label}</button>`).join('');
+}
+
+function renderFields() {
+  const s = state[cur];
+  $('fields').innerHTML = BIZ[cur].fields.map(f => {
+    const id = `${cur}-${f.id}`;
+    const hint = f.hint ? `<p class="hint">${esc(f.hint)}</p>` : '';
+    if (f.type === 'count') {
+      const up = f.pk ? `<span class="unitprice num">¥${yen(prices[cur][f.pk])}/${f.per}</span>` : '';
+      return `<div class="field" role="group" aria-labelledby="${id}-l"><div class="lab"><span id="${id}-l">${esc(f.label)}</span>${up}</div>
+        <div class="stepper"><button type="button" data-step="-1" data-id="${f.id}" aria-label="${esc(f.label)}を減らす">−</button>
+        <output class="num" id="${id}">${s[f.id]}</output><span>${f.unit}</span>
+        <button type="button" data-step="1" data-id="${f.id}" aria-label="${esc(f.label)}を増やす">＋</button></div>${hint}</div>`;
+    }
+    if (f.type === 'range') {
+      return `<div class="field"><div class="lab"><label for="${id}">${esc(f.label)}</label></div>
+        <div class="range"><input type="range" id="${id}" data-id="${f.id}" min="${f.min}" max="${f.max}" step="${f.step}" value="${s[f.id]}">
+        <output class="num" id="${id}-o">${s[f.id]} ${f.unit}</output></div>${hint}</div>`;
+    }
+    const multi = f.type === 'checks';
+    const opts = f.options.map(o => {
+      const on = multi ? s[f.id].includes(o.v) : s[f.id] === o.v;
+      return `<label class="opt${multi ? ' check' : ''}"><input type="${multi ? 'checkbox' : 'radio'}" name="${id}" id="${id}-${o.v}" data-id="${f.id}" value="${o.v}"${on ? ' checked' : ''}>
+        <span>${esc(o.l)}${priceTag(o)}</span></label>`;
+    }).join('');
+    return `<fieldset class="field"><legend>${esc(f.label)}</legend><div class="opts">${opts}</div>${hint}</fieldset>`;
+  }).join('');
+  syncSteppers();
+}
+
+function syncSteppers() {
+  BIZ[cur].fields.filter(f => f.type === 'count').forEach(f => {
+    const s = state[cur], max = maxOf(f);
+    if (s[f.id] > max) s[f.id] = max;
+    $(`${cur}-${f.id}`).textContent = s[f.id];
+    const [minus, plus] = document.querySelectorAll(`[data-id="${f.id}"][data-step]`);
+    minus.disabled = s[f.id] <= f.min;
+    plus.disabled = s[f.id] >= max;
+  });
+}
+
+function renderPrices() {
+  const p = prices[cur], labels = BIZ[cur].priceLabels;
+  $('prices').innerHTML = Object.keys(labels).map(k => {
+    const [l, u = '円'] = labels[k];
+    return `<label for="p-${cur}-${k}"><span>${esc(l)}</span><span class="in"><input type="number" inputmode="numeric" min="0" step="${u === '%' ? 1 : 10}" id="p-${cur}-${k}" data-pk="${k}" value="${p[k]}">${u}</span></label>`;
+  }).join('');
+}
+
+function today(offset = 0) {
+  const d = new Date(); d.setDate(d.getDate() + offset);
+  return d;
+}
+function jpDate(d) { return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`; }
+
+function renderDoc() {
+  const biz = BIZ[cur], r = biz.compute(state[cur], prices[cur]);
+  const total = r.lines.reduce((a, l) => a + l.amount, 0);
+  let amtText, mText;
+  if (r.margin) {
+    const unit = r.round || 1;
+    const lo = Math.floor(total * (1 - r.margin) / unit) * unit, hi = Math.ceil(total * (1 + r.margin) / unit) * unit;
+    amtText = `¥${yen(lo)} 〜 ${yen(hi)}`;
+    mText = `${(lo / 10000).toFixed(0)}万〜${(hi / 10000).toFixed(0)}万円`;
+    $('totalLbl').textContent = '概算（税込）';
+    $('totalTax').textContent = `計算上の金額 ¥${yen(total)} の前後10%を目安としてお出ししています`;
+  } else {
+    amtText = `¥${yen(total)}`;
+    mText = amtText;
+    $('totalLbl').textContent = '合計（税込）';
+    $('totalTax').textContent = `うち消費税（10%）¥${yen(total - Math.round(total / 1.1))}`;
+  }
+  $('totalAmt').textContent = amtText;
+  $('mAmt').textContent = mText;
+  $('mLbl').textContent = r.margin ? '概算（税込）' : '合計（税込）';
+  $('calc').hidden = !r.calc;
+  $('calc').textContent = r.calc || '';
+  $('lines').innerHTML = r.lines.length ? r.lines.map(l =>
+    `<tr><td>${esc(l.label)}${l.sub ? `<small class="num">${esc(l.sub)}</small>` : ''}</td>
+     <td class="num${l.amount < 0 ? ' minus' : ''}">${l.amount < 0 ? '−' : ''}¥${yen(Math.abs(l.amount))}</td></tr>`).join('')
+    : '<tr class="empty"><td colspan="2">項目を選ぶと、ここに内訳が出ます</td></tr>';
+  $('note').textContent = r.note || '';
+  lastResult = { r, total, amtText };
+  const box = $('totalAmt'); box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+}
+
+function renderShop() {
+  const biz = BIZ[cur];
+  $('app').dataset.biz = cur;
+  $('kind').textContent = biz.label;
+  $('shopName').textContent = biz.name;
+  $('shopTag').textContent = biz.tag;
+  $('docFrom').textContent = biz.name;
+  const d = today();
+  $('docNo').textContent = `${biz.code}-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  $('docDate').textContent = jpDate(d);
+  $('docLimit').textContent = jpDate(today(30));
+  $('ask').hidden = true; $('sent').hidden = true; $('askBtn').hidden = false;
+}
+
+function renderAll() { renderTabs(); renderShop(); renderFields(); renderPrices(); renderDoc(); }
+
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-biz]'); if (!b) return;
+  cur = b.dataset.biz;
+  try { history.replaceState(null, '', '#' + cur); } catch (_) {}
+  renderAll();
+  document.querySelector(`#tabs [data-biz="${cur}"]`).focus();
+});
+$('tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const i = ORDER.indexOf(cur), n = ORDER[(i + (e.key === 'ArrowRight' ? 1 : ORDER.length - 1)) % ORDER.length];
+  document.querySelector(`#tabs [data-biz="${n}"]`).click();
+});
+
+$('fields').addEventListener('click', e => {
+  const b = e.target.closest('[data-step]'); if (!b) return;
+  const f = BIZ[cur].fields.find(x => x.id === b.dataset.id), s = state[cur];
+  s[f.id] = Math.max(f.min, Math.min(maxOf(f), s[f.id] + +b.dataset.step));
+  syncSteppers(); renderDoc();
+});
+$('fields').addEventListener('input', e => {
+  const t = e.target, id = t.dataset.id; if (!id) return;
+  const f = BIZ[cur].fields.find(x => x.id === id), s = state[cur];
+  if (f.type === 'range') { s[id] = +t.value; $(`${cur}-${id}-o`).textContent = `${t.value} ${f.unit}`; }
+  else if (f.type === 'checks') s[id] = [...document.querySelectorAll(`input[name="${cur}-${id}"]:checked`)].map(x => x.value);
+  else s[id] = t.value;
+  renderDoc();
+});
+
+$('prices').addEventListener('input', e => {
+  const k = e.target.dataset.pk; if (!k) return;
+  const v = Math.max(0, Math.round(+e.target.value || 0));
+  prices[cur][k] = v;
+  renderFields(); renderDoc();
+});
+$('resetPrices').addEventListener('click', () => { prices[cur] = { ...BIZ[cur].prices }; renderPrices(); renderFields(); renderDoc(); });
+
+$('askBtn').addEventListener('click', () => { $('ask').hidden = false; $('askBtn').hidden = true; $('askName').focus(); });
+$('ask').addEventListener('submit', e => {
+  e.preventDefault();
+  const { r, amtText } = lastResult, biz = BIZ[cur];
+  const date = $('askDate').value ? jpDate(new Date($('askDate').value + 'T00:00')) : '未定';
+  const lines = r.lines.map(l => `・${l.label}${l.sub ? `（${l.sub}）` : ''}　${l.amount < 0 ? '−' : ''}¥${yen(Math.abs(l.amount))}`).join('\n');
+  $('sentText').textContent =
+`【${biz.name}】見積もりからのご相談
+
+お名前：${$('askName').value}
+ご連絡先：${$('askContact').value}
+ご希望の日：${date}
+ひとこと：${$('askMemo').value || 'なし'}
+
+― 選んだ内容 ―
+${lines}
+
+${r.margin ? '概算' : '合計'}（税込）：${amtText}`;
+  $('sent').hidden = false;
+  $('sent').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+});
+$('copyBtn').addEventListener('click', () => {
+  const t = $('sentText').textContent, btn = $('copyBtn');
+  const selectIt = () => { const r = document.createRange(); r.selectNodeContents($('sentText')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); btn.textContent = '選択しました。コピーしてください'; };
+  try { navigator.clipboard.writeText(t).then(() => btn.textContent = 'コピーしました', selectIt); } catch (_) { selectIt(); }
+});
+
+$('mBtn').addEventListener('click', () => $('doc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([en]) => { $('mbar').hidden = en.isIntersecting; }, { threshold: 0.15 }).observe($('doc'));
+}
+
+renderAll();
+
+    document.querySelectorAll(".worry-card").forEach((card) => {
+      const flip = () => card.classList.toggle("is-flipped");
+      card.addEventListener("click", flip);
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          flip();
+        }
+      });
+    });
+  </script>
+<style>body.app-only{padding:10px 0 30px} body.app-only .app-hidden{display:block!important}</style>
+<script>(function(){var el=document.querySelector(".app-shell");if(!el)return;document.body.classList.add('app-only');var n=el;while(n&&n!==document.body){var p=n.parentElement;Array.prototype.forEach.call(p.children,function(s){if(s===n)return;if(/^(SCRIPT|STYLE|TEMPLATE|DIALOG|LINK)$/.test(s.tagName))return;if(getComputedStyle(s).position==='fixed')return;s.style.display='none';});p.style.paddingTop='0';p.style.marginTop='0';n=p;}window.scrollTo(0,0);})();</script>
+</body>
+</html>
+

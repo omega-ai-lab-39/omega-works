@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="何歳から積み立てるか、毎月いくら入れるかをプランでくらべるNISA積立計算の見本です。">
+  <title>つみたて計算の見本｜何歳から始めると、いくらになる？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Kiwi+Maru:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --coral: #E2805A;
+      --coral-deep: #C9673F;
+      --cream: #F3EEE7;
+      --yellow: #F3E27C;
+      --brown: #4A3B32;
+      --muted: #806f63;
+      --white: #fffdf9;
+      --line: #eadfd4;
+      --sage: #9bb58a;
+      --soft-coral: #fff8f1;
+      --soft-pink: #f5dccb;
+      --shadow: 0 12px 30px rgba(91, 62, 44, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--brown);
+      font-family: "Kiwi Maru", serif;
+      font-weight: 400;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .52; }
+    a { color: inherit; }
+    .page { overflow: hidden; }
+    .container { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .notice {
+      padding: 10px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      background: var(--cream);
+    }
+    .hero {
+      margin: 10px auto 0;
+      padding: clamp(28px, 5vw, 58px);
+      background: var(--soft-coral);
+      border: 1px solid var(--soft-pink);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 26px;
+    }
+    .eyebrow { margin: 0 0 12px; color: var(--coral-deep); font-size: 14px; }
+    .hero h1 {
+      margin: 0;
+      color: var(--brown);
+      font-size: clamp(26px, 3.2vw, 42px); white-space: nowrap;
+      line-height: 1.35;
+      font-weight: 500;
+      letter-spacing: .02em;
+    }
+    .hero-copy { margin: 16px 0 24px; font-size: 16px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 9px 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(74, 59, 50, .13); }
+    .button.dark { color: var(--white); background: var(--brown); }
+    .button.yellow { color: var(--brown); background: var(--yellow); }
+    .hero-art { width: 100%; height: auto; display: block; border-radius: 22px; }
+
+    .section { padding: 72px 0 0; }
+    .section-title { margin: 0 0 12px; font-size: clamp(22px, 3vw, 30px); line-height: 1.5; font-weight: 500; }
+    .section-lead { margin: 0; color: var(--muted); font-size: 14px; }
+    .guide-card {
+      padding: 26px 30px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .guide-label, .word-label, .worry-label {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 3px 11px;
+      color: var(--coral-deep);
+      background: #fff1e7;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .guide-card h2 { margin: 0 0 10px; font-size: 20px; font-weight: 500; line-height: 1.6; }
+    .guide-card p { margin: 0; font-size: 14px; }
+    .worry-heading { margin-bottom: 22px; }
+    .worry-heading .section-title { margin-bottom: 4px; }
+    .worry-scroller { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .worry-card { min-width: 0; height: 220px; perspective: 1000px; }
+    .worry-card-inner { position: relative; width: 100%; height: 100%; transition: transform .65s ease; transform-style: preserve-3d; }
+    .worry-card.is-flipped .worry-card-inner { transform: rotateY(180deg); }
+    .worry-face {
+      position: absolute;
+      inset: 0;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      backface-visibility: hidden;
+      border: 1px solid var(--soft-pink);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      background: var(--soft-coral);
+    }
+    .worry-face.back { color: var(--brown); background: #fffef9; transform: rotateY(180deg); }
+    .worry-face p { margin: 0; font-size: 18px; line-height: 1.65; }
+    .worry-face.back p { color: var(--coral-deep); }
+    .worry-label { margin: 0 0 10px; align-self: flex-start; }
+    .worry-face.back .worry-label { color: #637b55; background: #ecf3e8; }
+    .click { margin-top: auto; align-self: flex-end; color: var(--coral-deep); font-family: Caveat, cursive; font-size: 24px; line-height: 1; }
+    .back-note { margin-top: auto !important; color: var(--muted) !important; font-size: 12px !important; text-align: right; }
+    .mobile-hint { display: none; margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+
+    .try-heading { display: flex; align-items: end; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
+    .try-heading .script { margin: 0; color: var(--coral-deep); font-family: Caveat, cursive; font-size: 34px; line-height: 1; }
+    .try-heading .marker { position: relative; display: inline-block; margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 500; line-height: 1.4; z-index: 0; }
+    .try-heading .marker::after { content: ""; position: absolute; left: -5px; right: -5px; bottom: 2px; height: 10px; background: var(--yellow); border-radius: 3px; z-index: -1; transform: rotate(-1deg); }
+    .try-heading p { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 14px; }
+
+    .app-card { padding: clamp(18px, 3vw, 30px); background: var(--white); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); }
+    .app-card h2 { margin: 0 0 6px; font-size: 23px; font-weight: 500; }
+    .app-card .app-lead { margin: 0 0 22px; color: var(--muted); font-size: 13px; }
+    .settings {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+      padding: 18px;
+      background: var(--soft-coral);
+      border-radius: 18px;
+    }
+    .field label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 12px; }
+    input[type="number"], input[type="text"] { width: 100%; min-height: 42px; padding: 8px 10px; color: var(--brown); background: var(--white); border: 1px solid var(--line); border-radius: 10px; }
+    input:focus { outline: 2px solid var(--yellow); outline-offset: 1px; }
+    .app-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+    .small-button { min-height: 38px; padding: 6px 13px; color: var(--brown); background: #fffaf5; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+    .small-button:hover { border-color: var(--coral); }
+    .plan { margin: 0 0 14px; padding: 16px; background: #fcfaf6; border: 1px solid var(--line); border-radius: 17px; }
+    .plan-head { display: grid; grid-template-columns: 14px minmax(0, 1fr) 115px 150px auto auto; gap: 10px; align-items: end; margin-bottom: 13px; }
+    .plan-dot { width: 12px; height: 12px; margin-bottom: 14px; border-radius: 50%; }
+    .plan-head .name-input { min-width: 0; }
+    .plan-head .name-input label { display: none; }
+    .plan-head .name-input input { min-height: 40px; }
+    .money-field { position: relative; }
+    .money-field input { padding-right: 32px; text-align: right; font-variant-numeric: tabular-nums; }
+    .money-field .unit { position: absolute; left: 10px; top: 50%; color: var(--muted); font-size: 12px; pointer-events: none; transform: translateY(-50%); }
+    .spin { position: absolute; top: 1px; right: 1px; bottom: 1px; width: 24px; display: flex; flex-direction: column; overflow: hidden; border-left: 1px solid var(--line); border-radius: 0 9px 9px 0; }
+    .spin button { flex: 1; padding: 0; color: var(--muted); background: var(--white); border: 0; font-size: 8px; line-height: 1; }
+    .spin button + button { border-top: 1px solid var(--line); }
+    .phase { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(140px, 2fr) 42px; gap: 9px; align-items: end; margin-bottom: 11px; }
+    .phase .note { grid-column: 1 / -1; margin: -2px 0 0; color: var(--muted); font-size: 11px; }
+    .plan-head .small-button, .phase .small-button { min-height: 40px; padding: 6px 10px; }
+    .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0; }
+    .result-card { padding: 16px; background: #fffefb; border: 1px solid var(--line); border-top: 4px solid var(--color); border-radius: 16px; }
+    .result-name { margin-bottom: 2px; color: var(--color); font-size: 13px; }
+    .result-sub { color: var(--muted); font-size: 12px; }
+    .result-big { margin: 3px 0 10px; font-size: 26px; line-height: 1.3; }
+    .kv { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; color: var(--muted); font-size: 12px; }
+    .kv b { color: var(--brown); font-weight: 500; }
+    .warn { margin: 12px 0; padding: 12px 14px; color: #8b553e; background: #fff1e7; border: 1px solid #e8b89d; border-radius: 14px; font-size: 12px; }
+    .warn ul { margin: 6px 0 0; padding-left: 18px; }
+    .chart-box, .table-box { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .chart-box h3, .table-box h3 { margin: 0 0 10px; font-size: 19px; font-weight: 500; }
+    canvas { width: 100%; height: 360px; display: block; touch-action: none; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 12px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .app-footnote { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+    .table-wrap { overflow-x: auto; max-height: 470px; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 7px 9px; white-space: nowrap; text-align: right; border-bottom: 1px solid var(--line); }
+    th { position: sticky; top: 0; z-index: 1; color: var(--brown); background: #f8f0e8; font-weight: 500; }
+    thead tr:nth-child(2) th { top: 32px; }
+    td:first-child, th:first-child { position: sticky; left: 0; z-index: 2; text-align: left; background: var(--white); }
+    thead th:first-child { z-index: 3; background: #f8f0e8; }
+    tbody tr:hover td { background: #fff8f1; }
+    .sub { color: var(--muted); font-size: 11px; }
+    .words { margin: 22px 0 0; padding: 18px 20px; background: #fff8f1; border-radius: 16px; font-size: 13px; }
+    .words p { margin: 8px 0 0; }
+    .caution { margin: 10px 2px 0; color: var(--muted); font-size: 11px; }
+    .cta { margin: 72px auto 0; padding: 32px clamp(22px, 5vw, 54px); color: var(--white); background: var(--brown); border-radius: 24px 24px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .cta h2 { margin: 0 0 5px; color: var(--white); font-size: clamp(20px, 3vw, 28px); font-weight: 500; }
+    .cta p { margin: 0; color: #f5e7dc; font-size: 13px; }
+    footer { padding: 24px 16px 38px; color: var(--muted); text-align: center; font-size: 12px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } .worry-card-inner { transition: none; } }
+    @media (max-width: 900px) { .worry-scroller { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plan-head { grid-template-columns: 14px minmax(0, 1fr) 105px 135px auto auto; } }
+    @media (max-width: 640px) {
+      .container { width: min(100% - 24px, 560px); }
+      .notice { padding: 9px 12px; text-align: left; font-size: 11px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 25px 20px 18px; border-radius: 22px; }
+      .hero h1 { font-size: 27px; white-space: normal; }
+      .hero-copy { margin: 12px 0 18px; font-size: 14px; }
+      .hero-art { order: 2; border-radius: 16px; }
+      .section { padding-top: 52px; }
+      .guide-card { padding: 21px 18px; }
+      .guide-card h2 { font-size: 18px; }
+      .worry-scroller { display: flex; overflow-x: auto; gap: 12px; margin-right: -12px; padding: 2px 12px 12px 0; scroll-snap-type: x mandatory; }
+      .worry-card { flex: 0 0 82%; height: 230px; scroll-snap-align: start; }
+      .worry-face { padding: 20px 18px; }
+      .worry-face p { font-size: 17px; }
+      .mobile-hint { display: block; }
+      .try-heading { gap: 10px; }
+      .try-heading .script { font-size: 29px; }
+      .try-heading p { font-size: 13px; }
+      .app-card { padding: 18px 12px; border-radius: 18px; }
+      .app-card h2 { font-size: 21px; }
+      .settings { gap: 9px; padding: 13px 11px; }
+      input[type="number"], input[type="text"] { min-height: 44px; font-size: 16px; }
+      .plan { padding: 12px 10px; }
+      .plan-head { grid-template-columns: 14px minmax(0, 1fr); gap: 9px; }
+      .plan-head .name-input { grid-column: 2; }
+      .plan-head .f-rate { grid-column: 1 / 2; }
+      .plan-head .f-initial { grid-column: 2; }
+      .plan-head .small-button { min-height: 40px; }
+      .phase { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 42px; gap: 8px; }
+      .phase > div:nth-child(3) { grid-column: 1 / 3; }
+      .phase > .small-button { grid-column: 3; grid-row: 2; }
+      .phase .note { grid-column: 1 / -1; }
+      .app-actions .small-button { flex: 1 1 100%; min-height: 42px; }
+      .results { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .result-card { padding: 11px 8px; min-width: 0; }
+      .result-name { font-size: 11px; overflow-wrap: anywhere; }
+      .result-sub, .kv { font-size: 10px; }
+      .result-big { font-size: 19px; overflow-wrap: anywhere; }
+      .kv { display: block; line-height: 1.45; }
+      .kv b { display: block; }
+      canvas { height: 300px; }
+      th, td { padding: 6px 7px; font-size: 11px; }
+      thead tr:nth-child(2) th { top: 29px; }
+      .cta { align-items: flex-start; flex-direction: column; margin-top: 52px; border-radius: 18px 18px 0 0; }
+      .cta .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<style>.omega-back{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0 16px;padding:8px 18px;border-radius:999px;background:#fff;border:1.5px solid #E2805A;color:#C9673F;font:15px/1.2 "Kiwi Maru",sans-serif;text-decoration:none;position:relative;z-index:30}.omega-back:hover{background:#E2805A;color:#fff}</style>
+<a class="omega-back" href="../../works.html" onclick="if(document.referrer&&document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false;}">← 一覧にもどる</a>
+
+  <div class="page">
+    <div class="notice">※見本です。計算は仮の年利で出した目安で、将来の金額を約束するものではありません。データはこの端末にだけ保存されます</div>
+    <main class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">つみたて計算の見本</p>
+          <h1 id="hero-title">何歳から始めると、<br>いくらになる？</h1>
+          <p class="hero-copy">いくつかのプランを並べて、グラフでくらべる。</p>
+          <a class="button dark" href="#try">くらべてみる</a>
+        </div>
+        <img class="hero-art" src="img/hero.webp?v=2" alt="お父さんと高校生の娘がノートパソコンのグラフを見ている、リビングのイラスト">
+      </section>
+
+      <section class="section" aria-labelledby="guide-title">
+        <div class="guide-card">
+          <span class="guide-label">この計算の見かた</span>
+          <h2 id="guide-title">毎月の積立額と年利、積み立てる年齢を入れると、増え方をグラフで見られます</h2>
+          <p>プランをいくつか並べて、「早く始めた場合」「あとから始めた場合」などをくらべられます。</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="worry-title">
+        <div class="worry-heading">
+          <h2 class="section-title" id="worry-title">こんなお困りごと、ありませんか？</h2>
+          <p class="section-lead">カードを押すと解決策が出ます</p>
+        </div>
+        <div class="worry-scroller">
+          <article class="worry-card"><div class="worry-card-inner"><div class="worry-face"><span class="worry-label">お困りごと</span><p>何歳から積み立てると、いくらになるのか想像しにくい</p><span class="click">Click!</span></div><div class="worry-face back"><span class="worry-label">解決</span><p>年齢と金額を入れるだけで、増え方をグラフで見られます</p><p class="back-note">もう一度押すともどる</p></div></div></article>
+          <article class="worry-card"><div class="worry-card-inner"><div class="worry-face"><span class="worry-label">お困りごと</span><p>若い人にお金の話をしても、なかなか実感してもらえない</p><span class="click">Click!</span></div><div class="worry-face back"><span class="worry-label">解決</span><p>「20歳から」と「30歳から」を並べて、ちがいがひと目で分かります</p><p class="back-note">もう一度押すともどる</p></div></div></article>
+          <article class="worry-card"><div class="worry-card-inner"><div class="worry-face"><span class="worry-label">お困りごと</span><p>月1万円と3万円で、どれくらいちがうのか分からない</p><span class="click">Click!</span></div><div class="worry-face back"><span class="worry-label">解決</span><p>プランを複製して金額だけ変えれば、すぐにくらべられます</p><p class="back-note">もう一度押すともどる</p></div></div></article>
+          <article class="worry-card"><div class="worry-card-inner"><div class="worry-face"><span class="worry-label">お困りごと</span><p>途中で積立額を変えたときの計算が、ややこしい</p><span class="click">Click!</span></div><div class="worry-face back"><span class="worry-label">解決</span><p>「この年齢からはこの金額」と区切って入れられます</p><p class="back-note">もう一度押すともどる</p></div></div></article>
+          <article class="worry-card"><div class="worry-card-inner"><div class="worry-face"><span class="worry-label">お困りごと</span><p>表計算ソフトで作ろうとしたら、式がむずかしかった</p><span class="click">Click!</span></div><div class="worry-face back"><span class="worry-label">解決</span><p>入れるところは数か所だけ。計算はおまかせです</p><p class="back-note">もう一度押すともどる</p></div></div></article>
+          <article class="worry-card"><div class="worry-card-inner"><div class="worry-face"><span class="worry-label">お困りごと</span><p>計算したプランを、あとで見返したい</p><span class="click">Click!</span></div><div class="worry-face back"><span class="worry-label">解決</span><p>入れた内容はこの端末に残るので、続きからくらべられます</p><p class="back-note">もう一度押すともどる</p></div></div></article>
+        </div>
+        <p class="mobile-hint">横にすべらせると、次のカードが見られます →</p>
+      </section>
+
+      <section class="section" id="try" aria-labelledby="try-title">
+        <div class="try-heading">
+          <p class="script">let's try!</p>
+          <h2 class="marker" id="try-title">まずはお試し！</h2>
+          <p>ここから下は、実際にさわれる見本です。積立額や年齢を変えたり、プランを足したりしてみてください。</p>
+        </div>
+
+        <div class="app-card">
+          <h2>お金の増え方くらべ</h2>
+          <p class="app-lead">「何歳から何歳まで、毎月いくら積み立てるか」をプランで作って、増え方を重ねて見られます。</p>
+          <div class="settings">
+            <div class="field"><label for="endAge">何歳まで見るか</label><input type="number" id="endAge" value="50" min="1" max="120" step="1"></div>
+            <div class="field"><label for="curAge">今の年齢（入れなくても可）</label><input type="number" id="curAge" value="" min="0" max="120" step="1" placeholder="未設定"></div>
+          </div>
+          <div id="plans"></div>
+          <div class="app-actions"><button class="small-button" id="addPlan" type="button">＋ プランを追加</button><button class="small-button" id="resetAll" type="button">最初の見本にもどす</button></div>
+          <div id="warnings"></div>
+          <div class="results" id="results"></div>
+          <div class="chart-box">
+            <h3>お金の増え方くらべ</h3>
+            <canvas id="chart" aria-label="プランごとのお金の増え方グラフ"></canvas>
+            <div class="legend" id="legend"></div>
+            <p class="app-footnote">実線＝評価額（元本＋運用益）／点線＝投資元本の累計。グラフ上をなぞると各年齢の金額が出ます。</p>
+          </div>
+          <div class="table-box">
+            <h3>年ごとの金額</h3>
+            <div class="table-wrap"><table id="table"></table></div>
+            <p class="app-footnote">計算方法：毎月の積立を月初に入れ、年利を月ごとに複利で運用したものとして計算しています。税金・手数料・為替は考慮していません。実際の運用成果を保証するものではありません。</p>
+          </div>
+        </div>
+
+        <div class="words"><span class="word-label">ことば</span><p><b>NISA</b>＝もうけに税金がかからない、国の積立のしくみ　／　<b>年利</b>＝1年でどれくらい増えるかの割合（ここでは仮の数字）　／　<b>積立</b>＝毎月決まった金額を入れていくこと</p></div>
+        <p class="caution">※投資の結果は年によって増えたり減ったりします。この計算は目安で、特定の商品をすすめるものではありません</p>
+      </section>
+    </main>
+
+    <section class="container cta">
+      <div><h2>こんな計算ツールを、お仕事に合わせてお作りします</h2><p>ローン・保険・料金プランのくらべにも。</p></div>
+      <a class="button yellow" href="../../contact.html?from=nisa">相談する →</a>
+    </section>
+    <footer>つみたて計算の見本｜公開用の見本です</footer>
+  </div>
+
+  <script>
+    "use strict";
+    const COLORS = ["#E2805A", "#C9673F", "#9BB58A", "#D7B73C", "#8C6B5A", "#6E9B8A"];
+    const YEN_ANNUAL_LIMIT = 3600000;
+    const YEN_LIFETIME_LIMIT = 18000000;
+    const STORE_KEY = "omegaNisaDemo";
+
+    function defaultState() {
+      return { endAge: 50, curAge: "", plans: [
+        { name: "プランA：20〜30歳に積立", rate: 5, initial: 0, phases: [{ from: 20, to: 30, monthly: 30000 }] },
+        { name: "プランB：30〜40歳に積立", rate: 5, initial: 0, phases: [{ from: 30, to: 40, monthly: 30000 }] }
+      ] };
+    }
+    function load() { try { const raw = localStorage.getItem(STORE_KEY); if (!raw) return null; const saved = JSON.parse(raw); return saved && Array.isArray(saved.plans) && saved.plans.length ? saved : null; } catch (e) { return null; } }
+    let state = load() || defaultState();
+    function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+    const num = (value) => { const n = Number(value); return Number.isFinite(n) ? n : 0; };
+    const $ = (id) => document.getElementById(id);
+    const plansEl = $("plans");
+    const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[char]));
+    function fmtYen(value) { const n = Math.round(value); if (Math.abs(n) < 10000) return n.toLocaleString("ja-JP") + "円"; const oku = Math.floor(Math.abs(n) / 100000000); const man = Math.floor((Math.abs(n) % 100000000) / 10000); const sign = n < 0 ? "−" : ""; if (oku > 0) return sign + oku + "億" + (man ? man.toLocaleString("ja-JP") + "万" : "") + "円"; return sign + man.toLocaleString("ja-JP") + "万円"; }
+    function fmtMan(value) { return Math.round(value / 10000).toLocaleString("ja-JP"); }
+    function globalStartAge() { let start = Infinity; state.plans.forEach((plan) => plan.phases.forEach((phase) => { start = Math.min(start, num(phase.from)); })); return Number.isFinite(start) ? Math.floor(start) : 0; }
+    function monthlyAt(plan, age) { let monthly = 0; plan.phases.forEach((phase) => { if (age >= num(phase.from) && age < num(phase.to)) monthly += num(phase.monthly); }); return monthly; }
+    function simulate(plan, startAge, endAge) { const rate = num(plan.rate) / 100; const monthlyRate = Math.pow(1 + rate, 1 / 12) - 1; let balance = num(plan.initial); let principal = num(plan.initial); const ages = [startAge]; const values = [balance]; const principals = [principal]; const annual = []; for (let age = startAge; age < endAge; age++) { const monthly = monthlyAt(plan, age); for (let month = 0; month < 12; month++) { balance += monthly; principal += monthly; balance *= 1 + monthlyRate; } annual.push({ age, amount: monthly * 12 }); ages.push(age + 1); values.push(balance); principals.push(principal); } return { ages, values, principals, annual, final: balance, finalPrincipal: principal, gain: balance - principal }; }
+    function computeAll() { const endAge = Math.max(1, Math.floor(num(state.endAge))); const startAge = Math.min(globalStartAge(), endAge); return { startAge, endAge, sims: state.plans.map((plan) => simulate(plan, startAge, endAge)) }; }
+    function checkLimits(plan, sim) { const messages = []; const over = sim.annual.filter((item) => item.amount > YEN_ANNUAL_LIMIT); if (over.length) { const item = over[0]; messages.push(`${item.age}歳の年間投資額が ${fmtYen(item.amount)} で、NISAの年間投資枠 360万円を ${fmtYen(item.amount - YEN_ANNUAL_LIMIT)} 超えています（${over.length}年分が超過）。`); } let total = num(plan.initial); let hitAge = null; for (const item of sim.annual) { total += item.amount; if (total > YEN_LIFETIME_LIMIT) { hitAge = item.age; break; } } if (hitAge !== null) messages.push(`${hitAge}歳の時点で投資元本の累計が生涯投資枠 1,800万円に到達します（最終的な元本 ${fmtYen(sim.finalPrincipal)}）。枠を超えた分は課税口座での運用になり、運用益に約20.315%の税金がかかります。`); return messages; }
+    function moneyField(options) { const phase = options.p === undefined ? "" : ` data-p="${options.p}"`; return `<div class="money-field"><input type="text" class="money" inputmode="numeric" autocomplete="off" data-f="${options.f}"${phase} data-step="${options.step}" value="${num(options.value).toLocaleString("ja-JP")}"><span class="unit">円</span><span class="spin"><button type="button" data-act="step" data-dir="1" aria-label="増やす">▲</button><button type="button" data-act="step" data-dir="-1" aria-label="減らす">▼</button></span></div>`; }
+    function formatMoneyInput(input) { const raw = input.value; const caret = input.selectionStart === null ? raw.length : input.selectionStart; const digitsBefore = raw.slice(0, caret).replace(/\D/g, "").length; const digits = raw.replace(/\D/g, "").replace(/^0+(?=\d)/, ""); const formatted = digits === "" ? "" : Number(digits).toLocaleString("ja-JP"); input.value = formatted; let count = 0; let position = digitsBefore === 0 ? 0 : formatted.length; for (let i = 0; i < formatted.length && digitsBefore > 0; i++) { if (/\d/.test(formatted[i])) count++; if (count === digitsBefore) { position = i + 1; break; } } try { input.setSelectionRange(position, position); } catch (e) {} }
+    function renderPlans() {
+      plansEl.innerHTML = "";
+      state.plans.forEach((plan, planIndex) => {
+        const color = COLORS[planIndex % COLORS.length];
+        const box = document.createElement("div"); box.className = "plan";
+        const head = document.createElement("div"); head.className = "plan-head";
+        head.innerHTML = `<span class="plan-dot" style="background:${color}"></span><div class="name-input"><label>プランの名前</label><input type="text" data-f="name" value="${esc(plan.name)}" placeholder="プランの名前"></div><div class="f-rate"><label>年利（%）</label><input type="number" data-f="rate" value="${plan.rate}" step="0.1" min="-50" max="50"></div><div class="f-initial"><label>最初にまとめて入れるお金</label>${moneyField({ f: "initial", value: plan.initial, step: 10000 })}</div><button class="small-button" type="button" data-act="dup">複製</button><button class="small-button" type="button" data-act="del" ${state.plans.length <= 1 ? "disabled" : ""}>削除</button>`;
+        box.appendChild(head);
+        plan.phases.forEach((phase, phaseIndex) => { const months = Math.max(0, (num(phase.to) - num(phase.from)) * 12); const total = months * num(phase.monthly); const row = document.createElement("div"); row.className = "phase"; row.innerHTML = `<div><label>開始年齢</label><input type="number" data-p="${phaseIndex}" data-f="from" value="${phase.from}" min="0" max="120"></div><div><label>終了年齢</label><input type="number" data-p="${phaseIndex}" data-f="to" value="${phase.to}" min="0" max="120"></div><div><label>毎月の積立額</label>${moneyField({ f: "monthly", p: phaseIndex, value: phase.monthly, step: 5000 })}</div><button class="small-button" type="button" data-act="delphase" data-p="${phaseIndex}" ${plan.phases.length <= 1 ? "disabled" : ""}>−</button><p class="note">${phase.from}歳〜${phase.to}歳の直前まで＝${months}ヶ月／この期間の投資元本 ${fmtYen(total)}${months <= 0 ? "　※期間が0以下です" : ""}</p>`; box.appendChild(row); });
+        const add = document.createElement("button"); add.className = "small-button"; add.type = "button"; add.dataset.act = "addphase"; add.textContent = "＋ 期間を追加"; box.appendChild(add);
+        box.addEventListener("input", (event) => { const target = event.target; if (!target.dataset.f) return; let value; if (target.classList.contains("money")) { formatMoneyInput(target); value = num(target.value.replace(/,/g, "")); } else value = target.type === "number" ? num(target.value) : target.value; if (target.dataset.p !== undefined) state.plans[planIndex].phases[Number(target.dataset.p)][target.dataset.f] = value; else state.plans[planIndex][target.dataset.f] = value; save(); renderOutput(); updatePhaseNotes(box, planIndex); });
+        box.addEventListener("click", (event) => { const action = event.target.dataset && event.target.dataset.act; if (!action) return; if (action === "step") { const field = event.target.closest(".money-field"); const input = field && field.querySelector("input"); if (!input) return; const next = Math.max(0, num(input.value.replace(/,/g, "")) + num(input.dataset.step) * num(event.target.dataset.dir)); input.value = next.toLocaleString("ja-JP"); input.dispatchEvent(new Event("input", { bubbles: true })); return; } if (action === "del" && state.plans.length > 1) state.plans.splice(planIndex, 1); if (action === "dup") state.plans.splice(planIndex + 1, 0, JSON.parse(JSON.stringify(plan))); if (action === "addphase") { const last = plan.phases[plan.phases.length - 1]; const from = last ? num(last.to) : 20; plan.phases.push({ from, to: from + 10, monthly: 30000 }); } if (action === "delphase" && plan.phases.length > 1) plan.phases.splice(Number(event.target.dataset.p), 1); save(); renderAll(); });
+        plansEl.appendChild(box);
+      });
+    }
+    function updatePhaseNotes(box, planIndex) { box.querySelectorAll(".phase .note").forEach((note, phaseIndex) => { const phase = state.plans[planIndex].phases[phaseIndex]; if (!phase) return; const months = Math.max(0, (num(phase.to) - num(phase.from)) * 12); note.textContent = `${phase.from}歳〜${phase.to}歳の直前まで＝${months}ヶ月／この期間の投資元本 ${fmtYen(months * num(phase.monthly))}${months <= 0 ? "　※期間が0以下です" : ""}`; }); }
+    let CACHE = null; let hoverAge = null; let chartGeom = null;
+    function renderCards(result) { $("results").innerHTML = ""; const best = Math.max(...result.sims.map((sim) => sim.final)); result.sims.forEach((sim, index) => { const plan = state.plans[index]; const color = COLORS[index % COLORS.length]; const diff = sim.final - best; const card = document.createElement("div"); card.className = "result-card"; card.style.setProperty("--color", color); card.innerHTML = `<div class="result-name">${esc(plan.name)}</div><div class="result-sub">${result.endAge}歳時点の評価額</div><div class="result-big">${fmtYen(sim.final)}</div><div class="kv"><span>投資元本</span><b>${fmtYen(sim.finalPrincipal)}</b></div><div class="kv"><span>運用益</span><b>${fmtYen(sim.gain)}</b></div><div class="kv"><span>元本に対して</span><b>${sim.finalPrincipal > 0 ? (sim.final / sim.finalPrincipal).toFixed(2) + "倍" : "—"}</b></div><div class="kv"><span>最高額との差</span><b>${diff === 0 ? "＝最高" : fmtYen(diff)}</b></div>`; $("results").appendChild(card); }); }
+    function renderWarnings(result) { $("warnings").innerHTML = ""; result.sims.forEach((sim, index) => { const messages = checkLimits(state.plans[index], sim); if (!messages.length) return; const box = document.createElement("div"); box.className = "warn"; box.innerHTML = `<span>${esc(state.plans[index].name)}：NISAの非課税枠を超えています</span><ul>${messages.map((message) => `<li>${message}</li>`).join("")}</ul><div>※この計算は入力どおり全額を非課税で運用した前提です。</div>`; $("warnings").appendChild(box); }); }
+    function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+    const canvas = $("chart"); const ctx = canvas.getContext("2d");
+    function drawChart(result) { const dpr = window.devicePixelRatio || 1; const width = canvas.clientWidth; const height = canvas.clientHeight; canvas.width = width * dpr; canvas.height = height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, width, height); const textColor = cssVar("--brown") || "#4A3B32"; const muted = cssVar("--muted") || "#806f63"; const border = cssVar("--line") || "#eadfd4"; const narrow = width < 560; const pad = { l: narrow ? 50 : 70, r: narrow ? 10 : 16, t: 16, b: narrow ? 28 : 34 }; const plotWidth = width - pad.l - pad.r; const plotHeight = height - pad.t - pad.b; const x0 = result.startAge; const x1 = result.endAge; let maxValue = 0; result.sims.forEach((sim) => sim.values.forEach((value) => { maxValue = Math.max(maxValue, value); })); maxValue = maxValue || 1; const step = niceStep(maxValue / 5); maxValue = Math.ceil(maxValue / step) * step; const X = (age) => pad.l + (x1 === x0 ? 0 : (age - x0) / (x1 - x0) * plotWidth); const Y = (value) => pad.t + plotHeight - value / maxValue * plotHeight; chartGeom = { X, Y, pad, plotWidth, x0, x1 }; ctx.font = `${narrow ? 10 : 11}px "Kiwi Maru", sans-serif`; ctx.textBaseline = "middle"; for (let value = 0; value <= maxValue + 1; value += step) { const y = Y(value); ctx.strokeStyle = border; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + plotWidth, y); ctx.stroke(); ctx.fillStyle = muted; ctx.textAlign = "right"; ctx.fillText(fmtMan(value) + "万", pad.l - 8, y); } const span = x1 - x0; const xStep = narrow ? (span <= 10 ? 2 : span <= 40 ? 10 : 20) : (span <= 12 ? 1 : span <= 30 ? 5 : 10); ctx.textAlign = "center"; ctx.textBaseline = "top"; for (let age = Math.ceil(x0 / xStep) * xStep; age <= x1; age += xStep) { ctx.fillStyle = muted; ctx.fillText(age + "歳", X(age), pad.t + plotHeight + 8); } const current = num(state.curAge); if (state.curAge !== "" && current >= x0 && current <= x1) { ctx.save(); ctx.strokeStyle = muted; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(X(current), pad.t); ctx.lineTo(X(current), pad.t + plotHeight); ctx.stroke(); ctx.restore(); } result.sims.forEach((sim, index) => { ctx.save(); ctx.strokeStyle = COLORS[index % COLORS.length]; ctx.globalAlpha = .45; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5; ctx.beginPath(); sim.ages.forEach((age, key) => key ? ctx.lineTo(X(age), Y(sim.principals[key])) : ctx.moveTo(X(age), Y(sim.principals[key]))); ctx.stroke(); ctx.restore(); }); result.sims.forEach((sim, index) => { ctx.strokeStyle = COLORS[index % COLORS.length]; ctx.lineWidth = 2.5; ctx.lineJoin = "round"; ctx.beginPath(); sim.ages.forEach((age, key) => key ? ctx.lineTo(X(age), Y(sim.values[key])) : ctx.moveTo(X(age), Y(sim.values[key]))); ctx.stroke(); }); if (hoverAge !== null && hoverAge >= x0 && hoverAge <= x1) { const key = hoverAge - x0; ctx.strokeStyle = muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(hoverAge), pad.t); ctx.lineTo(X(hoverAge), pad.t + plotHeight); ctx.stroke(); const lines = result.sims.map((sim, index) => ({ color: COLORS[index % COLORS.length], text: state.plans[index].name + "  " + fmtYen(sim.values[key] ?? 0) })); ctx.font = `${narrow ? 11 : 12}px "Kiwi Maru", sans-serif`; const boxWidth = Math.min(width - 8, Math.max(...lines.map((line) => ctx.measureText(line.text).width)) + 28); const boxHeight = lines.length * 19 + 24; let boxX = X(hoverAge) + 12; if (boxX + boxWidth > width - 4) boxX = X(hoverAge) - boxWidth - 12; boxX = Math.max(4, Math.min(boxX, width - boxWidth - 4)); const boxY = pad.t + 6; ctx.fillStyle = cssVar("--white"); ctx.strokeStyle = border; roundRect(ctx, boxX, boxY, boxWidth, boxHeight, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = textColor; ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillText(hoverAge + "歳時点", boxX + 10, boxY + 6); lines.forEach((line, index) => { const y = boxY + 26 + index * 19; ctx.fillStyle = line.color; ctx.beginPath(); ctx.arc(boxX + 14, y + 6, 4, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = textColor; ctx.fillText(line.text, boxX + 24, y); }); } }
+    function roundRect(context, x, y, width, height, radius) { context.beginPath(); context.moveTo(x + radius, y); context.arcTo(x + width, y, x + width, y + height, radius); context.arcTo(x + width, y + height, x, y + height, radius); context.arcTo(x, y + height, x, y, radius); context.arcTo(x, y, x + width, y, radius); context.closePath(); }
+    function niceStep(raw) { const power = Math.pow(10, Math.floor(Math.log10(raw || 1))); const normalized = raw / power; return (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10) * power; }
+    canvas.addEventListener("pointermove", (event) => { if (!chartGeom || !CACHE) return; const rect = canvas.getBoundingClientRect(); const ratio = (event.clientX - rect.left - chartGeom.pad.l) / chartGeom.plotWidth; const age = Math.round(chartGeom.x0 + ratio * (chartGeom.x1 - chartGeom.x0)); hoverAge = age >= chartGeom.x0 && age <= chartGeom.x1 ? age : null; drawChart(CACHE); });
+    canvas.addEventListener("pointerleave", () => { hoverAge = null; if (CACHE) drawChart(CACHE); });
+    function renderLegend() { $("legend").innerHTML = state.plans.map((plan, index) => `<span class="legend-item"><span class="legend-dot" style="background:${COLORS[index % COLORS.length]}"></span>${esc(plan.name)}（年利${plan.rate}%）</span>`).join(""); }
+    function renderTable(result) { const table = $("table"); const count = state.plans.length; let head = `<thead><tr><th rowspan="2">年齢</th>${state.plans.map((plan, index) => `<th colspan="3" style="color:${COLORS[index % COLORS.length]}">${esc(plan.name)}</th>`).join("")}${count >= 2 ? `<th rowspan="2">1位との差</th>` : ""}</tr><tr>${state.plans.map(() => `<th class="sub">評価額</th><th class="sub">元本</th><th class="sub">運用益</th>`).join("")}</tr></thead>`; let body = "<tbody>"; result.sims[0].ages.forEach((age, key) => { const values = result.sims.map((sim) => sim.values[key]); const maximum = Math.max(...values); const minimum = Math.min(...values); body += `<tr><td>${age}歳</td>${result.sims.map((sim) => `<td>${fmtMan(sim.values[key])}</td><td class="sub">${fmtMan(sim.principals[key])}</td><td class="sub">${fmtMan(sim.values[key] - sim.principals[key])}</td>`).join("")}${count >= 2 ? `<td class="sub">${fmtMan(maximum - minimum)}</td>` : ""}</tr>`; }); table.innerHTML = head + body + `</tbody><caption style="caption-side:bottom;text-align:right" class="sub">単位：万円</caption>`; }
+    function renderOutput() { const result = computeAll(); CACHE = result; renderCards(result); renderWarnings(result); renderLegend(); drawChart(result); renderTable(result); }
+    function renderAll() { renderPlans(); renderOutput(); }
+    $("endAge").addEventListener("input", (event) => { state.endAge = num(event.target.value); save(); renderOutput(); });
+    $("curAge").addEventListener("input", (event) => { state.curAge = event.target.value === "" ? "" : num(event.target.value); save(); renderOutput(); });
+    $("addPlan").addEventListener("click", () => { state.plans.push({ name: "プラン" + (state.plans.length + 1), rate: 5, initial: 0, phases: [{ from: 30, to: 50, monthly: 30000 }] }); save(); renderAll(); });
+    $("resetAll").addEventListener("click", () => { state = defaultState(); save(); $("endAge").value = state.endAge; $("curAge").value = state.curAge; renderAll(); });
+    plansEl.addEventListener("keydown", (event) => { const target = event.target; if (!target.classList || !target.classList.contains("money") || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return; event.preventDefault(); const next = Math.max(0, num(target.value.replace(/,/g, "")) + num(target.dataset.step) * (event.key === "ArrowUp" ? 1 : -1)); target.value = next.toLocaleString("ja-JP"); target.dispatchEvent(new Event("input", { bubbles: true })); });
+    window.addEventListener("resize", () => { if (CACHE) drawChart(CACHE); });
+    $("endAge").value = state.endAge; $("curAge").value = state.curAge; renderAll();
+    document.querySelectorAll(".worry-card").forEach((card) => card.addEventListener("click", () => card.classList.toggle("is-flipped")));
+  </script>
+<style>body.app-only{padding:10px 0 30px} body.app-only .app-hidden{display:block!important}</style>
+<script>(function(){var el=document.querySelector(".app-card");if(!el)return;document.body.classList.add('app-only');var n=el;while(n&&n!==document.body){var p=n.parentElement;Array.prototype.forEach.call(p.children,function(s){if(s===n)return;if(/^(SCRIPT|STYLE|TEMPLATE|DIALOG|LINK)$/.test(s.tagName))return;if(getComputedStyle(s).position==='fixed')return;s.style.display='none';});p.style.paddingTop='0';p.style.marginTop='0';n=p;}window.scrollTo(0,0);})();</script>
+</body>
+</html>

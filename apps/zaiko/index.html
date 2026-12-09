@@ -17,6 +17,39 @@
     @media(max-width:920px){.hero{grid-template-columns:minmax(0,1fr)}.hero-visual,.hero-visual img{min-height:250px}.worry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item-row{grid-template-columns:minmax(0,1fr) minmax(140px,1fr)}.item-controls{grid-column:1/-1;justify-content:flex-start}.app-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:620px){.page{padding:13px 12px 55px}.hero{padding:25px 21px;border-radius:24px;gap:17px}.hero-visual,.hero-visual img{min-height:210px}.section{margin-top:40px}.section-heading{display:block}.section-heading p{margin-top:8px}.intro-card{grid-template-columns:minmax(0,1fr);padding:20px}.worry-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 12px 12px;margin:0 -12px}.worry-card{flex:0 0 82%;scroll-snap-align:center;min-height:154px}.worry-inner{min-height:154px}.worry-hint-sp{display:block;color:var(--muted);font-size:11px;margin:0 0 10px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat-card{padding:10px 8px;min-height:76px}.stat-card strong{font-size:22px}.stats .stat-card:nth-child(4),.stats .stat-card:nth-child(5){grid-column:span 1}.app-shell{padding:13px}.app-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.app-actions button{padding:9px 8px;font-size:12px}.app-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}.reset-demo{grid-column:1/-1;justify-self:start}.item-row{grid-template-columns:minmax(0,1fr)}.item-controls{grid-column:auto}.item-controls input{width:64px}.panel-grid{grid-template-columns:minmax(0,1fr)}.panel-grid .wide{grid-column:auto}.bulk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-row{grid-template-columns:minmax(0,1fr) auto}.shop-row button:last-child{grid-column:2}.cta{display:block;padding:24px 21px}.cta .button{margin-top:17px}.voice-box{grid-template-columns:minmax(0,1fr)}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.worry-inner,.button,.hero .primary{transition:none}.worry-card.is-flipped .worry-inner{transform:none}.worry-card.is-flipped .worry-face.front{display:none}.worry-card.is-flipped .worry-face.back{position:relative}}
+      .app-frame { border-radius: 24px; box-shadow: 0 10px 28px rgba(74,59,50,.08); border: 1px solid #efe2d6; padding: 22px; background: #fffaf5; }
+    .play-card { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 34px; align-items: center; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    .play-shot { position: relative; display: block; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 34px rgba(30,35,60,.28); transform: rotate(-1.5deg); transition: transform .25s ease, box-shadow .25s ease; }
+    .play-shot img { display: block; width: 100%; height: auto; }
+    .play-shot::after { content: "▶"; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(255,209,102,.95); color: #4A3B32; font-size: 28px; line-height: 76px; text-align: center; text-indent: 6px; box-shadow: 0 8px 22px rgba(0,0,0,.35); transition: transform .25s ease; }
+    .play-card:hover .play-shot, .play-card:focus-visible .play-shot { transform: rotate(0deg) translateY(-4px); box-shadow: 0 24px 42px rgba(30,35,60,.34); }
+    .play-card:hover .play-shot::after { transform: scale(1.1); }
+    .play-card:focus-visible { outline: 3px solid #E2805A; outline-offset: 6px; border-radius: 22px; }
+    .play-side { display: block; }
+    .play-kicker { display: block; color: #C9673F; font-size: 13px; }
+    .play-title { display: block; margin-top: 4px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.3; }
+    .play-desc { display: block; margin-top: 12px; color: #7a6a5e; line-height: 1.9; }
+    .play-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 15px 30px; border-radius: 999px; background: #E2805A; color: #fff; font-size: 18px; box-shadow: 0 6px 0 #c9673f; transition: transform .15s ease, box-shadow .15s ease; }
+    .play-icon { font-size: 14px; }
+    .play-card:hover .play-btn { transform: translateY(2px); box-shadow: 0 4px 0 #c9673f; }
+    .play-note { display: block; margin-top: 14px; color: #7a6a5e; font-size: 12px; }
+    .game-modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 3vh 3vw; background: rgba(30,26,24,.72); }
+    .game-modal.open { display: flex; }
+    .game-box { position: relative; width: min(1180px, 100%); height: 94vh; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; background: #FFF8F1; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+    .game-box iframe { display: block; width: 100%; flex: 1; min-height: 0; border: 0; }
+    .game-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 8px 18px; background: #4A3B32; color: #fffaf5; font-size: 15px; }
+    .game-close { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #fff; background: transparent; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+    .game-close:hover, .game-close:focus-visible { background: #E2805A; }
+    body.modal-open { overflow: hidden; }
+    .app-hidden { display: none !important; }
+    @media (max-width: 620px) {
+      .app-frame { padding: 18px 16px 22px; border-radius: 18px; }
+      .play-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .play-shot { max-width: 100%; margin: 0 auto; }
+      .play-side { text-align: center; }
+      .game-modal { padding: 0; }
+      .game-box { width: 100%; height: 100%; border-radius: 0; }
+    }
   </style>
 </head>
 <body>
@@ -48,8 +81,20 @@
     </section>
 
     <section class="app-section" id="demo" aria-labelledby="demo-title">
-      <div class="section-heading"><div><div class="caveat">let's try!</div><h2 id="demo-title"><span class="marker">まずはお試し！</span></h2></div><p>ここから下は、実際にさわれる見本です。「買った」「残りを記録」を押したり、買い物リストを開いてみてください</p></div>
-      <div class="app-shell">
+      <div class="section-heading"><div><div class="caveat">let's try!</div><h2 id="demo-title"><span class="marker">まずはお試し！</span></h2></div><p>アプリの画面を押すと、その場でさわれます。「買った」「残りを記録」を押したり、買い物リストを開いてみてください</p></div>
+      <div class="app-frame">
+        <button type="button" class="play-card" data-app="app.html" aria-haspopup="dialog">
+          <span class="play-shot"><img src="img/play.webp" alt="在庫アプリの画面"></span>
+          <span class="play-side">
+            <span class="play-kicker">在庫の管理（架空の家庭）</span>
+            <span class="play-title">おうちの在庫</span>
+            <span class="play-desc">残りの数から、なくなる日と使うペースをお知らせ。「買った」「残りを記録」を押してみてください。</span>
+            <span class="play-btn"><span class="play-icon" aria-hidden="true">▶</span>さわってみる</span>
+            <span class="play-note">押すと、この画面の上でアプリが開きます</span>
+          </span>
+        </button>
+      </div>
+      <div class="app-hidden app-shell">
         <div class="app-actions"><button class="main-action" data-view="home">在庫を見る</button><button class="button secondary" data-view="check">🎤 在庫チェック</button><button class="button secondary" data-view="shop">🛒 買い物リスト <span id="shopCount"></span></button><button class="button secondary" data-view="count">📝 まとめて数える</button><button class="button secondary" data-view="add">＋ 品目を追加</button></div>
         <div class="app-view is-open" id="homeView"><div class="stats" id="stats"></div><div class="app-tools"><label class="field">分類<select id="categoryFilter"></select></label><label class="field">並び順<select id="sortFilter"><option value="soon">なくなる日が近い順</option><option value="name">名前順</option><option value="category">分類順</option></select></label><label class="field">品目をさがす<input id="nameFilter" placeholder="例：牛乳"></label><button class="reset-demo" id="resetDemo">最初の見本にもどす</button></div><p class="table-note">色の意味：<span class="status bad">買いどき</span><span class="status soon">もうすぐ</span><span class="status ok">まだ大丈夫</span><span class="status order">注文中</span></p><div class="item-list" id="itemList"></div></div>
         <div class="app-view" id="checkView"><div class="panel is-open" style="margin-top:0"><h3>話してまとめて入力</h3><p class="voice-note">例：「今日の在庫、コーヒー2、洗剤1。そろそろ買う」</p><div class="voice-box"><textarea id="voiceText" placeholder="ここに話した内容を入れてください"></textarea><button class="button coral" id="voiceButton">🎤 話す</button></div><p class="voice-note">声で入力できないときは、文字を入れて「読み取る」を押せます。</p><div class="panel-actions"><button class="button yellow" id="readVoice">読み取る</button></div></div><div id="checkResult"></div></div>
@@ -103,6 +148,23 @@
       $('#saveBulk').addEventListener('click',()=>{let n=0;document.querySelectorAll('[data-bulk]').forEach(i=>{if(i.value!==''){const it=items.find(x=>x.id===i.dataset.bulk);it.stock=parseFloat(i.value)||0;it.recorded=todayStr();n++}});render();setMessage(n?`${n}品の残りを記録しました。`:'数を入れた品目がありません。')});$('#saveNew').addEventListener('click',()=>{const name=$('#newName').value.trim();if(!name){setMessage('品目名を入れてください。');return}items.push({id:uid(),name,cat:$('#newCategory').value,unit:$('#newUnit').value.trim()||'個',pace:parseFloat($('#newPace').value.replace(/[^0-9.]/g,''))||1,stock:parseFloat($('#newCount').value)||0,recorded:todayStr(),buySoon:false});$('#newName').value='';render();showView('home');setMessage(`${name}を追加しました。`)});$('#readVoice').addEventListener('click',readVoice);$('#voiceButton').addEventListener('click',()=>{const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Speech){setMessage('この端末では音声入力が使えません。文字を入れてください。');return}const r=new Speech();r.lang='ja-JP';r.onresult=e=>{$('#voiceText').value=e.results[0][0].transcript};r.onerror=()=>setMessage('音声を聞き取れませんでした。もう一度お試しください。');r.start()});
       catOptions($('#categoryFilter'),true);catOptions($('#newCategory'));load();seedShop();render();
     })();
+  </script>
+  <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-label="おうちの在庫をひらく">
+    <div class="game-box">
+      <div class="game-bar"><span class="game-name">おうちの在庫</span><button type="button" class="game-close" id="gameClose" aria-label="とじる">✕</button></div>
+      <iframe id="gameFrame" title="おうちの在庫 アプリ見本" allow="microphone; autoplay"></iframe>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var modal=document.getElementById('gameModal'), frame=document.getElementById('gameFrame'), closeBtn=document.getElementById('gameClose'), opener=null;
+    function openGame(btn){ opener=btn; frame.src=btn.getAttribute('data-app'); modal.classList.add('open'); document.body.classList.add('modal-open'); closeBtn.focus(); frame.addEventListener('load',function f(){ frame.removeEventListener('load',f); try{frame.contentWindow.focus();}catch(e){} }); }
+    function closeGame(){ modal.classList.remove('open'); document.body.classList.remove('modal-open'); frame.src='about:blank'; if(opener) opener.focus(); }
+    document.querySelectorAll('.play-card').forEach(function(b){ b.addEventListener('click',function(){ openGame(b); }); });
+    closeBtn.addEventListener('click',closeGame);
+    modal.addEventListener('click',function(e){ if(e.target===modal) closeGame(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('open')) closeGame(); });
+  })();
   </script>
 </body>
 </html>

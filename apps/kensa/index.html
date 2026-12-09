@@ -91,7 +91,40 @@ a{color:inherit}
 @media (max-width:850px){.hero{grid-template-columns:1fr}.hero-visual img{max-height:360px}.worries{grid-template-columns:repeat(2,minmax(0,1fr))}.app-stage .cols{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}}
 @media (max-width:560px){.container{width:min(100% - 20px,1120px)}.notice{font-size:11px}.hero{border-radius:20px;padding:22px 18px;gap:20px}.hero h1{font-size:30px}.hero .lead{font-size:16px}.hero-visual img{min-height:200px;max-height:260px}.info-card{padding:20px 19px}.info-card h2{font-size:19px}.worries{display:flex;overflow-x:auto;gap:12px;padding-bottom:8px;scroll-snap-type:x mandatory}.worry-card{min-width:82vw;scroll-snap-align:start}.scroll-hint{display:block}.demo-wrap{padding:10px;border-radius:17px}.tabs{gap:6px}.tab{padding:10px 7px;border-radius:13px}.tab strong{font-size:13px}.tab small{font-size:10px}.app-main{padding:10px}.app-top{padding:13px 12px;display:block}.app-top p{margin-top:2px}.app-stage h1{font-size:24px}.app-stage .lead{font-size:14px}.switches,.cues{grid-template-columns:1fr}.vals{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(90px,1fr) auto;gap:6px}.row .m{grid-column:1/-1}.cta{padding:24px 20px}.cta h2{font-size:19px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.worry-card{transition:none}}
-</style>
+    .app-frame { border-radius: 24px; box-shadow: 0 10px 28px rgba(74,59,50,.08); border: 1px solid #efe2d6; padding: 22px; background: #fffaf5; }
+    .play-card { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 34px; align-items: center; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    .play-shot { position: relative; display: block; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 34px rgba(30,35,60,.28); transform: rotate(-1.5deg); transition: transform .25s ease, box-shadow .25s ease; }
+    .play-shot img { display: block; width: 100%; height: auto; }
+    .play-shot::after { content: "▶"; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(255,209,102,.95); color: #4A3B32; font-size: 28px; line-height: 76px; text-align: center; text-indent: 6px; box-shadow: 0 8px 22px rgba(0,0,0,.35); transition: transform .25s ease; }
+    .play-card:hover .play-shot, .play-card:focus-visible .play-shot { transform: rotate(0deg) translateY(-4px); box-shadow: 0 24px 42px rgba(30,35,60,.34); }
+    .play-card:hover .play-shot::after { transform: scale(1.1); }
+    .play-card:focus-visible { outline: 3px solid #E2805A; outline-offset: 6px; border-radius: 22px; }
+    .play-side { display: block; }
+    .play-kicker { display: block; color: #C9673F; font-size: 13px; }
+    .play-title { display: block; margin-top: 4px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.3; }
+    .play-desc { display: block; margin-top: 12px; color: #7a6a5e; line-height: 1.9; }
+    .play-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 15px 30px; border-radius: 999px; background: #E2805A; color: #fff; font-size: 18px; box-shadow: 0 6px 0 #c9673f; transition: transform .15s ease, box-shadow .15s ease; }
+    .play-icon { font-size: 14px; }
+    .play-card:hover .play-btn { transform: translateY(2px); box-shadow: 0 4px 0 #c9673f; }
+    .play-note { display: block; margin-top: 14px; color: #7a6a5e; font-size: 12px; }
+    .game-modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 3vh 3vw; background: rgba(30,26,24,.72); }
+    .game-modal.open { display: flex; }
+    .game-box { position: relative; width: min(1180px, 100%); height: 94vh; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; background: #FFF8F1; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+    .game-box iframe { display: block; width: 100%; flex: 1; min-height: 0; border: 0; }
+    .game-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 8px 18px; background: #4A3B32; color: #fffaf5; font-size: 15px; }
+    .game-close { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #fff; background: transparent; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+    .game-close:hover, .game-close:focus-visible { background: #E2805A; }
+    body.modal-open { overflow: hidden; }
+    .app-hidden { display: none !important; }
+    @media (max-width: 620px) {
+      .app-frame { padding: 18px 16px 22px; border-radius: 18px; }
+      .play-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .play-shot { max-width: 100%; margin: 0 auto; }
+      .play-side { text-align: center; }
+      .game-modal { padding: 0; }
+      .game-box { width: 100%; height: 100%; border-radius: 0; }
+    }
+  </style>
 <script>function kensaTop(){var e=document.querySelector(".tabs");if(!e)return;var r=e.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.6)e.scrollIntoView({behavior:"smooth",block:"start"});}</script>
 </head>
 <body>
@@ -133,9 +166,21 @@ a{color:inherit}
     <div class="demo-heading">
       <p class="eyebrow">let's try!</p>
       <h2>まずはお試し！</h2>
-      <p>ここから下は、実際にさわれる見本です。タブを切りかえて、3つの検査を練習してみてください</p>
+      <p>アプリの画面を押すと、その場でさわれます。タブを切りかえて、3つの検査を練習してみてください</p>
     </div>
-    <div class="demo-wrap">
+    <div class="app-frame">
+      <button type="button" class="play-card" data-app="app.html" aria-haspopup="dialog">
+        <span class="play-shot"><img src="img/play.webp" alt="検査の練習アプリの画面"></span>
+        <span class="play-side">
+          <span class="play-kicker">ひだまり内科クリニック（架空）</span>
+          <span class="play-title">検査の練習アプリ</span>
+          <span class="play-desc">レントゲン・呼吸の検査・ピコの3つを、タブで切りかえて練習。流れと声かけを、ゲーム感覚で覚えられます。</span>
+          <span class="play-btn"><span class="play-icon" aria-hidden="true">▶</span>さわってみる</span>
+          <span class="play-note">押すと、この画面の上でアプリが開きます</span>
+        </span>
+      </button>
+    </div>
+    <div class="app-hidden demo-wrap">
       <div class="tabs" role="tablist" aria-label="検査を選ぶ">
         <button class="tab" role="tab" aria-selected="true" aria-controls="tab-xray" data-tab="xray"><strong>レントゲン</strong><small>胸の撮影の流れ</small></button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="tab-spiro" data-tab="spiro"><strong>呼吸の検査（スパイロ）</strong><small>息のはき方を練習</small></button>
@@ -1297,5 +1342,22 @@ render();
   document.querySelectorAll(".worry-card").forEach(function(card){card.addEventListener("click",function(){card.classList.toggle("is-flipped");});});
 })();
 </script>
+  <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-label="検査の練習アプリをひらく">
+    <div class="game-box">
+      <div class="game-bar"><span class="game-name">検査の練習アプリ</span><button type="button" class="game-close" id="gameClose" aria-label="とじる">✕</button></div>
+      <iframe id="gameFrame" title="検査の練習アプリ アプリ見本" allow="microphone; autoplay"></iframe>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var modal=document.getElementById('gameModal'), frame=document.getElementById('gameFrame'), closeBtn=document.getElementById('gameClose'), opener=null;
+    function openGame(btn){ opener=btn; frame.src=btn.getAttribute('data-app'); modal.classList.add('open'); document.body.classList.add('modal-open'); closeBtn.focus(); frame.addEventListener('load',function f(){ frame.removeEventListener('load',f); try{frame.contentWindow.focus();}catch(e){} }); }
+    function closeGame(){ modal.classList.remove('open'); document.body.classList.remove('modal-open'); frame.src='about:blank'; if(opener) opener.focus(); }
+    document.querySelectorAll('.play-card').forEach(function(b){ b.addEventListener('click',function(){ openGame(b); }); });
+    closeBtn.addEventListener('click',closeGame);
+    modal.addEventListener('click',function(e){ if(e.target===modal) closeGame(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('open')) closeGame(); });
+  })();
+  </script>
 </body>
 </html>
