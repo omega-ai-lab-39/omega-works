@@ -91,6 +91,65 @@
       .name-chip{padding:1px 7px;border-radius:6px;overflow:visible}
       .off-mark,.short-mark{grid-column:2;font-size:11px;padding:2px 7px;justify-self:start;margin-top:2px}
     }
+    .try-head{text-align:center;margin:10px 0 22px;scroll-margin-top:16px}.try-head .script{display:block;font-size:30px}.try-head h2{font-size:26px;margin:2px 0 8px;font-weight:500}.marker{background:linear-gradient(transparent 58%,#F3E27C 58%);padding:0 6px}.try-head p{color:var(--muted);margin:0 auto;max-width:640px}
+    .shift-app .appbar{position:sticky;top:0;border:1px solid var(--line);border-radius:18px;margin-bottom:18px}.shift-app .appbar-inner{padding:9px 16px}
+      .app-frame { border-radius: 24px; box-shadow: 0 10px 28px rgba(74,59,50,.08); border: 1px solid #efe2d6; padding: 22px; background: #fffaf5; }
+    .play-card { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 34px; align-items: center; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    .play-shot { position: relative; display: block; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 34px rgba(30,35,60,.28); transform: rotate(-1.5deg); transition: transform .25s ease, box-shadow .25s ease; }
+    .play-shot img { display: block; width: 100%; height: auto; }
+    .play-shot::after { content: "▶"; position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(255,209,102,.95); color: #4A3B32; font-size: 28px; line-height: 76px; text-align: center; text-indent: 6px; box-shadow: 0 8px 22px rgba(0,0,0,.35); transition: transform .25s ease; }
+    .play-card:hover .play-shot, .play-card:focus-visible .play-shot { transform: rotate(0deg) translateY(-4px); box-shadow: 0 24px 42px rgba(30,35,60,.34); }
+    .play-card:hover .play-shot::after { transform: scale(1.1); }
+    .play-card:focus-visible { outline: 3px solid #E2805A; outline-offset: 6px; border-radius: 22px; }
+    .play-side { display: block; }
+    .play-kicker { display: block; color: #C9673F; font-size: 13px; }
+    .play-title { display: block; margin-top: 4px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.3; }
+    .play-desc { display: block; margin-top: 12px; color: #7a6a5e; line-height: 1.9; }
+    .play-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 15px 30px; border-radius: 999px; background: #E2805A; color: #fff; font-size: 18px; box-shadow: 0 6px 0 #c9673f; transition: transform .15s ease, box-shadow .15s ease; }
+    .play-icon { font-size: 14px; }
+    .play-card:hover .play-btn { transform: translateY(2px); box-shadow: 0 4px 0 #c9673f; }
+    .play-note { display: block; margin-top: 14px; color: #7a6a5e; font-size: 12px; }
+    .game-modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 3vh 3vw; background: rgba(30,26,24,.72); }
+    .game-modal.open { display: flex; }
+    .game-box { position: relative; width: min(1180px, 100%); height: 94vh; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; background: #FFF8F1; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+    .game-box iframe { display: block; width: 100%; flex: 1; min-height: 0; border: 0; }
+    .game-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 8px 18px; background: #4A3B32; color: #fffaf5; font-size: 15px; }
+    .game-close { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #fff; background: transparent; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+    .game-close:hover, .game-close:focus-visible { background: #E2805A; }
+    body.modal-open { overflow: hidden; }
+    .app-hidden { display: none !important; }
+    @media (max-width: 620px) {
+      .app-frame { padding: 18px 16px 22px; border-radius: 18px; }
+      .play-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .play-shot { max-width: 100%; margin: 0 auto; }
+      .play-side { text-align: center; }
+      .game-modal { padding: 0; }
+      .game-box { width: 100%; height: 100%; border-radius: 0; }
+    }
+    .overlay{position:fixed;inset:0;background:rgba(74,59,50,.38);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}.overlay.on{display:flex}
+    .modal{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:22px;padding:20px;box-shadow:0 24px 70px rgba(47,27,17,.28)}
+    .modal-head{display:flex;align-items:start;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:13px}.modal h2{font-size:20px;margin:0}.close{font-size:25px;line-height:1;background:transparent;color:var(--muted);padding:0 5px}
+    .modal-note{font-size:12px;color:var(--muted);margin:0 0 12px}.modal-section{margin-top:16px}.modal-section h3{font-size:14px;margin-bottom:8px}
+    .modal-slot{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:start;gap:8px;padding:9px 0;border-top:1px dashed var(--line)}.modal-slot:first-of-type{border-top:0}
+    .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px;padding-top:12px;border-top:1px solid var(--line)}
+    .hours-table{width:100%;border-collapse:collapse;font-size:12px}.hours-table th,.hours-table td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:left}.hours-table th{color:var(--muted);font-weight:500}.hours-table .num{text-align:right;font-variant-numeric:tabular-nums}.hours-table tr:last-child td{border-bottom:0}
+    .badge{font-size:10px;border-radius:999px;padding:2px 7px;background:#f7e6dd;color:var(--deep);white-space:nowrap}.badge.ok{background:#e3f0e8;color:#577c66}
+    .meter{height:7px;background:#f1e8df;border-radius:999px;overflow:hidden;margin-top:4px}.meter i{display:block;height:100%;border-radius:inherit;background:var(--coral)}.meter i.good{background:#9abca8}.meter i.warn{background:#d4a458}
+    .memo{width:100%;min-height:108px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px;resize:vertical;color:var(--brown)}.memo:disabled{background:#f8f3ed}
+    .card h3{font-size:16px;margin:0 0 12px;font-weight:500}.card h3 span{font-family:Caveat,cursive;color:var(--deep);font-weight:500;font-size:25px;margin-left:5px}.card-sub{font-size:12px;color:var(--muted);margin:-5px 0 12px}
+    .grid2{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;margin-top:20px}
+    .experience-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;margin-top:20px}
+    .experience,.contact-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px}
+    .experience{background:#fff8d7;border-color:#eedb83}.experience h3,.contact-card h3{font-size:17px;margin:0 0 4px;font-weight:500}.experience>p{font-size:12px;color:#806c3a;margin:0 0 14px}
+    .toggle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:#fff;border:1px solid #eedb83;border-radius:14px;padding:11px 12px;min-width:0}.toggle strong{display:block;font-weight:500;font-size:13px}.toggle small{display:block;font-size:10.5px;color:var(--muted);line-height:1.5}
+    .toggle-dot{flex:none;width:40px;height:23px;border-radius:999px;background:#ddd2c8;position:relative;transition:background .2s}.toggle-dot::after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}.toggle.on .toggle-dot{background:var(--coral)}.toggle.on .toggle-dot::after{left:20px}
+    .experience-status{font-size:12px;color:#806c3a;margin:12px 0 0}
+    .contact-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.contact-card p{font-size:13px;color:var(--muted);margin:0 0 14px}.contact-card .primary,.cta-bottom .primary{text-decoration:none;display:inline-block}
+    .data-note{margin-top:16px;font-size:12px;color:var(--muted);text-align:center}
+    .cta-bottom{margin:26px 0 0;background:var(--brown);color:#fff;border-radius:22px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.cta-bottom p{margin:0;font-size:18px}.cta-bottom .primary{background:var(--yellow);color:var(--brown);box-shadow:none}
+    footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 0 35px}.footer-mark{font-family:Caveat,cursive;color:var(--deep);font-size:22px}
+    @media(max-width:900px){.experience-row,.grid2{grid-template-columns:minmax(0,1fr)}.toggle-grid{grid-template-columns:minmax(0,1fr)}}
   </style>
 </head>
 <body>
@@ -109,15 +168,33 @@
     </div>
   </section>
 
-  <div class="appbar">
-    <div class="wrap appbar-inner">
-      <div class="brand">☀ シフトボード</div>
-      <div class="month-nav"><button class="round" id="prevMonth" aria-label="今月を表示">‹</button><span class="month-label" id="monthLabel"></span><button class="round" id="nextMonth" aria-label="来月を表示">›</button></div>
-      <div class="bar-actions"><button id="imageBtn">画像保存</button><button id="printBtn">印刷</button><button class="primary" id="generateBtn">自動作成</button></div>
-    </div>
-  </div>
-
   <main class="wrap" id="app">
+    <div class="try-head" id="try">
+      <span class="script">let's try!</span>
+      <h2><span class="marker">まずはお試し！</span></h2>
+      <p>下の画面を押すと、その場でアプリがさわれます。「自動作成」を押したり、条件を切りかえたりしてみてください。</p>
+    </div>
+    <div class="app-frame">
+      <button type="button" class="play-card" data-app="app.html" aria-haspopup="dialog">
+        <span class="play-shot"><img src="img/play.webp" alt="クリニックのシフト表の画面"></span>
+        <span class="play-side">
+          <span class="play-kicker">ひだまり内科クリニック（架空）</span>
+          <span class="play-title">シフト自動作成</span>
+          <span class="play-desc">「自動作成」を押すと、スタッフの希望や勤務時間を見ながら1か月分のシフトができあがります。日付を押すと、その日の担当が見られます。</span>
+          <span class="play-btn"><span class="play-icon" aria-hidden="true">▶</span>さわってみる</span>
+          <span class="play-note">押すと、この画面の上でアプリが開きます</span>
+        </span>
+      </button>
+    </div>
+    <div class="app-hidden shift-app">
+    <div class="appbar">
+      <div class="appbar-inner">
+        <div class="brand">☀ シフトボード</div>
+        <div class="month-nav"><button class="round" id="prevMonth" aria-label="今月を表示">‹</button><span class="month-label" id="monthLabel"></span><button class="round" id="nextMonth" aria-label="来月を表示">›</button></div>
+        <div class="bar-actions"><button id="imageBtn">画像保存</button><button id="printBtn">印刷</button><button class="primary" id="generateBtn">自動作成</button></div>
+      </div>
+    </div>
+
     <section>
       <div class="section-head"><div><h2>今月のシフト</h2><p>日付をタップすると担当を確認できます。見本のため、変更は反映されません。</p></div><span class="script">make room for care</span></div>
       <div class="calendar-card" id="calendarCard"><div class="calendar" id="calendar"></div><div class="legend"><span><i class="am"></i>AM</span><span><i class="pm"></i>PM</span><span><i class="fever"></i>発熱外来</span><span><i class="off"></i>希望休</span><span>色のついた日付は今日</span></div></div>
@@ -137,7 +214,7 @@
       <div class="contact-card">
         <h3>見本の先へ</h3>
         <p>この設定を、自分たちで自由に変えられる版をお作りします。</p>
-        <a class="primary" href="../../contact.html?from=shift">相談する →</a>
+        <a class="primary" href="../../contact.html?from=shift" target="_top">相談する →</a>
       </div>
     </section>
 
@@ -160,6 +237,7 @@
     </section>
 
     <div class="data-note">🔒 架空の6人で作った見本です。画面を開き直すと、いつも最初の状態に戻ります。</div>
+    </div>
     <section class="cta-bottom"><p>この設定を、自分たちで自由に変えられる版をお作りします</p><a class="primary" href="../../contact.html?from=shift">相談する →</a></section>
   </main>
   <footer><div class="footer-mark">omega works</div><br>ひだまり内科クリニック シフト自動作成デモ</footer>
@@ -218,8 +296,25 @@
   function openPrint(){document.getElementById("printMonth").textContent=monthText();document.getElementById("printBody").innerHTML=printHtml();document.getElementById("printSheet").classList.add("print-preview")}
   function closePrint(){document.getElementById("printSheet").classList.remove("print-preview")}
   function saveImage(){const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d"),w=1600,h=1000;canvas.width=w;canvas.height=h;ctx.fillStyle="#fffdf9";ctx.fillRect(0,0,w,h);ctx.fillStyle="#4a3b32";ctx.font="bold 34px sans-serif";ctx.fillText("ひだまり内科クリニック　シフト表",60,66);ctx.fillStyle="#c9673f";ctx.font="22px sans-serif";ctx.fillText(monthText(),w-220,65);const top=100,left=60,gap=8,cw=(w-left*2-gap*6)/7,ch=125;ctx.font="bold 18px sans-serif";DOW_JP.forEach((v,i)=>{ctx.fillStyle="#f6e7de";ctx.fillRect(left+i*(cw+gap),top,cw,36);ctx.fillStyle="#674c3d";ctx.fillText(v,left+i*(cw+gap)+cw/2-8,top+24)});const x=monthInfo(),first=new Date(x.y,x.m,1).getDay();for(let d=1;d<=x.dim;d++){const ix=first+d-1,row=Math.floor(ix/7),col=ix%7,px=left+col*(cw+gap),py=top+44+row*(ch+gap);ctx.fillStyle="#fff";ctx.strokeStyle="#dbc9bc";ctx.strokeRect(px,py,cw,ch);ctx.fillStyle="#4a3b32";ctx.font="bold 16px sans-serif";ctx.fillText(`${d}日`,px+8,py+22);if(!isOpen(d)){ctx.fillStyle="#a99b91";ctx.font="14px sans-serif";ctx.fillText("休診",px+cw/2-14,py+72);continue}const rec=state.assign[key(d)]||{};let yy=py+43;ctx.font="12px sans-serif";const slots=dow(d)==="Sat"?["am"]:["am","pm"].concat(isFeverDay(d)?["fever"]:[]);slots.forEach(slot=>{ctx.fillStyle=slot==="am"?"#91b8c9":slot==="pm"?"#e2805a":"#b69675";ctx.fillRect(px+8,yy-12,34,16);ctx.fillStyle="#fff";ctx.font="bold 10px sans-serif";ctx.fillText(slot==="am"?"AM":slot==="pm"?"PM":"発熱",px+11,yy);ctx.fillStyle="#4a3b32";ctx.font="12px sans-serif";ctx.fillText((rec[slot]||[]).map(id=>staff.find(s=>s.id===id)?.name||"").join("・")||"—",px+48,yy);yy+=22})}ctx.save();ctx.translate(w/2,h/2);ctx.rotate(-Math.PI/7);ctx.fillStyle="rgba(201,103,63,.16)";ctx.font="bold 120px sans-serif";ctx.textAlign="center";ctx.fillText("見本 / SAMPLE",0,0);ctx.restore();const a=document.createElement("a");a.download=`hidamari-shift-${x.y}-${String(x.m+1).padStart(2,"0")}.png`;a.href=canvas.toDataURL("image/png");a.click()}
-  document.getElementById("toggleFever").onclick=()=>{state.fever=!state.fever;generate()};document.getElementById("toggleTanaka").onclick=()=>{state.tanakaLimit=!state.tanakaLimit;generate()};document.getElementById("toggleFixed").onclick=()=>{state.fixedWed=!state.fixedWed;generate()};document.getElementById("generateBtn").onclick=generate;document.getElementById("heroGenerate").onclick=()=>{document.getElementById("app").scrollIntoView({behavior:"smooth"});setTimeout(generate,350)};document.getElementById("prevMonth").onclick=()=>{if(state.monthIndex>0){state.monthIndex=0;generate()}};document.getElementById("nextMonth").onclick=()=>{if(state.monthIndex<1){state.monthIndex=1;generate()}};document.getElementById("closeDay").onclick=()=>document.getElementById("dayOverlay").classList.remove("on");document.getElementById("dayOverlay").onclick=e=>{if(e.target.id==="dayOverlay")e.currentTarget.classList.remove("on")};document.getElementById("printBtn").onclick=openPrint;document.getElementById("imageBtn").onclick=saveImage;document.getElementById("closePrint").onclick=closePrint;document.getElementById("doPrint").onclick=()=>window.print();document.getElementById("printSheet").onclick=e=>{if(e.target.id==="printSheet")closePrint()};
+  document.getElementById("toggleFever").onclick=()=>{state.fever=!state.fever;generate()};document.getElementById("toggleTanaka").onclick=()=>{state.tanakaLimit=!state.tanakaLimit;generate()};document.getElementById("toggleFixed").onclick=()=>{state.fixedWed=!state.fixedWed;generate()};document.getElementById("generateBtn").onclick=generate;document.getElementById("heroGenerate").onclick=()=>{document.getElementById("try").scrollIntoView({behavior:"smooth",block:"start"})};document.getElementById("prevMonth").onclick=()=>{if(state.monthIndex>0){state.monthIndex=0;generate()}};document.getElementById("nextMonth").onclick=()=>{if(state.monthIndex<1){state.monthIndex=1;generate()}};document.getElementById("closeDay").onclick=()=>document.getElementById("dayOverlay").classList.remove("on");document.getElementById("dayOverlay").onclick=e=>{if(e.target.id==="dayOverlay")e.currentTarget.classList.remove("on")};document.getElementById("printBtn").onclick=openPrint;document.getElementById("imageBtn").onclick=saveImage;document.getElementById("closePrint").onclick=closePrint;document.getElementById("doPrint").onclick=()=>window.print();document.getElementById("printSheet").onclick=e=>{if(e.target.id==="printSheet")closePrint()};
   generate();
+  </script>
+  <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-label="シフト自動作成をひらく">
+    <div class="game-box">
+      <div class="game-bar"><span class="game-name">シフト自動作成</span><button type="button" class="game-close" id="gameClose" aria-label="とじる">✕</button></div>
+      <iframe id="gameFrame" title="シフト自動作成 アプリ見本" allow="microphone; autoplay"></iframe>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var modal=document.getElementById('gameModal'), frame=document.getElementById('gameFrame'), closeBtn=document.getElementById('gameClose'), opener=null;
+    function openGame(btn){ opener=btn; frame.src=btn.getAttribute('data-app'); modal.classList.add('open'); document.body.classList.add('modal-open'); closeBtn.focus(); frame.addEventListener('load',function f(){ frame.removeEventListener('load',f); try{frame.contentWindow.focus();}catch(e){} }); }
+    function closeGame(){ modal.classList.remove('open'); document.body.classList.remove('modal-open'); frame.src='about:blank'; if(opener) opener.focus(); }
+    document.querySelectorAll('.play-card').forEach(function(b){ b.addEventListener('click',function(){ openGame(b); }); });
+    closeBtn.addEventListener('click',closeGame);
+    modal.addEventListener('click',function(e){ if(e.target===modal) closeGame(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('open')) closeGame(); });
+  })();
   </script>
 </body>
 </html>
