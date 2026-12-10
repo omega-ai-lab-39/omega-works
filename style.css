@@ -637,3 +637,10 @@ img.emo{display:inline-block;width:1.2em;height:1.2em;max-width:none;object-fit:
 .feature-cta{text-align:center;margin:38px 0 0}
 .feature-title span{display:inline-block}
 @media (max-width:580px){.feature-sec h2.feature-title{font-size:20px;letter-spacing:.02em}.works.feature .work h3{font-size:18px}}
+/* 制作事例：チラシの実績（12/10） */
+.feature-sub{margin:44px 0 18px;font-size:20px}
+.work.flyer{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:center;max-width:820px}
+.work.flyer .shot.flyer{aspect-ratio:auto;background:var(--orange-soft);padding:16px;margin:14px}
+.work.flyer .shot.flyer img{width:100%;height:auto;object-fit:contain;border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.15)}
+.work.flyer .flyer-text{margin:0 0 12px;line-height:1.8}
+@media (max-width:640px){.work.flyer{grid-template-columns:minmax(0,1fr)}}
